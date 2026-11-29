@@ -25,7 +25,7 @@ table td:last-child {
 <strong>Email:</strong> jhouedanou@gmail.com<br>
 <strong>Email 2:</strong> jeanluc@houedanou.com<br>
 <strong>Phone:</strong> +225 07 48 34 82 21<br>
-<strong>Portfolio:</strong> <a href="https://jhouedanou.github.io/Curriculum-vitae/">https://jhouedanou.github.io/Curriculum-vitae/</a>
+<strong>Portfolio:</strong> <a href="https://portfolio.houedanou.com/">https://portfolio.houedanou.com/</a>
 </div>
 </div>
 ---
@@ -330,7 +330,7 @@ Custom WordPress template with advanced editor
 
 **GitHub:** https://github.com/jhouedanou  
 **Blog dedicated to information technology:** https://houedanou.com  
-**Online Portfolio:** https://jhouedanou.github.io/Curriculum-vitae/  
+**Online Portfolio:** https://portfolio.houedanou.com/  
 **Instagram:** @jlhouedanou  
 **Twitter:** @afrowebdesigner
 
