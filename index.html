@@ -580,7 +580,7 @@
                 </section>
 
                 <section id="apropos" class="modern-section">
-                    <div class="modern-about"><div class="modern-about-image-wrap"><img class="modern-about-image" src="1764523183346.jpg" alt="Jean Luc Houédanou au travail"></div><div class="modern-about-copy"><span class="modern-kicker">{{ currentLang === 'fr' ? 'À propos' : 'About' }}</span><h2>{{ currentLang === 'fr' ? 'Un développeur qui pense produit.' : 'A developer who thinks product.' }}</h2><p>{{ texts.aboutDescription }}</p><p>{{ currentLang === 'fr' ? 'J’aime les projets où l’on peut toucher à tout : comprendre le besoin, dessiner l’interface, écrire le back-end et mettre en ligne. Mon obsession reste simple : des produits rapides, clairs et durables.' : 'I like projects where I can touch everything: understand the need, shape the interface, write the back-end and ship it. The obsession is simple: fast, clear and durable products.' }}</p><div class="modern-buttons"><a class="modern-button modern-button--primary" href="#contact">{{ currentLang === 'fr' ? 'Discutons de ton projet' : 'Let’s discuss your project' }}</a><a class="modern-button modern-button--secondary" :href="currentLang === 'fr' ? 'CV_visuel_Jean_Luc_Houedanou_FR.pdf' : 'CV_visuel_Jean_Luc_Houedanou_EN.pdf'" download>{{ texts.downloadCV }} ↓</a></div></div></div>
+                    <div class="modern-about"><div class="modern-about-image-wrap"><img class="modern-about-image" src="1764523183346.jpg" alt="Jean Luc Houédanou au travail"></div><div class="modern-about-copy"><span class="modern-kicker">{{ currentLang === 'fr' ? 'À propos' : 'About' }}</span><h2>{{ currentLang === 'fr' ? 'Un développeur qui pense produit.' : 'A developer who thinks product.' }}</h2><p>{{ texts.aboutDescription }}</p><p>{{ currentLang === 'fr' ? 'J’aime les projets où l’on peut toucher à tout : comprendre le besoin, dessiner l’interface, écrire le back-end et mettre en ligne. Mon obsession reste simple : des produits rapides, clairs et durables.' : 'I like projects where I can touch everything: understand the need, shape the interface, write the back-end and ship it. The obsession is simple: fast, clear and durable products.' }}</p><div class="modern-buttons"><a class="modern-button modern-button--primary" href="#contact">{{ currentLang === 'fr' ? 'Discutons de ton projet' : 'Let’s discuss your project' }}</a><a class="modern-button modern-button--secondary" :href="currentLang === 'fr' ? 'CV_visuel_Jean_Luc_Houedanou_FR.pdf' : 'CV_visuel_Jean_Luc_Houedanou_EN.pdf'" download>{{ texts.downloadCVPortfolio }} ↓</a><a class="modern-button modern-button--secondary" :href="currentLang === 'fr' ? 'CV_Jean_Luc_Houedanou_FR.pdf' : 'CV_Jean_Luc_Houedanou_EN.pdf'" download>{{ texts.downloadCVClassic }} ↓</a></div></div></div>
                 </section>
 
                 <section id="blog" class="modern-section"><div class="modern-blog"><div><span class="modern-kicker">{{ currentLang === 'fr' ? 'Carnet de bord' : 'Writing' }}</span><h2>{{ currentLang === 'fr' ? 'J’écris aussi, entre deux commits.' : 'I write between commits too.' }}</h2><p>{{ currentLang === 'fr' ? 'Web, développement et création vus depuis Abidjan. Quelques notes et retours d’expérience sur le blog.' : 'Web, development and making things from Abidjan. Notes and field reports on the blog.' }}</p></div><a class="modern-button modern-button--primary" href="https://houedanou.com" target="_blank" rel="noopener">{{ currentLang === 'fr' ? 'Lire le blog' : 'Read the blog' }} ↗</a></div></section>
@@ -649,9 +649,13 @@
                         <span class="icon"><i class="material-icons">translate</i></span>
                         <span>{{ currentLang === 'fr' ? 'English' : 'Français' }}</span>
                     </button>
-                    <a :href="currentLang === 'fr' ? 'CV_visuel_Jean_Luc_Houedanou_FR.pdf' : 'CV_visuel_Jean_Luc_Houedanou_EN.pdf'" :download="currentLang === 'fr' ? 'CV_Jean_Luc_HOUEDANOU_FR.pdf' : 'CV_Jean_Luc_HOUEDANOU_EN.pdf'" class="button modern-button is-small">
+                    <a :href="currentLang === 'fr' ? 'CV_visuel_Jean_Luc_Houedanou_FR.pdf' : 'CV_visuel_Jean_Luc_Houedanou_EN.pdf'" download class="button modern-button is-small">
                         <span class="icon"><i class="material-icons">download</i></span>
-                        <span>{{ texts.downloadCV }}</span>
+                        <span>{{ texts.downloadCVPortfolio }}</span>
+                    </a>
+                    <a :href="currentLang === 'fr' ? 'CV_Jean_Luc_Houedanou_FR.pdf' : 'CV_Jean_Luc_Houedanou_EN.pdf'" download class="button modern-button is-small">
+                        <span class="icon"><i class="material-icons">download</i></span>
+                        <span>{{ texts.downloadCVClassic }}</span>
                     </a>
                 </div>
 
@@ -1195,7 +1199,9 @@
                             description: 'Description',
                             challenges: 'Défis',
                             results: 'Résultats',
-                            downloadCV: 'Télécharger CV'
+                            downloadCV: 'Télécharger CV',
+                            downloadCVPortfolio: 'CV (portfolio)',
+                            downloadCVClassic: 'CV (classique)'
                         },
                         en: {
                             title: 'Portfolio',
@@ -1256,7 +1262,9 @@
                             description: 'Description',
                             challenges: 'Challenges',
                             results: 'Results',
-                            downloadCV: 'Download CV'
+                            downloadCV: 'Download CV',
+                            downloadCVPortfolio: 'CV (portfolio)',
+                            downloadCVClassic: 'CV (classic)'
                         }
                     }[this.currentLang];
                 },
