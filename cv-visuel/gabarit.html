@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<title>{{ id.nom }} : {{ t.cv }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Charte : Figtree, graisses 400 et 700, 4 tailles, bleu nuit + cuivre. Voir CLAUDE.md. */
+:root {
+  --nuit: #111522; --cuivre: #a85f3f;
+  --blanc: #ffffff; --clair: #f3eee5; --doux: #565c6e;
+  --t1: 8.4pt; --t2: 10.5pt; --t3: 15pt; --t4: 27pt;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Figtree", "Helvetica Neue", Arial, sans-serif; font-size: var(--t1); font-weight: 400; line-height: 1.42; color: var(--nuit); background: var(--blanc); }
+b, h1, h2, h3 { font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+.page { width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.corps { padding: 9mm 14mm 0; }
+
+.entete { background: var(--nuit); color: var(--clair); padding: 12mm 14mm 10mm; display: flex; gap: 8mm; align-items: center; }
+.entete img { width: 30mm; height: 30mm; object-fit: cover; border-radius: 3mm; }
+.entete h1 { font-size: var(--t4); line-height: 1.05; }
+.entete .titre { font-size: var(--t2); color: #e0a083; font-weight: 700; margin-top: 1.5mm; }
+.entete .contact { margin-top: 3mm; color: var(--clair); }
+
+h2 { font-size: var(--t3); line-height: 1.15; margin-bottom: 4mm; }
+h2 em { font-style: normal; color: var(--cuivre); }
+h3 { font-size: var(--t2); line-height: 1.25; }
+.doux { color: var(--doux); }
+.accent { color: var(--cuivre); font-weight: 700; }
+.intro { font-size: var(--t2); margin-bottom: 7mm; }
+
+.deux { display: grid; grid-template-columns: 1.75fr 1fr; gap: 10mm; }
+.poste { margin-bottom: 4.2mm; }
+.poste ul { margin: 1.2mm 0 0 4mm; }
+.poste li { margin-bottom: .6mm; }
+.bloc { margin-bottom: 6mm; }
+.bloc p { margin-bottom: 1.6mm; }
+.anciens { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 10mm; margin-bottom: 9mm; }
+
+.projets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 6mm; }
+.projet img { width: 100%; height: 33mm; object-fit: cover; object-position: top; border-radius: 2mm; display: block; margin-bottom: 2mm; }
+.projet p { margin-top: .6mm; }
+.fin { margin-top: 9mm; background: var(--nuit); color: var(--clair); border-radius: 3mm; padding: 7mm 8mm; display: grid; grid-template-columns: 1.2fr 1fr; gap: 8mm; }
+.fin h2 { margin-bottom: 2mm; }
+.fin h2 em { color: #e0a083; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="entete">
+    <img src="{{ photo }}" alt="">
+    <div>
+      <h1>{{ id.nom }}</h1>
+      <div class="titre">{{ id.titre }}</div>
+      <div class="contact">{{ id.ville }} · {{ id.telephone }} · {{ id.email }}<br>{{ portfolio }} · {{ github }}</div>
+    </div>
+  </header>
+  <div class="corps">
+    <p class="intro">{{ resume }}</p>
+    <div class="deux">
+      <div>
+        <h2>{{ t.parcours }}</h2>
+        {% for e in experiences %}
+        <div class="poste">
+          <div class="accent">{{ e.periode }} · {{ e.entreprise }}</div>
+          <h3>{{ e.poste }}</h3>
+          <ul>{% for r in e.puces %}<li>{{ r }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
+      <div>
+        <div class="bloc">
+          <h2>{{ t.outils }}</h2>
+          {% for c in competences %}<p><b>{{ c.categorie }}</b><br>{{ c.noms }}</p>{% endfor %}
+        </div>
+        <div class="bloc">
+          <h2>{{ t.formation }}</h2>
+          {% for f in formation %}<p><b>{{ f.diplome }}</b><br><span class="doux">{{ f.ecole }}, {{ f.annees }}</span></p>{% endfor %}
+        </div>
+        <div class="bloc">
+          <h2>{{ t.langues }}</h2>
+          {% for l in langues %}<p><b>{{ l.langue }}</b> : {{ l.niveau }}</p>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="corps" style="padding-top: 14mm;">
+    <h2>{{ t.parcours_suite }}</h2>
+    <div class="anciens">
+      {% for a in anterieures %}<p>{{ a }}</p>{% endfor %}
+    </div>
+    <h2>{{ t.projets_a }} <em>{{ t.projets_b }}</em></h2>
+    <div class="projets">
+      {% for p in projets[:9] %}
+      <a class="projet" href="{{ p.url }}">
+        <img src="{{ p.thumb }}" alt="">
+        <h3>{{ p.titre }}</h3>
+        <p>{{ p.description }}</p>
+        <p class="doux">{{ p.technos }}</p>
+        <p class="accent">{{ p.lien }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="corps" style="padding-top: 14mm;">
+    <h2>{{ t.suite_a }} <em>{{ t.suite_b }}</em></h2>
+    <div class="projets">
+      {% for p in projets[9:18] %}
+      <a class="projet" href="{{ p.url }}">
+        <img src="{{ p.thumb }}" alt="">
+        <h3>{{ p.titre }}</h3>
+        <p>{{ p.description }}</p>
+        <p class="doux">{{ p.technos }}</p>
+        <p class="accent">{{ p.lien }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="fin">
+      <div><h2>{{ t.fin_a }} <em>{{ t.fin_b }}</em></h2><p>{{ t.fin_texte }}</p></div>
+      <div>
+        <p><b>Email</b> : {{ id.email }}</p>
+        <p><b>{{ t.tel }}</b> : {{ id.telephone }}</p>
+        <p><b>Portfolio</b> : {{ portfolio }}</p>
+        <p><b>GitHub</b> : {{ github }}</p>
+        <p><b>Blog</b> : {{ blog }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
