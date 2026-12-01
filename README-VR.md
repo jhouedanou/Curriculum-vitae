@@ -8,7 +8,7 @@
 |---|---|
 | `portfolio-vr.html` | Page, habillage 2D (en-tête, filtres, fiche projet) et scène A-Frame |
 | `portfolio-vr.js` | Construction de la galerie : cartes, panneau d'accueil, console, fiche 3D |
-| `projects-data.js` | Liste des projets, **source unique** partagée avec `index.html` (galerie) et `classique.html` |
+| `projects-data.js` | Liste des projets, **source unique** partagée avec `index.html` et `galerie.html` |
 | `assets/projets/` | Miniatures des projets (800 × 500) |
 
 La galerie utilise A-Frame 1.6.0, chargé depuis `aframe.io`.
@@ -22,7 +22,7 @@ Le projet apparaît alors dans le portfolio et dans la galerie VR. Un projet san
 
 ## Charte graphique
 
-La galerie reprend les valeurs de `classique.html` :
+La galerie reprend les valeurs de `index.html` :
 
 | Élément | Valeur |
 |---|---|

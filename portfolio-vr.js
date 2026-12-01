@@ -1,13 +1,13 @@
 /**
  * Galerie VR du portfolio.
- * - Projets : window.PORTFOLIO_PROJECTS (projects-data.js), la même source que classique.html.
- * - Charte : mêmes couleurs et polices que classique.html. Chaque panneau est un canvas 2D
+ * - Projets : window.PORTFOLIO_PROJECTS (projects-data.js), la même source que index.html.
+ * - Charte : mêmes couleurs et polices que index.html. Chaque panneau est un canvas 2D
  *   plaqué sur un plan, ce qui garde Figtree et les accents (les polices 3D d'A-Frame ne les ont pas).
  */
 (function () {
     'use strict';
 
-    // ── Charte (valeurs de classique.html) ─────────────────────────────────────
+    // ── Charte (valeurs de index.html) ─────────────────────────────────────
     const C = {
         bg: '#111522', surface: '#192236', paper: '#202b43', ink: '#f3eee5', muted: '#a8adbb',
         orange: '#c27a5b', orangeDark: '#e0a083', orangeSoft: 'rgba(194, 122, 91, .18)',
