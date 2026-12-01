@@ -44,7 +44,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 1,
-        title: "TxtEngage : Landing page Vodacom",
+        title: "TxtEngage — Landing page Vodacom",
         role: "Développeur Lead",
         roleEn: "Lead Developer",
         description: "Landing page pour Vodacom Afrique du Sud optimisant l'engagement utilisateur",
@@ -139,7 +139,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 20,
-        title: "Friesland Bonnet Rouge : CRM terrain",
+        title: "Friesland Bonnet Rouge — CRM terrain",
         role: "Conception UI & développement",
         roleEn: "UI design & development",
         description: "CRM web et application mobile de collecte de données terrain pour FrieslandCampina Côte d'Ivoire",
@@ -196,7 +196,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 23,
-        title: "Quiz expert énergie : CIPREL (SIREXE)",
+        title: "Quiz expert énergie — CIPREL (SIREXE)",
         role: "Conception UI & développement",
         roleEn: "UI design & development",
         description: "Trois quiz chronométrés sur l'énergie et les centrales à cycle combiné, avec classement et récompenses",
@@ -215,7 +215,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 24,
-        title: "Brikelec : La centrale du futur (CIPREL)",
+        title: "Brikelec — La centrale du futur (CIPREL)",
         role: "Conception UI & développement",
         roleEn: "UI design & development",
         description: "Jeu de puzzles : le visiteur assemble cinq centrales pour alimenter Abidjan",
@@ -234,7 +234,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 25,
-        title: "Questionnaire d'orientation RH : CIPREL",
+        title: "Questionnaire d'orientation RH — CIPREL",
         role: "Conception UI & développement",
         roleEn: "UI design & development",
         description: "18 questions oui/non pour découvrir ses soft skills et le département CIPREL qui correspond à son profil",
