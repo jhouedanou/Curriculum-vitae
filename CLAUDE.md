@@ -34,5 +34,5 @@ Ne pas :
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
 - `projects-data.js` : projets du portfolio.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
-- CV visuel : `python cv-visuel/construire.py --pdf` (en-tête bleu nuit, corps blanc).
+- CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.
 - CV Markdown et classiques : `python job-bot/outils/maj_experience.py --pdf`.
