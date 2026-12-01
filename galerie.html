@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean Luc Houédanou : galerie de projets</title>
+    <meta name="description" content="Portfolio de Jean Luc Houédanou, développeur web full stack à Abidjan. Ses projets web, présentés dans une galerie circulaire.">
+    <!-- reCAPTCHA v3 (invisible) : clé de site fournie par Basin pour le formulaire de contact -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6Les66kUAAAAANyLrgkl7iuN4JUpNlB5upaMovI4&badge=bottomleft" async defer></script>
+    <script src="projects-data.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap">
+<style>
+/* Salle ronde vue de l'intérieur : le visiteur longe le mur, les projets y sont accrochés. Thème du portfolio, sombre par choix. */
+:root {
+  color-scheme: dark;
+  --nuit: #111522; --surface: #192236; --papier: #202b43;
+  --clair: #f3eee5; --doux: #a8adbb;
+  --cuivre: #c27a5b; --cuivre-clair: #e0a083; --lavande: #b8beff; --trait: rgba(243, 238, 229, .16);
+  --texte: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --h: 40px;
+  --t1: 13px; --t2: 16px; --t3: 26px; --t4: clamp(26px, 4.2vw, 44px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--nuit); color: var(--clair); font: 400 var(--t2)/1.5 var(--texte); overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cuivre-clair); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+
+.app { height: 100%; display: grid; grid-template-rows: auto 1fr; }
+.barre { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--nuit); position: relative; z-index: 5; }
+.marque { font-weight: 700; }
+.barre-droite { display: flex; align-items: center; gap: 8px; }
+/* Mêmes boutons que l'en-tête de la version classique : hauteur, rayon et police identiques. */
+.bouton, .mode { display: inline-flex; align-items: center; justify-content: center; height: var(--h); padding: 0 14px; border: 1px solid var(--trait); border-radius: 4px; background: transparent; color: var(--clair); font: 700 13px/1 var(--texte); text-decoration: none; white-space: nowrap; }
+.bouton:hover, .mode a:hover { background: var(--papier); }
+.bouton--plein { border-color: var(--cuivre); background: var(--cuivre); color: #1b1420; }
+.bouton--plein:hover { background: var(--cuivre-clair); border-color: var(--cuivre-clair); }
+.bouton[disabled] { opacity: .6; cursor: default; }
+.mode { padding: 0; overflow: hidden; }
+.mode > * { display: inline-flex; align-items: center; height: 100%; padding: 0 12px; color: var(--doux); text-decoration: none; }
+.mode .actif { background: var(--papier); color: var(--clair); }
+
+/* ── La salle ── */
+.salle { position: relative; overflow: hidden; perspective: var(--p, 900px); perspective-origin: 50% 46%; touch-action: pan-y; cursor: grab; background: var(--surface); user-select: none; }
+.salle.glisse { cursor: grabbing; }
+.anneau { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.pan { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.mur { position: absolute; width: var(--lw); height: 9000px; left: calc(var(--lw) / -2); top: -4500px; background: radial-gradient(ellipse 70% 5% at 50% 49.6%, var(--papier), var(--surface) 80%); }
+.sol { position: absolute; width: var(--d); height: var(--d); left: calc(var(--d) / -2); top: calc(var(--d) / -2); border-radius: 50%; background: radial-gradient(circle, var(--papier), var(--nuit) 72%); transform: translateY(330px) rotateX(90deg); }
+.oeuvre { position: absolute; width: var(--ow); left: calc(var(--ow) / -2); top: -150px; display: block; text-align: left; }
+.oeuvre img, .oeuvre .sans-image { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; background: var(--papier); }
+.oeuvre .sans-image { display: grid; place-items: center; padding: 16px; color: var(--lavande); font-size: var(--t3); font-weight: 700; line-height: 1.1; text-align: center; }
+.cartel { display: block; margin-top: 18px; max-width: 78%; }
+.cartel b { display: block; font-size: var(--t2); line-height: 1.25; }
+.cartel span { display: block; font-size: var(--t1); color: var(--doux); }
+.plaque { position: absolute; width: var(--ow); left: calc(var(--ow) / -2); top: -130px; padding: 26px; background: var(--clair); color: var(--nuit); }
+.plaque h2 { font-size: var(--t3); line-height: 1.1; }
+.plaque p { margin-top: 12px; font-size: var(--t2); line-height: 1.45; }
+.plaque .compte, .plaque a { display: block; color: #7a4a33; font-weight: 700; font-size: var(--t1); margin-top: 14px; }
+
+.legende { position: absolute; left: 0; right: 0; bottom: 0; padding-block: 18px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 16px; pointer-events: none; }
+.legende > * { pointer-events: auto; }
+.ou { grid-column: 2; text-align: center; }
+.ou small { display: block; font-size: var(--t1); color: var(--doux); }
+.ou h1 { font-size: var(--t4); line-height: 1.1; text-wrap: balance; }
+.ou a { display: inline-block; margin-top: 6px; font-size: var(--t1); font-weight: 700; color: var(--cuivre-clair); text-decoration: underline; text-underline-offset: 4px; }
+.aide { grid-column: 3; justify-self: end; text-align: right; display: grid; gap: 10px; justify-items: end; }
+.aide p { font-size: var(--t1); color: var(--doux); max-width: 24ch; }
+.fleches { display: flex; gap: 10px; }
+.fleches button { width: 46px; height: 46px; border-radius: 50%; background: var(--clair); color: var(--nuit); font-size: 20px; font-weight: 700; }
+
+/* ── Fiche d'un projet ── */
+.fond { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(17, 21, 34, .88); }
+.fiche { width: min(720px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 12px; padding: 24px; display: grid; gap: 16px; }
+.fiche-tete { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.fiche-tete small { color: var(--cuivre-clair); font-size: var(--t1); font-weight: 700; }
+.fiche-tete h2 { font-size: var(--t3); line-height: 1.15; }
+.fiche-tete button { font-size: var(--t3); line-height: 1; padding: 0 6px; }
+.fiche img { width: 100%; border-radius: 8px; display: block; }
+.fiche p { color: var(--doux); }
+.fiche p b { color: var(--clair); }
+.fiche .lien { justify-self: start; background: var(--cuivre); color: var(--nuit); font-weight: 700; font-size: var(--t1); padding: 11px 18px; border-radius: 8px; text-decoration: none; }
+
+.fiche h2 { font-size: var(--t3); line-height: 1.15; }
+.formulaire { display: grid; gap: 14px; }
+.formulaire-rang { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.formulaire label { display: grid; gap: 6px; font-size: var(--t1); font-weight: 700; }
+.formulaire input, .formulaire textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--doux); border-radius: 4px; background: var(--nuit); color: var(--clair); font: 400 var(--t2)/1.4 var(--texte); }
+.formulaire textarea { min-height: 120px; resize: vertical; }
+.formulaire .bouton { justify-self: start; cursor: pointer; }
+.etat { font-weight: 700; color: var(--clair); }
+.etat.is-erreur { color: var(--cuivre-clair); }
+
+@media (max-width: 700px) {
+  .formulaire-rang { grid-template-columns: 1fr; }
+  .marque { font-size: var(--t1); }
+  :root { --h: 44px; }
+  .barre-droite .bouton, .mode > * { padding: 0 10px; }
+  .plaque { padding: 18px; }
+  .plaque h2 { font-size: 20px; }
+  .plaque p { font-size: var(--t1); margin-top: 8px; }
+  .legende { grid-template-columns: 1fr; }
+  .ou, .aide { grid-column: 1; }
+  .aide { justify-self: center; justify-items: center; text-align: center; }
+  .aide p { display: none; }
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px"><a href="index.html">Ouvrir le portfolio</a></p></noscript>
+<div class="app">
+  <header class="barre">
+    <span class="marque">Jean Luc Houédanou</span>
+    <div class="barre-droite">
+      <div class="mode" role="group" aria-label="Version du portfolio">
+        <a id="mode-classique" href="index.html"></a>
+        <span id="mode-galerie" class="actif" aria-current="page"></span>
+      </div>
+      <button type="button" class="bouton" id="langue"></button>
+      <button type="button" class="bouton bouton--plein" id="ouvrir-contact"></button>
+    </div>
+  </header>
+
+  <main class="salle" id="salle">
+    <div class="anneau" id="anneau"></div>
+    <div class="legende">
+      <div class="ou">
+        <small id="ou-avant"></small>
+        <h1 id="ou-titre"></h1>
+        <a id="ou-entrer" href="index.html"></a>
+      </div>
+      <div class="aide">
+        <div class="fleches">
+          <button type="button" id="prec" aria-label="Œuvre précédente">←</button>
+          <button type="button" id="suiv" aria-label="Œuvre suivante">→</button>
+        </div>
+        <p id="aide-texte"></p>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div class="fond" id="fond" hidden>
+  <article class="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
+    <header class="fiche-tete"><div><small id="fiche-role"></small><h2 id="fiche-titre"></h2></div><button type="button" id="fiche-fermer" aria-label="Fermer">×</button></header>
+    <img id="fiche-image" alt="">
+    <p id="fiche-desc"></p>
+    <p><b id="fiche-l-tech"></b> <span id="fiche-tech"></span></p>
+    <a class="lien" id="fiche-lien" target="_blank" rel="noopener"></a>
+  </article>
+</div>
+
+<div class="fond" id="fond-contact" hidden>
+  <article class="fiche" role="dialog" aria-modal="true" aria-labelledby="contact-titre">
+    <header class="fiche-tete"><h2 id="contact-titre"></h2><button type="button" id="contact-fermer" aria-label="Fermer">×</button></header>
+    <p id="contact-texte"></p>
+    <form class="formulaire" id="formulaire" action="https://usebasin.com/f/92bbd2d1503a" method="POST">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <div class="formulaire-rang">
+        <label><span id="l-nom"></span><input type="text" name="name" id="c-nom" required></label>
+        <label><span id="l-email"></span><input type="email" name="email" id="c-email" required></label>
+      </div>
+      <label><span id="l-sujet"></span><input type="text" name="subject" id="c-sujet" required></label>
+      <label><span id="l-message"></span><textarea name="message" id="c-message" required></textarea></label>
+      <button type="submit" class="bouton bouton--plein" id="c-envoyer"></button>
+      <p class="etat" id="c-etat" role="status" hidden></p>
+    </form>
+  </article>
+</div>
+
+<script>
+const PROJETS = (window.PORTFOLIO_PROJECTS || []).map(p => ({ ...p, title: p.title.replace(' — ', ' : ') }));
+const T = {
+  fr: { galerie: 'Galerie', classique: 'Classique', langue: 'EN', avant: 'Vous passez devant', entrer: 'Entrer dans la collection',
+        aide: 'Faites défiler ou glissez pour tourner. Cliquez sur une œuvre pour la voir de près.', tech: 'Technologies :', voir: 'Voir le projet',
+        projets: n => n + (n > 1 ? ' projets' : ' projet'),
+                col: { fullstack: 'Full-stack', frontend: 'Frontend', wordpress: 'WordPress', figma: 'Design Figma' },
+        colTexte: { fullstack: 'Des applications complètes, du serveur à l’écran.', frontend: 'Des interfaces intégrées avec soin.', wordpress: 'Des sites que les équipes mettent à jour seules.', figma: 'Des maquettes et des prototypes.' },
+        contact: { bouton: 'Contact', titre: 'On construit quelque chose ensemble ?', texte: 'Un projet, une idée, une refonte ? Écris-moi. Je réponds vite.', nom: 'Nom', email: 'Email', sujet: 'Sujet', message: 'Message', envoyer: 'Envoyer le message', envoi: 'Envoi…', ok: 'Message envoyé. Je vous réponds vite.', erreur: 'Envoi impossible. Écrivez-moi à jhouedanou@gmail.com.' } },
+  en: { galerie: 'Gallery', classique: 'Classic', langue: 'FR', avant: 'You are walking past', entrer: 'Enter the collection',
+        aide: 'Scroll or drag to walk round. Click a work to look closer.', tech: 'Technologies:', voir: 'View the project',
+        projets: n => n + (n > 1 ? ' projects' : ' project'),
+                col: { fullstack: 'Full-stack', frontend: 'Frontend', wordpress: 'WordPress', figma: 'Figma design' },
+        colTexte: { fullstack: 'Complete applications, from server to screen.', frontend: 'Carefully built interfaces.', wordpress: 'Sites that teams update on their own.', figma: 'Mockups and prototypes.' },
+        contact: { bouton: 'Contact', titre: 'Shall we build something together?', texte: 'A project, an idea, a rebuild? Write to me. I answer quickly.', nom: 'Name', email: 'Email', sujet: 'Subject', message: 'Message', envoyer: 'Send message', envoi: 'Sending…', ok: 'Message sent. I will reply soon.', erreur: 'Could not send. Please email jhouedanou@gmail.com.' } }
+};
+const ORDRE = ['fullstack', 'frontend', 'wordpress', 'figma'];
+const $ = id => document.getElementById(id);
+let langue = 'fr', angle = 0, cible = 0, courant = -1, image = 0;
+const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Les emplacements du mur, dans l'ordre de la visite.
+function emplacements() {
+  const t = T[langue], e = [];
+  ORDRE.forEach(c => {
+    const liste = PROJETS.filter(p => p.category === c);
+    e.push({ type: 'plaque', groupe: c, titre: t.col[c], texte: t.colTexte[c], compte: t.projets(liste.length) });
+    liste.forEach(p => e.push({ type: 'oeuvre', groupe: c, projet: p }));
+  });
+  return e;
+}
+let LISTE = [], PAS = 0, R = 0;
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const loc = (p, k) => (langue === 'en' && p[k + 'En']) ? p[k + 'En'] : p[k];
+
+function construire() {
+  LISTE = emplacements(); PAS = 360 / LISTE.length;
+  const etroit = window.innerWidth < 700;
+  const lw = etroit ? 300 : 430, ow = etroit ? 230 : 330;
+  R = lw / (2 * Math.tan(Math.PI / LISTE.length));
+  const anneau = $('anneau'); anneau.replaceChildren();
+  anneau.style.setProperty('--lw', (lw + 2) + 'px'); anneau.style.setProperty('--ow', ow + 'px'); anneau.style.setProperty('--d', (2 * R) + 'px');
+  anneau.append(el('div', 'sol'));
+  LISTE.forEach((s, i) => {
+    const pan = el('div', 'pan'); pan.style.transform = `rotateY(${i * PAS}deg) translateZ(${-R}px)`; pan.dataset.i = i;
+    pan.append(el('div', 'mur'));
+    if (s.type === 'oeuvre') {
+      const b = el('button', 'oeuvre'); b.type = 'button';
+      if (s.projet.thumb) { const im = el('img'); im.src = s.projet.thumb; im.alt = ''; im.draggable = false; b.append(im); }
+      else b.append(el('span', 'sans-image', s.projet.title));
+      const c = el('span', 'cartel'); c.append(el('b', '', s.projet.title), el('span', '', loc(s.projet, 'role'))); b.append(c);
+      b.addEventListener('click', () => { if (!aGlisse) ouvrir(s.projet); });
+      pan.append(b);
+    } else {
+      const p = el('div', 'plaque'); p.append(el('h2', '', s.titre), el('p', '', s.texte));
+      if (s.compte) p.append(el('p', 'compte', s.compte));
+      pan.append(p);
+    }
+    anneau.append(pan);
+  });
+  textes(); placer(true);
+}
+
+// Caméra : près du mur de droite, tournée vers le fond de la salle.
+function placer(direct) {
+  if (direct || calme) angle = cible; else angle += (cible - angle) * 0.14;
+  const salle = $('salle'), etroit = salle.clientWidth < 700;
+  const p = etroit ? 620 : 900; salle.style.setProperty('--p', p + 'px');
+  const cx = R * (etroit ? 0.86 : 0.78);
+  $('anneau').style.transform = `translateZ(${p}px) translate3d(${-cx}px, 0, 0) rotateY(${angle}deg)`;
+  // L'œuvre « devant soi » : celle du mur proche, un peu en avant (angle FOCUS depuis l'axe du regard).
+  const vise = (-FOCUS() - angle) / PAS;
+  const n = LISTE.length, i = ((Math.round(vise) % n) + n) % n;
+  $('anneau').querySelectorAll('.pan').forEach(pan => {
+    let d = (((+pan.dataset.i - vise) % n) + n) % n; if (d > n / 2) d -= n;
+    const beta = -FOCUS() + d * PAS, vu = beta > -86 && beta < 78; pan.hidden = !vu;
+    const b = pan.querySelector('button'); if (b) b.tabIndex = vu ? 0 : -1;
+  });
+  if (i !== courant) { courant = i; legende(); }
+  if (Math.abs(cible - angle) > 0.01) image = requestAnimationFrame(() => placer(false)); else image = 0;
+}
+const FOCUS = () => (window.innerWidth < 700 ? 60 : 64);
+function tourner(pas) { cible += pas; if (!image) placer(false); }
+function allerA(i) { const vise = (-FOCUS() - cible) / PAS; let d = (((i - vise) % LISTE.length) + LISTE.length) % LISTE.length; if (d > LISTE.length / 2) d -= LISTE.length; tourner(-d * PAS); }
+
+function legende() {
+  const s = LISTE[courant], t = T[langue], col = true;
+  $('ou-avant').textContent = t.avant;
+  $('ou-titre').textContent = t.col[s.groupe];
+  $('ou-entrer').hidden = !col; $('ou-entrer').textContent = t.entrer + ' →';
+  if (col) $('ou-entrer').href = 'index.html?filtre=' + s.groupe + '&lang=' + langue + '#projets';
+}
+function textes() {
+  const t = T[langue]; document.documentElement.lang = langue;
+  $('mode-galerie').textContent = t.galerie; $('mode-classique').textContent = t.classique; $('langue').textContent = t.langue;
+  $('langue').setAttribute('aria-label', langue === 'fr' ? 'Passer en anglais' : 'Passer en français');
+  $('aide-texte').textContent = t.aide; courant = -1;
+  $('mode-classique').href = 'index.html?lang=' + langue;
+  const c = t.contact; $('ouvrir-contact').textContent = c.bouton; $('contact-titre').textContent = c.titre; $('contact-texte').textContent = c.texte;
+  $('l-nom').textContent = c.nom; $('l-email').textContent = c.email; $('l-sujet').textContent = c.sujet; $('l-message').textContent = c.message; $('c-envoyer').textContent = c.envoyer;
+}
+
+// Fiche d'un projet
+let retour = null;
+function ouvrir(p) {
+  retour = document.activeElement;
+  $('fiche-role').textContent = loc(p, 'role'); $('fiche-titre').textContent = p.title;
+  $('fiche-image').hidden = !p.thumb; if (p.thumb) $('fiche-image').src = p.thumb;
+  $('fiche-desc').textContent = loc(p, 'fullDescription') || loc(p, 'description');
+  $('fiche-l-tech').textContent = T[langue].tech; $('fiche-tech').textContent = (p.technologies || []).join(', ');
+  $('fiche-lien').href = p.url; $('fiche-lien').textContent = T[langue].voir + ' ↗';
+  $('fond').hidden = false; $('fiche-fermer').focus();
+}
+function fermer() { $('fond').hidden = true; if (retour) retour.focus(); }
+$('fiche-fermer').addEventListener('click', fermer);
+$('fond').addEventListener('click', e => { if (e.target === $('fond')) fermer(); });
+
+// Formulaire de contact (Basin), avec jeton reCAPTCHA v3. Même fonctionnement que la version classique.
+function jetonRecaptcha() {
+  const CLE = '6Les66kUAAAAANyLrgkl7iuN4JUpNlB5upaMovI4';
+  return new Promise(resolve => {
+    if (!window.grecaptcha || !window.grecaptcha.ready) return resolve('');
+    const limite = setTimeout(() => resolve(''), 8000);
+    window.grecaptcha.ready(() => window.grecaptcha.execute(CLE, { action: 'submit' }).then(j => { clearTimeout(limite); resolve(j); }).catch(() => { clearTimeout(limite); resolve(''); }));
+  });
+}
+$('ouvrir-contact').addEventListener('click', () => { retour = document.activeElement; $('c-etat').hidden = true; $('fond-contact').hidden = false; $('c-nom').focus(); });
+function fermerContact() { $('fond-contact').hidden = true; if (retour) retour.focus(); }
+$('contact-fermer').addEventListener('click', fermerContact);
+$('fond-contact').addEventListener('click', e => { if (e.target === $('fond-contact')) fermerContact(); });
+$('formulaire').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = T[langue].contact, bouton = $('c-envoyer'), etat = $('c-etat');
+  if (bouton.disabled) return;
+  bouton.disabled = true; bouton.textContent = c.envoi; etat.hidden = true;
+  try {
+    const donnees = new FormData(e.target), jeton = await jetonRecaptcha();
+    if (jeton) { donnees.set('g-recaptcha-response', jeton); donnees.set('g-recaptcha-version', 'v3'); }
+    const r = await fetch(e.target.action, { method: 'POST', headers: { Accept: 'application/json' }, body: donnees });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    e.target.reset(); etat.textContent = c.ok; etat.className = 'etat';
+  } catch (err) { etat.textContent = c.erreur; etat.className = 'etat is-erreur'; }
+  etat.hidden = false; bouton.disabled = false; bouton.textContent = c.envoyer;
+});
+$('langue').addEventListener('click', () => { langue = langue === 'fr' ? 'en' : 'fr'; construire(); });
+
+// Se déplacer : molette, glisser, flèches
+$('prec').addEventListener('click', () => tourner(PAS));
+$('suiv').addEventListener('click', () => tourner(-PAS));
+$('salle').addEventListener('wheel', e => { e.preventDefault(); tourner(-(Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.035); }, { passive: false });
+let x0 = null, a0 = 0, aGlisse = false;
+$('salle').addEventListener('pointerdown', e => { if (e.target.closest('.legende')) return; x0 = e.clientX; a0 = cible; aGlisse = false; });
+window.addEventListener('pointermove', e => { if (x0 == null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) { aGlisse = true; $('salle').classList.add('glisse'); } if (aGlisse) { cible = a0 + dx * 0.09; if (!image) placer(false); } });
+window.addEventListener('pointerup', () => { x0 = null; $('salle').classList.remove('glisse'); setTimeout(() => { aGlisse = false; }, 0); });
+window.addEventListener('keydown', e => {
+  if (!$('fond-contact').hidden) { if (e.key === 'Escape') fermerContact(); return; }
+  if (!$('fond').hidden) { if (e.key === 'Escape') fermer(); return; }
+  if (e.key === 'ArrowRight') tourner(-PAS); if (e.key === 'ArrowLeft') tourner(PAS);
+});
+let largeur = window.innerWidth;
+window.addEventListener('resize', () => { if ((largeur < 700) !== (window.innerWidth < 700)) { largeur = window.innerWidth; construire(); } else placer(true); });
+
+if (new URLSearchParams(location.search).get('lang') === 'en') langue = 'en';
+cible = angle = -FOCUS();
+construire();
+</script>
+</body>
+</html>

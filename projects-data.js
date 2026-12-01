@@ -1,6 +1,6 @@
 /**
  * Projets du portfolio : source unique.
- * Lue par index.html (galerie), classique.html (version classique) et portfolio-vr.html (galerie VR).
+ * Lue par index.html (portfolio), galerie.html (galerie circulaire) et portfolio-vr.html (galerie VR).
  * Pour ajouter un projet : ajouter un objet ici, et sa miniature dans assets/projets/.
  */
 window.PORTFOLIO_PROJECTS = [

@@ -34,7 +34,7 @@ Ne pas :
 
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
 - `projects-data.js` : projets du portfolio.
-- `index.html` : la galerie circulaire (page d'accueil). `classique.html` : la version classique. Un interrupteur relie les deux ; ne pas modifier l'une sans vérifier l'autre.
+- `index.html` : le portfolio (version classique, page d'accueil). `galerie.html` : la galerie circulaire, avec seulement les projets et le formulaire de contact. Un interrupteur dans l'en-tête relie les deux ; leurs boutons d'en-tête ont le même style.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
 - CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.
 - CV Markdown et classiques : `python job-bot/outils/maj_experience.py --pdf`.
