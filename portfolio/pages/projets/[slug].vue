@@ -49,10 +49,19 @@ onBeforeUnmount(() => contexte?.revert())
 
 <template>
   <main ref="page" class="cas">
-    <header class="cas-tete enveloppe">
-      <NuxtLink :to="{ path: '/', hash: '#projets' }" class="mono retour cas-entree">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
-      <p class="mono repere cas-entree">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
-      <h1 class="titre cas-titre">{{ p.title }}</h1>
+    <header class="cas-tete enveloppe" :class="{ 'sans-image': !images[0] }">
+      <!-- Le titre à gauche ; à droite, la capture dans une fenêtre de navigateur (le motif de la forme 3D de l'accueil). -->
+      <div class="cas-haut">
+        <div>
+          <NuxtLink :to="{ path: '/', hash: '#projets' }" class="mono retour cas-entree">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
+          <p class="mono repere cas-entree">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
+          <h1 class="titre cas-titre">{{ p.title }}</h1>
+        </div>
+        <figure v-if="images[0]" class="fenetre">
+          <figcaption class="fenetre-barre"><i /><i /><i /><span class="mono">{{ domaine }}</span></figcaption>
+          <img :src="images[0]" :alt="t('Capture du site ', 'Screenshot of ') + p.title" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
+        </figure>
+      </div>
       <div class="cas-meta">
         <p class="chapeau cas-entree">{{ lire(p.description, p.descriptionEn) }}.</p>
         <dl class="fiche cas-entree">
@@ -63,19 +72,12 @@ onBeforeUnmount(() => contexte?.revert())
       </div>
     </header>
 
-    <!-- L'image dans une fenêtre de navigateur (le même motif que la forme 3D de l'accueil), à côté du récit. -->
-    <section class="cas-recit enveloppe" :class="{ large: nette, 'sans-image': !images[0] }">
-      <figure v-if="images[0]" class="fenetre">
-        <figcaption class="fenetre-barre"><i /><i /><i /><span class="mono">{{ domaine }}</span></figcaption>
-        <img :src="images[0]" :alt="t('Capture du site ', 'Screenshot of ') + p.title" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
-      </figure>
-      <div class="blocs">
-        <article v-for="(b, i) in blocs" :key="b.titre" class="cas-bloc">
-          <h2 class="mono"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
-          <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
-        </article>
-        <a :href="p.url" target="_blank" rel="noopener" class="mono visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
-      </div>
+    <section class="cas-recit enveloppe">
+      <article v-for="(b, i) in blocs" :key="b.titre" class="cas-bloc">
+        <h2 class="mono"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
+        <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
+      </article>
+      <a :href="p.url" target="_blank" rel="noopener" class="mono visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>
 
     <figure v-if="images[1]" class="fenetre seule enveloppe-fenetre">
@@ -95,10 +97,13 @@ onBeforeUnmount(() => contexte?.revert())
 </template>
 
 <style scoped>
-.cas-tete { padding-top: calc(var(--etat) + clamp(110px, 13vw, 180px)); padding-bottom: clamp(32px, 4vw, 56px); }
+.cas-tete { padding-top: calc(var(--etat) + clamp(96px, 11vw, 150px)); padding-bottom: clamp(32px, 4vw, 56px); }
+.cas-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.cas-tete.sans-image .cas-haut { grid-template-columns: 1fr; }
 .retour { display: inline-block; color: var(--doux); margin-bottom: clamp(28px, 4vw, 56px); }
 .retour:hover { color: var(--clair); }
-.cas-titre { font-size: clamp(46px, 9.4vw, 168px); max-width: 14ch; text-wrap: balance; }
+.cas-titre { font-size: clamp(44px, 7.2vw, 132px); text-wrap: balance; }
+.cas-tete.sans-image .cas-titre { font-size: clamp(46px, 9.4vw, 168px); max-width: 14ch; }
 .cas-meta { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 96px); margin-top: clamp(32px, 5vw, 72px); padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--trait); }
 .chapeau { font: 300 clamp(22px, 2.5vw, 38px)/1.22 var(--titre); letter-spacing: -.01em; max-width: 24ch; }
 .fiche { display: grid; gap: 18px; margin: 0; align-content: start; }
@@ -107,11 +112,10 @@ onBeforeUnmount(() => contexte?.revert())
 .fiche dd { margin: 0; }
 .lien { color: var(--cuivre-clair); }
 
-/* Récit : l'image à gauche, les trois blocs de texte à droite, qui restent en vue pendant le défilement. */
-.cas-recit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: start; padding-block: clamp(32px, 5vw, 72px) clamp(64px, 9vw, 140px); }
-.cas-recit.large { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-.cas-recit.sans-image { grid-template-columns: 1fr; }
-.cas-recit.sans-image .blocs { grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); }
+/* Récit : trois blocs côte à côte, puis le bouton vers le site. */
+.cas-recit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); padding-block: clamp(40px, 6vw, 96px) clamp(64px, 9vw, 140px); }
+.cas-bloc { padding-top: 22px; border-top: 1px solid var(--trait); }
+.visiter.cas-bloc { padding: 16px 24px; border-top: 0; grid-column: 1 / -1; }
 .fenetre { margin: 0; border-radius: 12px; overflow: hidden; background: var(--papier); box-shadow: 0 40px 120px rgba(0, 0, 0, .45), 0 0 0 1px var(--trait); }
 .fenetre-barre { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: var(--papier); }
 .fenetre-barre i { width: 9px; height: 9px; border-radius: 50%; background: var(--cuivre); }
@@ -120,10 +124,9 @@ onBeforeUnmount(() => contexte?.revert())
 .fenetre-barre span { margin-left: 10px; color: var(--doux); text-transform: none; letter-spacing: 0; }
 .fenetre img { display: block; width: 100%; height: auto; }
 .fenetre.seule { margin: 0 var(--bord) clamp(64px, 9vw, 140px); }
-.blocs { display: grid; gap: clamp(28px, 3.4vw, 48px); position: sticky; top: calc(var(--etat) + 96px); }
 .cas-bloc h2 { display: flex; gap: 14px; color: var(--cuivre-clair); margin-bottom: 14px; }
 .cas-bloc h2 span { color: var(--doux); }
-.cas-bloc p { font: 300 clamp(20px, 1.9vw, 30px)/1.28 var(--titre); letter-spacing: -.01em; }
+.cas-bloc p { font: 300 clamp(20px, 1.7vw, 27px)/1.3 var(--titre); letter-spacing: -.01em; }
 .visiter { justify-self: start; display: inline-flex; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s; }
 .visiter:hover { background: var(--cuivre-clair); }
 
@@ -137,10 +140,8 @@ onBeforeUnmount(() => contexte?.revert())
 .suivant:hover em { transform: translateX(.2em); }
 .suivant:hover img { transform: scale(1.04) rotate(-1.5deg); }
 @media (max-width: 900px) {
-  .cas-meta, .cas-recit, .cas-recit.large { grid-template-columns: 1fr; }
-  .cas-recit.sans-image .blocs { grid-template-columns: 1fr; }
+  .cas-haut, .cas-meta, .cas-recit { grid-template-columns: 1fr; }
   .fiche div { grid-template-columns: 110px 1fr; }
-  .blocs { position: static; }
   .suivant { flex-direction: column; align-items: flex-start; }
   .suivant img { width: 100%; }
 }
