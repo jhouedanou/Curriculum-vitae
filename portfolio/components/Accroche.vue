@@ -7,7 +7,8 @@ const site = ref<string | null>(null)   // nom du site affiché dans la fenêtre
 let decoupe: { revert: () => void } | null = null
 
 const animer = async () => {
-  if (useCalme() || !titre.value) return
+  // Sur petit écran, le titre est déjà affiché par le HTML : on ne le masque pas pour le réanimer.
+  if (useCalme() || !titre.value || window.innerWidth < 900) return
   const { $gsap, $SplitText } = useNuxtApp()
   await nextTick()
   decoupe?.revert()

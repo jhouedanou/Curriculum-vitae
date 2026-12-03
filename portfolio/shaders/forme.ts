@@ -79,13 +79,17 @@ varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying vec3 vB
 
 // Décor imaginaire : un fond bleu nuit et des lumières douces (cuivre en bas à gauche, lavande en haut à droite, blanc au-dessus).
 vec3 decor(vec3 d){
-  vec3 c = uNuit * (.3 + .55 * smoothstep(-1., 1., d.y));
-  c += uCuivre  * pow(max(dot(d, normalize(vec3(-.75, -.35, .55))), 0.), 2.6) * 1.55;
-  c += uLavande * pow(max(dot(d, normalize(vec3(.8, .45, .4))), 0.), 3.2) * 1.25;
-  c += uLavande * pow(max(dot(d, normalize(vec3(-.2, .3, -.9))), 0.), 3.) * .35;
-  c += uClair   * pow(max(dot(d, normalize(vec3(.1, .95, .3))), 0.), 16.) * 1.5;
-  c += uClair   * pow(max(dot(d, normalize(vec3(-.5, .2, .85))), 0.), 70.) * 1.6;
-  c += uClair   * pow(max(dot(d, normalize(vec3(.55, -.6, .58))), 0.), 90.) * .9;
+  // Fond : plus clair vers le haut, comme une pièce éclairée par un plafonnier.
+  vec3 c = mix(uNuit * .75, uLavande * .3 + uClair * .05, smoothstep(-.6, 1., d.y));
+  c += uCuivre  * pow(max(dot(d, normalize(vec3(-.75, -.35, .55))), 0.), 2.) * 1.9;
+  c += uLavande * pow(max(dot(d, normalize(vec3(.8, .45, .4))), 0.), 2.4) * 1.5;
+  c += uClair   * pow(max(dot(d, normalize(vec3(.1, .95, .3))), 0.), 7.) * 1.2;
+  c += uClair   * pow(max(dot(d, normalize(vec3(-.5, .2, .85))), 0.), 40.) * 2.2;
+  c += uClair   * pow(max(dot(d, normalize(vec3(.55, -.6, .58))), 0.), 60.) * 1.4;
+  // Lumières placées derrière la forme : ce sont elles qu'on voit à travers le verre.
+  c += uCuivre  * pow(max(dot(d, normalize(vec3(-.55, -.25, -.8))), 0.), 4.) * 1.05;
+  c += uLavande * pow(max(dot(d, normalize(vec3(.6, .35, -.72))), 0.), 4.5) * .95;
+  c += uClair   * pow(max(dot(d, normalize(vec3(.05, .7, -.7))), 0.), 14.) * .5;
   return c;
 }
 // Distance à un rectangle aux coins arrondis (pour découper la fenêtre).
@@ -106,10 +110,10 @@ void main(){
     decor(refract(-v, n, 1. / 1.55)).b);
   vec3 renvoie = decor(reflect(-v, n));
   // De face, on voit à travers le verre ; sur les bords, il devient miroir (loi de Fresnel).
-  vec3 verre = mix(passe * 1.35, renvoie, .12 + .88 * fresnel);
-  verre += mix(uLavande, uClair, .35) * pow(fresnel, 2.2) * .4;
+  vec3 verre = mix(passe, renvoie, .14 + .86 * fresnel);
+  verre += mix(uLavande, uClair, .55) * pow(fresnel, 1.8) * .55;   // liseré clair sur le contour
   verre += uCuivre * smoothstep(.05, .45, vRelief) * .1;
-  float alphaVerre = clamp(.3 + fresnel * 1.1 + dot(verre, vec3(.33)) * .9, 0., 1.);
+  float alphaVerre = clamp(.34 + fresnel * 1.1 + dot(verre, vec3(.33)) * .8, 0., 1.);
 
   // ── L'écran (face avant de la fenêtre) ──
   vec2 uv = vBoite.xy / uBoite.xy * .5 + .5;

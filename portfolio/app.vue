@@ -20,11 +20,12 @@ const entrer = (_el: Element, fini: () => void) => {
 
 <template>
   <div>
+    <a href="#contenu" class="evitement">Aller au contenu</a>
     <Chargement />
     <BarreEtat />
     <EnTete />
     <!-- La page a son propre conteneur : rien d'autre n'y entre ni n'en sort pendant une transition. -->
-    <div><NuxtPage :transition="{ mode: 'out-in', css: false, onLeave: sortir, onEnter: entrer }" /></div>
+    <div id="contenu"><NuxtPage :transition="{ mode: 'out-in', css: false, onLeave: sortir, onEnter: entrer }" /></div>
     <Palette />
     <Curseur />
     <div ref="rideau" class="rideau" aria-hidden="true"><i /><i /><i /><i /></div>
@@ -32,6 +33,8 @@ const entrer = (_el: Element, fini: () => void) => {
 </template>
 
 <style>
+.evitement { position: fixed; left: 12px; top: -80px; z-index: 110; padding: 10px 14px; border-radius: 6px; background: var(--clair); color: var(--nuit); font-weight: 700; }
+.evitement:focus { top: 44px; }
 .rideau { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: repeat(4, 1fr); pointer-events: none; }
 .rideau i { background: var(--cuivre); transform: scaleY(0); }
 .rideau i:nth-child(even) { background: var(--papier); }

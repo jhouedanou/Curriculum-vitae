@@ -3,12 +3,13 @@
 const fini = useState('chargement-fini', () => false)
 const racine = ref<HTMLElement | null>(null)
 onMounted(async () => {
-  if (useCalme()) { fini.value = true; return }
+  // Sur petit écran, pas d'écran de chargement : le titre s'affiche tout de suite, sans attendre le JavaScript.
+  if (useCalme() || window.innerWidth < 900) { fini.value = true; return }
   const { $gsap } = useNuxtApp()
   await document.fonts.ready
   $gsap.timeline({ onComplete: () => { fini.value = true } })
-    .fromTo('.charge-barre', { scaleY: 0 }, { scaleY: 1, duration: .7, ease: 'power3.inOut', stagger: .12 })
-    .to(racine.value, { yPercent: -100, duration: .9, ease: 'power4.inOut' }, '+=.15')
+    .fromTo('.charge-barre', { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'power3.inOut', stagger: .1 })
+    .to(racine.value, { yPercent: -100, duration: .7, ease: 'power4.inOut' }, '+=.05')
 })
 </script>
 
@@ -23,4 +24,5 @@ onMounted(async () => {
 .charge-logo { display: flex; gap: 10px; height: 96px; }
 .charge-barre { width: 22px; height: 100%; border-radius: 3px; background: var(--clair); transform-origin: bottom; }
 .charge-barre:first-child { border-bottom-left-radius: 22px; }
+@media (max-width: 899px) { .charge { display: none; } }
 </style>

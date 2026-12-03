@@ -1,10 +1,12 @@
-// Projets mis en avant : ils passent en premier. Ceux qui ont de grandes captures (public/cas) les affichent ;
-// les autres gardent leur miniature (liste vide).
-export const cas: Record<string, { images: string[]; annee: string }> = {
-  'eat-is-family': { images: [], annee: '2026' },
-  'txtengage-landing-page-vodacom': { images: [], annee: '2026' },
-  'laveiye': { images: ['cas/laveiye-1.jpg', 'cas/laveiye-2.jpg'], annee: '2026' },
-  'radar-by-feexpay': { images: ['cas/radar-by-feexpay-1.jpg', 'cas/radar-by-feexpay-2.jpg'], annee: '2026' },
-  'big-five-academy': { images: ['cas/big-five-academy-1.jpg', 'cas/big-five-academy-2.jpg'], annee: '2026' },
-  'friesland-bonnet-rouge-crm-terrain': { images: ['cas/friesland-bonnet-rouge-crm-terrain-1.jpg'], annee: '2026' },
-}
+// Grandes captures des projets (dossier public/cas) et ordre d'affichage.
+// La liste des fichiers est lue au build : ajouter « <nom-du-projet>-1.jpg » dans public/cas suffit.
+const fichiers = Object.keys(import.meta.glob('../public/cas/*.jpg')).map(f => f.split('/').pop()!)
+
+export const captures = (slug: string): string[] =>
+  fichiers.filter(f => f.startsWith(slug + '-') && /^\d+\.jpg$/.test(f.slice(slug.length + 1))).sort().map(f => 'cas/' + f)
+
+// Projets mis en avant : ils passent en premier dans la liste.
+export const enAvant = ['eat-is-family', 'txtengage-landing-page-vodacom', 'laveiye', 'radar-by-feexpay', 'big-five-academy', 'friesland-bonnet-rouge-crm-terrain']
+
+export const ordonner = <T extends { slug: string }>(projets: T[]): T[] =>
+  [...enAvant.map(s => projets.find(p => p.slug === s)).filter((p): p is T => !!p), ...projets.filter(p => !enAvant.includes(p.slug))]
