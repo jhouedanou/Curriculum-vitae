@@ -20,6 +20,10 @@ Ne pas :
 - utiliser plus de 2 couleurs et 3 nuances
 - utiliser des séparateurs
 
+## Exception : le nouveau portfolio (`portfolio/`)
+
+Les règles anti-slop ci-dessus ne s'appliquent pas au dossier `portfolio/` (site Nuxt 3, GSAP, Lenis, Three.js). Deux règles restent valables partout : écrire « plusieurs années » et ne pas utiliser de tirets cadratins.
+
 ## Charte de ce dépôt
 
 - Police : Figtree pour le texte. Caprasimo seulement pour les grands titres du portfolio.
@@ -33,7 +37,7 @@ Ne pas :
 ## Sources de vérité
 
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
-- `projects-data.js` : projets du portfolio.
+- `projects-data.js` : projets du portfolio. `portfolio/data/projets.ts` le lit sans rien recopier.
 - `index.html` : le portfolio (version classique, page d'accueil). `galerie.html` : la galerie circulaire, avec seulement les projets et le formulaire de contact. Un interrupteur dans l'en-tête relie les deux ; leurs boutons d'en-tête ont le même style.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
 - CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.
