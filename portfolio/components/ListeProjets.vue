@@ -9,6 +9,8 @@ const projets = [...tous.filter(p => cas[p.slug]), ...tous.filter(p => !cas[p.sl
 const { t, langue } = useLangue()
 const base = useRuntimeConfig().app.baseURL
 const actif = ref<number | null>(null)
+const vus = reactive(new Set<number>())   // lignes déjà survolées : leurs images restent en mémoire
+watch(actif, i => { if (i !== null) vus.add(i) })
 const apercu = ref<HTMLElement | null>(null)
 const section = ref<HTMLElement | null>(null)
 let versX: (v: number) => void = () => {}, versY: (v: number) => void = () => {}
@@ -59,7 +61,7 @@ onBeforeUnmount(() => contexte?.revert())
     <!-- Aperçu flottant : une image par projet, celle de la ligne survolée devient visible. -->
     <div ref="apercu" class="apercu" :class="{ visible: actif !== null && projets[actif]?.image }" aria-hidden="true">
       <template v-for="(p, i) in projets" :key="p.id">
-        <img v-if="p.image" :src="base + p.image" alt="" loading="lazy" :class="{ montre: actif === i }">
+        <img v-if="p.image && vus.has(i)" :src="base + p.image" alt="" :class="{ montre: actif === i }">
       </template>
     </div>
   </section>

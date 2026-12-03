@@ -1,0 +1,58 @@
+name: Publier le site (GitHub Pages)
+
+# Construit le nouveau portfolio (portfolio/, Nuxt 3) et publie tout le site.
+# Pour l'instant, ce workflow ne se lance qu'à la main : GitHub Pages sert encore la branche main telle quelle.
+# À la bascule : Settings → Pages → Source « GitHub Actions », puis ajouter ici « push: branches: [main] ».
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+      - name: Construire le portfolio
+        working-directory: portfolio
+        run: |
+          npm ci
+          npm run generate
+      - name: Assembler le site
+        run: |
+          mkdir -p site/classique
+          # Le nouveau portfolio à la racine.
+          cp -r portfolio/.output/public/. site/
+          # L'ancien site sous /classique/, avec ses fichiers.
+          cp index.html site/classique/index.html
+          cp galerie.html portfolio-vr.html portfolio-vr.js projects-data.js 1764523183346.jpg site/classique/
+          cp -r assets site/classique/assets
+          # Les CV restent à la racine : leurs liens ne changent pas.
+          cp ./*.pdf site/
+          cp CNAME site/
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

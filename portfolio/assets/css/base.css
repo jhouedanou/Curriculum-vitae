@@ -3,7 +3,7 @@
   --nuit: #0b0e18; --surface: #111522; --papier: #192236;
   --clair: #f3eee5; --doux: #a8adbb; --trait: rgba(243, 238, 229, .14);
   --cuivre: #c27a5b; --cuivre-clair: #e0a083; --lavande: #8994e4; --lavande-claire: #b8beff;
-  --titre: "Fraunces", Georgia, serif;
+  --titre: "Fraunces Variable", Georgia, serif;
   --texte: "Figtree", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --bord: clamp(16px, 3.2vw, 48px);
@@ -30,6 +30,10 @@ img { display: block; max-width: 100%; }
 .section { padding-block: clamp(72px, 12vw, 180px); }
 .repere { display: flex; align-items: center; gap: 10px; color: var(--doux); margin-bottom: clamp(24px, 4vw, 56px); }
 .repere::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cuivre); }
+
+/* Tant que les polices ne sont pas là, le contenu reste invisible (il est de toute façon sous l'écran de chargement) :
+   le texte ne « saute » pas d'une police à l'autre. Sans JavaScript, la règle ne s'applique pas. */
+@media (min-width: 900px) { html.js:not(.polices) main { visibility: hidden; } }
 
 /* SplitText enveloppe chaque ligne : le masque cache la ligne avant son entrée. */
 .ligne-masque { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }

@@ -6,16 +6,22 @@ import { projets } from '~/data/projets'
 
 const emit = defineEmits<{ site: [titre: string | null] }>()
 const toile = ref<HTMLCanvasElement | null>(null)
+// ?sans3d dans l'adresse retire la toile 3D : utile pour mesurer le reste de la page.
+// L'adresse est lue dès le chargement (script en tête de page), avant que le routeur ne la réécrive.
+const active = !(window as any).__sans3d
 let nettoyer = () => {}
 
 onMounted(async () => {
-  const THREE = await import('three')
+  if (!active) return
+  // La 3D attend que le navigateur soit au repos : le texte de la page passe d'abord.
+  await new Promise<void>(pret => ('requestIdleCallback' in window ? requestIdleCallback(() => pret(), { timeout: 1500 }) : setTimeout(pret, 300)))
+  const THREE = await import('~/lib/trois')
   const calme = useCalme()
   const base = useRuntimeConfig().app.baseURL
   const el = toile.value!
   let rendu: InstanceType<typeof THREE.WebGLRenderer>
   try { rendu = new THREE.WebGLRenderer({ canvas: el, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }) } catch { return }
-  rendu.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  rendu.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 720 ? 1.5 : 2))
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 50)
   camera.position.z = 5.2
@@ -23,7 +29,7 @@ onMounted(async () => {
   // Les sites montrés dans la fenêtre : les projets qui ont une capture. Un nouveau à chaque survol.
   const sites = projets.filter(p => p.image).slice(0, 8)
   const chargeur = new THREE.TextureLoader()
-  const textures = new Map<number, InstanceType<typeof THREE.Texture>>()
+  const textures = new Map<number, THREE.Texture>()
   const texture = (i: number) => {
     if (!textures.has(i)) {
       const t = chargeur.load(base + sites[i].image!)
@@ -37,11 +43,11 @@ onMounted(async () => {
   const uniformes = {
     uTemps: { value: 0 }, uForce: { value: .26 }, uMorph: { value: 0 }, uSouris: { value: new THREE.Vector2() },
     uBoite: { value: new THREE.Vector3(FENETRE.l, FENETRE.h, FENETRE.e) }, uSite: { value: texture(0) },
-    uNuit: { value: new THREE.Color('#151b36') }, uSurface: { value: new THREE.Color('#192236') },
+    uNuit: { value: new THREE.Color('#232c56') }, uSurface: { value: new THREE.Color('#192236') },
     uCuivre: { value: new THREE.Color('#c27a5b') }, uLavande: { value: new THREE.Color('#8994e4') }, uClair: { value: new THREE.Color('#f3eee5') },
   }
   const forme = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.25, window.innerWidth < 720 ? 56 : 110),
+    new THREE.IcosahedronGeometry(1.25, window.innerWidth < 720 ? 40 : 96),
     new THREE.ShaderMaterial({ vertexShader: sommets, fragmentShader: fragments, uniforms: uniformes, transparent: true, premultipliedAlpha: true }),
   )
   scene.add(forme)
@@ -88,7 +94,7 @@ onMounted(async () => {
   let image = 0, avant = depart
   const dessiner = () => {
     image = requestAnimationFrame(dessiner)
-    if (!visible) return
+    if (!visible || document.hidden) return   // rien à dessiner si la forme est hors écran ou l'onglet caché
     const maintenant = performance.now()
     const t = (maintenant - depart) / 1000
     const dt = Math.min((maintenant - avant) / 1000, .1); avant = maintenant
@@ -121,7 +127,7 @@ onMounted(async () => {
 onBeforeUnmount(() => nettoyer())
 </script>
 
-<template><canvas ref="toile" class="forme" aria-hidden="true" /></template>
+<template><canvas v-if="active" ref="toile" class="forme" aria-hidden="true" /></template>
 
 <style scoped>
 .forme { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease .3s; }
