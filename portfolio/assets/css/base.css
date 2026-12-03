@@ -1,0 +1,37 @@
+/* Jetons du site : ta palette (bleu nuit, cuivre, lavande), trois polices, une échelle de tailles. */
+:root {
+  --nuit: #0b0e18; --surface: #111522; --papier: #192236;
+  --clair: #f3eee5; --doux: #a8adbb; --trait: rgba(243, 238, 229, .14);
+  --cuivre: #c27a5b; --cuivre-clair: #e0a083; --lavande: #8994e4; --lavande-claire: #b8beff;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Figtree", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bord: clamp(16px, 3.2vw, 48px);
+  --etat: 34px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--nuit); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--nuit); color: var(--clair); font: 400 17px/1.55 var(--texte); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--cuivre); color: var(--nuit); }
+:focus-visible { outline: 2px solid var(--cuivre-clair); outline-offset: 3px; }
+
+.titre { font-family: var(--titre); font-weight: 300; font-variation-settings: "opsz" 144; letter-spacing: -.025em; line-height: .98; }
+.titre em { font-style: italic; font-weight: 300; color: var(--cuivre-clair); }
+.mono { font: 500 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.enveloppe { padding-inline: var(--bord); }
+.section { padding-block: clamp(72px, 12vw, 180px); }
+.repere { display: flex; align-items: center; gap: 10px; color: var(--doux); margin-bottom: clamp(24px, 4vw, 56px); }
+.repere::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cuivre); }
+
+/* SplitText enveloppe chaque ligne : le masque cache la ligne avant son entrée. */
+.ligne-masque { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
