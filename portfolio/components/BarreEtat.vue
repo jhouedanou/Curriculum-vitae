@@ -1,12 +1,14 @@
 <script setup lang="ts">
 // Barre d'état : heure d'Abidjan en direct, disponibilité, langue.
 const { t, langue, basculer } = useLangue()
+const palette = usePalette()
+const mac = ref(false)
 const heure = ref('--:--')
 let minuterie: ReturnType<typeof setInterval> | undefined
 const lire = () => {
   heure.value = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date())
 }
-onMounted(() => { lire(); minuterie = setInterval(lire, 1000) })
+onMounted(() => { lire(); minuterie = setInterval(lire, 1000); mac.value = /Mac|iPhone|iPad/.test(navigator.platform) })
 onBeforeUnmount(() => clearInterval(minuterie))
 </script>
 
@@ -18,6 +20,7 @@ onBeforeUnmount(() => clearInterval(minuterie))
     </span>
     <span class="etat-droite">
       <span class="cache-mobile">5.36° N, 4.01° O</span>
+      <button type="button" class="mono touche" :aria-label="t('Ouvrir la palette de commandes', 'Open the command palette')" @click="palette = true">{{ mac ? '⌘K' : 'Ctrl K' }}</button>
       <button type="button" class="mono" :aria-label="t('Passer en anglais', 'Switch to French')" @click="basculer">
         <b :class="{ actif: langue === 'fr' }">FR</b> / <b :class="{ actif: langue === 'en' }">EN</b>
       </button>
@@ -31,6 +34,8 @@ onBeforeUnmount(() => clearInterval(minuterie))
 b { font-weight: 500; color: var(--clair); }
 button b { color: var(--doux); }
 button b.actif { color: var(--cuivre-clair); }
+.touche { padding: 3px 8px; border: 1px solid var(--trait); border-radius: 5px; color: var(--clair); }
+.touche:hover { border-color: var(--cuivre); }
 .dispo { display: inline-flex; align-items: center; gap: 8px; }
 .dispo i { width: 7px; height: 7px; border-radius: 50%; background: #7bd88f; box-shadow: 0 0 0 0 rgba(123, 216, 143, .6); animation: pouls 2.4s infinite; }
 @keyframes pouls { 70% { box-shadow: 0 0 0 7px rgba(123, 216, 143, 0); } 100% { box-shadow: 0 0 0 0 rgba(123, 216, 143, 0); } }

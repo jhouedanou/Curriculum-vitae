@@ -1,6 +1,10 @@
 <script setup lang="ts">
 // Liste des projets. Au survol d'une ligne, l'aperçu du projet suit le curseur.
-import { projets } from '~/data/projets'
+import { projets as tous } from '~/data/projets'
+import { cas } from '~/data/cas'
+
+// Les projets mis en avant passent en premier.
+const projets = [...tous.filter(p => cas[p.slug]), ...tous.filter(p => !cas[p.slug])]
 
 const { t, langue } = useLangue()
 const base = useRuntimeConfig().app.baseURL
@@ -8,6 +12,7 @@ const actif = ref<number | null>(null)
 const apercu = ref<HTMLElement | null>(null)
 const section = ref<HTMLElement | null>(null)
 let versX: (v: number) => void = () => {}, versY: (v: number) => void = () => {}
+let contexte: { revert: () => void } | null = null
 
 const numero = (i: number) => String(i + 1).padStart(2, '0')
 const role = (p: (typeof projets)[number]) => (langue.value === 'en' && p.roleEn ? p.roleEn : p.role)
@@ -23,12 +28,16 @@ onMounted(() => {
   if (useCalme()) return
   // Les lignes entrent une à une quand la liste arrive à l'écran.
   // fromTo fixe le départ et l'arrivée : le résultat ne dépend pas de l'état de la page au montage.
-  $gsap.fromTo(section.value!.querySelectorAll('.liste > li'), { opacity: 0, y: 28 }, {
-    opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .035,
-    scrollTrigger: { trigger: section.value, start: 'top 72%' },
-  })
+  // gsap.context regroupe les animations du composant : revert() les retire toutes quand on quitte la page.
+  contexte = $gsap.context(() => {
+    $gsap.fromTo('.liste > li', { opacity: 0, y: 28 }, {
+      opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .035,
+      scrollTrigger: { trigger: section.value, start: 'top 72%' },
+    })
+  }, section.value!)
   $ScrollTrigger.refresh()
 })
+onBeforeUnmount(() => contexte?.revert())
 </script>
 
 <template>
@@ -37,14 +46,14 @@ onMounted(() => {
     <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
     <ol class="liste">
       <li v-for="(p, i) in projets" :key="p.id">
-        <a :href="p.url" target="_blank" rel="noopener" class="ligne" :class="{ estompe: actif !== null && actif !== i }"
+        <NuxtLink :to="'/projets/' + p.slug" class="ligne" :class="{ estompe: actif !== null && actif !== i }"
            @pointerenter="actif = i" @pointerleave="actif = null" @focus="actif = i" @blur="actif = null">
           <span class="mono num">{{ numero(i) }}</span>
           <span class="nom">{{ p.title }}</span>
           <span class="mono role">{{ role(p) }}</span>
           <span class="mono pile">{{ p.technologies.slice(0, 2).join(' · ') }}</span>
-          <span class="fleche" aria-hidden="true">↗</span>
-        </a>
+          <span class="fleche" aria-hidden="true">→</span>
+        </NuxtLink>
       </li>
     </ol>
     <!-- Aperçu flottant : une image par projet, celle de la ligne survolée devient visible. -->

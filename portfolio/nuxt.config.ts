@@ -9,9 +9,13 @@ export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
   css: ['~/assets/css/base.css'],
+  // GitHub Pages (Jekyll) ignore les dossiers et fichiers qui commencent par « _ » : on les évite.
+  experimental: { payloadExtraction: false },
+  nitro: { prerender: { crawlLinks: true, failOnError: false } },
   app: {
     // Le site est d'abord publié sous /next/ ; la variable NUXT_APP_BASE_URL fixe le chemin.
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    buildAssetsDir: 'actifs/',
     head: {
       htmlAttrs: { lang: 'fr' },
       title: 'Jean Luc Houédanou : développeur web full stack indépendant',
@@ -19,6 +23,8 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Jean Luc Houédanou, développeur web full stack indépendant à Abidjan. Je conçois, développe et mets en ligne des produits web.' },
         { name: 'theme-color', content: '#0b0e18' },
+        // L'aperçu sous /next/ ne doit pas être référencé par les moteurs de recherche.
+        ...(process.env.NUXT_APP_BASE_URL ? [{ name: 'robots', content: 'noindex' }] : []),
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: (process.env.NUXT_APP_BASE_URL || '/') + 'logo.svg' },

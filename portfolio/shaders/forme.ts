@@ -1,4 +1,5 @@
 // Shaders de la forme 3D du haut de page.
+// Au repos : une goutte de verre. Au survol : elle s'aplatit en fenêtre de navigateur et affiche un site.
 // Bruit simplex 3D : Ian McEwan / Ashima Arts (licence MIT), la fonction de bruit la plus répandue en GLSL.
 const bruit = /* glsl */ `
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
@@ -25,50 +26,111 @@ float snoise(vec3 v){
   return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
 }`
 
-// Sommets : chaque point de la sphère est poussé le long de sa normale par deux couches de bruit.
+// Demi-dimensions de la fenêtre : largeur, hauteur (format 8:5, celui des captures), épaisseur.
+export const FENETRE = { l: 1.12, h: 0.7, e: 0.045 }
+
+// Sommets : chaque point de la sphère a deux positions possibles.
+//  1. la goutte : la sphère, poussée le long de sa normale par deux couches de bruit ;
+//  2. la fenêtre : le même point, projeté sur une boîte plate.
+// uMorph (0 → 1) fait glisser le point de l'une à l'autre.
 export const sommets = /* glsl */ `
-uniform float uTemps; uniform float uForce; uniform vec2 uSouris;
-varying vec3 vNormale; varying vec3 vVue; varying float vRelief;
+uniform float uTemps; uniform float uForce; uniform float uMorph; uniform vec2 uSouris; uniform vec3 uBoite;
+varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying vec3 vBoite;
 ${bruit}
 float relief(vec3 p){
   float lent = snoise(p * .85 + vec3(0., uTemps * .14, uTemps * .1));
   float fin = snoise(p * 2.2 + vec3(uTemps * .2, 0., uSouris.x)) * .18;
   return (lent + fin) * uForce;
 }
+vec3 surBoite(vec3 d){
+  vec3 q = abs(d) / uBoite;
+  return d / max(q.x, max(q.y, q.z));
+}
+vec3 place(vec3 p){
+  vec3 d = normalize(p);
+  vec3 goutte = p + d * relief(p);
+  return mix(goutte, surBoite(d), uMorph);
+}
 void main(){
-  float d = relief(position);
-  vec3 deplace = position + normal * d;
-  // Normale recalculée à partir de deux points voisins, pour un éclairage juste sur la forme déformée.
+  vec3 ici = place(position);
+  // Normale recalculée à partir de deux points voisins : l'éclairage reste juste pendant toute la transformation.
   vec3 tangente = normalize(cross(normal, vec3(0., 1., 0.)) + vec3(.0001));
   vec3 bitangente = normalize(cross(normal, tangente));
-  float e = .02;
-  vec3 a = position + tangente * e; a += normalize(a) * relief(a);
-  vec3 b = position + bitangente * e; b += normalize(b) * relief(b);
-  vec3 n = normalize(cross(a - deplace, b - deplace));
-  vec4 monde = modelViewMatrix * vec4(deplace, 1.);
+  float e = .015;
+  vec3 a = place(normalize(position + tangente * e) * length(position));
+  vec3 b = place(normalize(position + bitangente * e) * length(position));
+  vec3 n = normalize(cross(a - ici, b - ici));
+  if (dot(n, normalize(ici)) < 0.) n = -n;
+  vec4 monde = modelViewMatrix * vec4(ici, 1.);
   vNormale = normalize(normalMatrix * n);
   vVue = normalize(-monde.xyz);
-  vRelief = d;
+  vRelief = relief(position);
+  vBoite = surBoite(normalize(position));
   gl_Position = projectionMatrix * monde;
 }`
 
-// Fragments : un verre irisé. La couleur glisse du bleu nuit au cuivre puis à la lavande selon l'angle de vue (effet Fresnel).
+// Fragments : du verre, puis un écran.
+// Rien n'est photographié : la « pièce » autour de la forme est calculée (fonction decor),
+// puis on y lit ce que le verre laisse passer (réfraction) et ce qu'il renvoie (réflexion).
 export const fragments = /* glsl */ `
-uniform vec3 uNuit; uniform vec3 uCuivre; uniform vec3 uLavande; uniform vec3 uClair;
-varying vec3 vNormale; varying vec3 vVue; varying float vRelief;
+uniform vec3 uNuit; uniform vec3 uCuivre; uniform vec3 uLavande; uniform vec3 uClair; uniform vec3 uSurface;
+uniform float uMorph; uniform vec3 uBoite; uniform sampler2D uSite;
+varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying vec3 vBoite;
+
+// Décor imaginaire : un fond bleu nuit et des lumières douces (cuivre en bas à gauche, lavande en haut à droite, blanc au-dessus).
+vec3 decor(vec3 d){
+  vec3 c = uNuit * (.3 + .55 * smoothstep(-1., 1., d.y));
+  c += uCuivre  * pow(max(dot(d, normalize(vec3(-.75, -.35, .55))), 0.), 2.6) * 1.55;
+  c += uLavande * pow(max(dot(d, normalize(vec3(.8, .45, .4))), 0.), 3.2) * 1.25;
+  c += uLavande * pow(max(dot(d, normalize(vec3(-.2, .3, -.9))), 0.), 3.) * .35;
+  c += uClair   * pow(max(dot(d, normalize(vec3(.1, .95, .3))), 0.), 16.) * 1.5;
+  c += uClair   * pow(max(dot(d, normalize(vec3(-.5, .2, .85))), 0.), 70.) * 1.6;
+  c += uClair   * pow(max(dot(d, normalize(vec3(.55, -.6, .58))), 0.), 90.) * .9;
+  return c;
+}
+// Distance à un rectangle aux coins arrondis (pour découper la fenêtre).
+float rectangle(vec2 p, vec2 demi, float rayon){
+  vec2 q = abs(p) - demi + rayon;
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rayon;
+}
 void main(){
   vec3 n = normalize(vNormale);
-  float fresnel = pow(1. - max(dot(n, vVue), 0.), 1.7);
-  // Le cœur reste sombre ; les crêtes prennent le cuivre ; les bords tournent à la lavande.
-  float bande = smoothstep(-.25, .35, vRelief + n.y * .3);
-  vec3 coeur = mix(uNuit, uCuivre, bande * .55);
-  vec3 bord = mix(uCuivre, uLavande, smoothstep(.05, .75, fresnel + n.x * .35 - n.y * .2));
-  vec3 couleur = mix(coeur, bord, smoothstep(.0, .85, fresnel));
-  couleur += uLavande * pow(fresnel, 3.) * .55;
-  // Deux reflets de lumière, comme sur du verre poli.
-  vec3 lumiere = normalize(vec3(.6, .8, .7));
-  float reflet = pow(max(dot(reflect(-lumiere, n), vVue), 0.), 42.);
-  float reflet2 = pow(max(dot(reflect(-normalize(vec3(-.7, -.3, .6)), n), vVue), 0.), 18.) * .35;
-  couleur += uClair * (reflet + reflet2);
-  gl_FragColor = vec4(couleur, 1.);
+  vec3 v = normalize(vVue);
+  float fresnel = pow(1. - max(dot(n, v), 0.), 2.6);
+
+  // ── Le verre ──
+  // Réfraction avec dispersion : rouge, vert et bleu sont déviés un peu différemment, comme dans un prisme.
+  vec3 passe = vec3(
+    decor(refract(-v, n, 1. / 1.40)).r,
+    decor(refract(-v, n, 1. / 1.47)).g,
+    decor(refract(-v, n, 1. / 1.55)).b);
+  vec3 renvoie = decor(reflect(-v, n));
+  // De face, on voit à travers le verre ; sur les bords, il devient miroir (loi de Fresnel).
+  vec3 verre = mix(passe * 1.35, renvoie, .12 + .88 * fresnel);
+  verre += mix(uLavande, uClair, .35) * pow(fresnel, 2.2) * .4;
+  verre += uCuivre * smoothstep(.05, .45, vRelief) * .1;
+  float alphaVerre = clamp(.3 + fresnel * 1.1 + dot(verre, vec3(.33)) * .9, 0., 1.);
+
+  // ── L'écran (face avant de la fenêtre) ──
+  vec2 uv = vBoite.xy / uBoite.xy * .5 + .5;
+  float face = step(uBoite.z * .5, vBoite.z);
+  float barre = step(.915, uv.y);                         // bandeau du navigateur, en haut
+  vec3 page = texture2D(uSite, vec2(uv.x, uv.y / .915)).rgb;
+  vec3 bandeau = uSurface;
+  for (int i = 0; i < 3; i++) {                           // les trois pastilles du navigateur
+    float d = length((uv - vec2(.035 + float(i) * .03, .958)) * vec2(uBoite.x / uBoite.y, 1.));
+    bandeau = mix(bandeau, i == 0 ? uCuivre : (i == 1 ? uClair * .7 : uLavande), 1. - smoothstep(.011, .014, d));
+  }
+  vec3 ecran = mix(page, bandeau, barre) + renvoie * fresnel * .25;
+  vec3 tranche = uSurface * 1.4 + renvoie * .25;           // les côtés de la fenêtre
+  vec3 fenetre = mix(tranche, ecran, face);
+
+  // ── Mélange goutte → fenêtre ──
+  float m = smoothstep(.35, .95, uMorph);
+  vec3 couleur = mix(verre, fenetre, m);
+  float alpha = mix(alphaVerre, 1., m);
+  // Coins arrondis : on efface ce qui dépasse du rectangle arrondi.
+  float coins = 1. - smoothstep(-.004, .004, rectangle(vBoite.xy, uBoite.xy, .09));
+  alpha *= mix(1., coins, smoothstep(.6, 1., uMorph));
+  gl_FragColor = vec4(couleur * alpha, alpha);
 }`

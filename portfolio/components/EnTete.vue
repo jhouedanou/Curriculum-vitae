@@ -9,13 +9,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', lire))
 
 <template>
   <header class="tete" :class="{ cache }">
-    <a href="#haut" class="marque" aria-label="Jean Luc Houédanou, accueil"><Logo /><span>Jean Luc Houédanou</span></a>
+    <NuxtLink to="/" class="marque" aria-label="Jean Luc Houédanou, accueil"><Logo /><span>Jean Luc Houédanou</span></NuxtLink>
     <nav class="liens mono" :aria-label="t('Navigation principale', 'Main navigation')">
-      <a href="#projets">{{ t('Projets', 'Work') }}</a>
-      <a href="#services">{{ t('Services', 'Services') }}</a>
-      <a href="#contact">Contact</a>
+      <NuxtLink :to="{ path: '/', hash: '#projets' }">{{ t('Projets', 'Work') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#services' }">{{ t('Services', 'Services') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#contact' }">Contact</NuxtLink>
     </nav>
-    <a href="#contact" class="appel mono">{{ t('Parlons de ton projet', 'Let’s talk') }}<span aria-hidden="true">↗</span></a>
+    <NuxtLink :to="{ path: '/', hash: '#contact' }" class="appel mono">{{ t('Parlons de ton projet', 'Let’s talk') }}<span aria-hidden="true">↗</span></NuxtLink>
   </header>
 </template>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useLangue()
 const section = ref<HTMLElement | null>(null)
+let contexte: { revert: () => void } | null = null
 const services = computed(() => [
   { nom: t('Développement web', 'Web development'), texte: t('Applications et sites avec Vue, Nuxt, Laravel et PHP. Du prototype à la mise en production.', 'Apps and sites with Vue, Nuxt, Laravel and PHP. From prototype to production.'), outils: 'Vue · Nuxt · Laravel · Supabase' },
   { nom: t('Design d’interface', 'Interface design'), texte: t('Maquettes Figma, design systems, puis intégration fidèle au pixel près.', 'Figma mockups, design systems, then pixel-faithful integration.'), outils: 'Figma · Adobe XD · UI/UX' },
@@ -9,8 +10,11 @@ const services = computed(() => [
 onMounted(() => {
   if (useCalme()) return
   const { $gsap } = useNuxtApp()
-  $gsap.fromTo(section.value!.querySelectorAll('.service'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: section.value, start: 'top 70%' } })
+  contexte = $gsap.context(() => {
+    $gsap.fromTo('.service', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: section.value, start: 'top 70%' } })
+  }, section.value!)
 })
+onBeforeUnmount(() => contexte?.revert())
 </script>
 
 <template>

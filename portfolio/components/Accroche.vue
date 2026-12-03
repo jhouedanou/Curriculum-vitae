@@ -3,6 +3,7 @@
 const { t, langue } = useLangue()
 const fini = useState('chargement-fini', () => false)
 const titre = ref<HTMLElement | null>(null)
+const site = ref<string | null>(null)   // nom du site affiché dans la fenêtre 3D
 let decoupe: { revert: () => void } | null = null
 
 const animer = async () => {
@@ -23,7 +24,8 @@ onMounted(() => { if (fini.value) animer() })
 
 <template>
   <section id="haut" class="accroche enveloppe">
-    <div class="accroche-fond"><ClientOnly><Forme /></ClientOnly></div>
+    <div class="accroche-fond"><ClientOnly><Forme @site="site = $event" /></ClientOnly></div>
+    <p class="mono accroche-site" :class="{ visible: site }" aria-hidden="true">{{ t('Idée devenue site', 'Idea turned website') }} : <b>{{ site }}</b></p>
     <p class="mono accroche-repere">{{ t('Développeur web full stack indépendant', 'Independent full-stack web developer') }} · Abidjan</p>
     <h1 ref="titre" class="titre accroche-titre" :key="langue">
       <template v-if="langue === 'fr'">Je transforme des idées en produits <em>vivants.</em></template>
@@ -41,6 +43,10 @@ onMounted(() => { if (fini.value) animer() })
 .accroche-fond { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 72% 42%, rgba(137, 148, 228, .16), transparent 70%), radial-gradient(ellipse 45% 40% at 30% 80%, rgba(194, 122, 91, .12), transparent 70%); }
 .accroche-repere, .accroche-titre, .accroche-bas { position: relative; }
 .accroche-repere { color: var(--doux); }
+.accroche-site { position: absolute; right: var(--bord); top: calc(var(--etat) + 96px); color: var(--doux); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.accroche-site.visible { opacity: 1; transform: none; }
+.accroche-site b { color: var(--cuivre-clair); font-weight: 500; }
+@media (max-width: 900px) { .accroche-site { display: none; } }
 .accroche-titre { font-size: clamp(52px, 11.4vw, 196px); max-width: 11ch; text-wrap: balance; }
 .accroche-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-top: clamp(16px, 2vw, 28px); border-top: 1px solid var(--trait); }
 .accroche-bas p { max-width: 38ch; color: var(--doux); font-size: clamp(16px, 1.35vw, 21px); }

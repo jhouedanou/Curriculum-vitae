@@ -1,0 +1,65 @@
+<script setup lang="ts">
+// Formulaire de contact : envoi vers Basin, sans quitter la page, avec un jeton reCAPTCHA v3.
+// Le script de Google n'est chargé qu'au premier clic dans le formulaire.
+const { t } = useLangue()
+const CLE = '6Les66kUAAAAANyLrgkl7iuN4JUpNlB5upaMovI4' // clé de site reCAPTCHA fournie par Basin
+const etat = ref<'' | 'envoi' | 'ok' | 'erreur'>('')
+let charge = false
+
+const chargerRecaptcha = () => {
+  if (charge) return
+  charge = true
+  const s = document.createElement('script')
+  s.src = `https://www.google.com/recaptcha/api.js?render=${CLE}&badge=bottomleft`; s.async = true
+  document.head.appendChild(s)
+}
+const jeton = () => new Promise<string>(resolve => {
+  const g = (window as any).grecaptcha
+  if (!g?.ready) return resolve('')
+  const limite = setTimeout(() => resolve(''), 8000)
+  g.ready(() => g.execute(CLE, { action: 'submit' }).then((j: string) => { clearTimeout(limite); resolve(j) }).catch(() => { clearTimeout(limite); resolve('') }))
+})
+const envoyer = async (e: Event) => {
+  const form = e.target as HTMLFormElement
+  if (etat.value === 'envoi') return
+  etat.value = 'envoi'
+  try {
+    const donnees = new FormData(form)
+    const j = await jeton()
+    if (j) { donnees.set('g-recaptcha-response', j); donnees.set('g-recaptcha-version', 'v3') }
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: donnees })
+    if (!r.ok) throw new Error('HTTP ' + r.status)
+    form.reset(); etat.value = 'ok'
+  } catch { etat.value = 'erreur' }
+}
+</script>
+
+<template>
+  <form class="formulaire" action="https://usebasin.com/f/92bbd2d1503a" method="POST" @submit.prevent="envoyer" @focusin="chargerRecaptcha">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <label><span class="mono">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
+    <label><span class="mono">Email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="large"><span class="mono">{{ t('Ton projet', 'Your project') }}</span><textarea name="message" rows="4" required /></label>
+    <input type="hidden" name="subject" value="Portfolio : nouveau message">
+    <div class="large bas">
+      <button type="submit" class="mono envoyer" :disabled="etat === 'envoi'">{{ etat === 'envoi' ? t('Envoi…', 'Sending…') : t('Envoyer le message', 'Send message') }} <span aria-hidden="true">↗</span></button>
+      <p v-if="etat === 'ok'" role="status">{{ t('Message envoyé. Je te réponds vite.', 'Message sent. I will reply soon.') }}</p>
+      <p v-if="etat === 'erreur'" role="status" class="erreur">{{ t('Envoi impossible. Écris-moi à jhouedanou@gmail.com.', 'Could not send. Please email jhouedanou@gmail.com.') }}</p>
+    </div>
+  </form>
+</template>
+
+<style scoped>
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+.large { grid-column: 1 / -1; }
+label { display: grid; gap: 10px; }
+label span { color: var(--doux); }
+input, textarea { width: 100%; padding: 10px 0 12px; background: none; border: 0; border-bottom: 1px solid var(--trait); color: var(--clair); font: 300 clamp(20px, 2vw, 28px)/1.3 var(--titre); outline: none; resize: vertical; transition: border-color .3s; }
+input:focus, textarea:focus { border-color: var(--cuivre-clair); }
+.bas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.envoyer { display: inline-flex; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s; }
+.envoyer:hover { background: var(--cuivre-clair); }
+.envoyer[disabled] { opacity: .6; cursor: default; }
+.erreur { color: var(--cuivre-clair); }
+@media (max-width: 720px) { .formulaire { grid-template-columns: 1fr; } }
+</style>
