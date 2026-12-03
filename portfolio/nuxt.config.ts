@@ -62,7 +62,12 @@ export default defineNuxtConfig({
     },
   },
   // projects-data.js (à la racine du dépôt) reste la source unique des projets.
-  vite: { server: { fs: { allow: [DEPOT] } } },
+  vite: {
+    server: { fs: { allow: [DEPOT] } },
+    // Noms de fichiers sans le nom de la page : la page « [slug] » donnait « _slug_.css », et GitHub Pages
+    // ignore les fichiers qui commencent par « _ ». La page projet perdait alors son style une fois sur deux.
+    build: { rollupOptions: { output: { assetFileNames: 'actifs/f-[hash][extname]' } } },
+  },
   hooks: {
     // Les miniatures vivent dans assets/projets à la racine du dépôt : on les copie avant chaque build.
     'build:before': () => {
