@@ -38,7 +38,8 @@ Les règles anti-slop ci-dessus ne s'appliquent pas au dossier `portfolio/` (sit
 
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
 - `projects-data.js` : projets du portfolio. `portfolio/data/projets.ts` le lit sans rien recopier.
-- `index.html` : le portfolio (version classique, page d'accueil). `galerie.html` : la galerie circulaire, avec seulement les projets et le formulaire de contact. Un interrupteur dans l'en-tête relie les deux ; leurs boutons d'en-tête ont le même style.
+- Portfolio en ligne : les sources sont dans `portfolio/` (Nuxt 3). Les fichiers `index.html`, `200.html`, `404.html`, `actifs/`, `projets/`, `cas/` à la racine sont **construits** : ne pas les modifier à la main. Après un changement dans `portfolio/` ou `projects-data.js`, lancer `npm run racine` dans `portfolio/`, puis commiter.
+- `classique.html` : l'ancien portfolio. `galerie.html` : la galerie circulaire. `portfolio-vr.html` : le mode VR.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
 - CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.
 - CV Markdown et classiques : `python job-bot/outils/maj_experience.py --pdf`.

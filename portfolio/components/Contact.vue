@@ -21,6 +21,11 @@ const { t } = useLangue()
         <a href="https://www.linkedin.com/in/jlhouedanou/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://houedanou.com" target="_blank" rel="noopener">Blog</a>
       </span>
+      <span class="liens">
+        <a href="/classique.html">{{ t('Version classique', 'Classic version') }}</a>
+        <a href="/galerie.html">{{ t('Galerie', 'Gallery') }}</a>
+        <a href="/portfolio-vr.html">VR</a>
+      </span>
       <span>Abidjan, Côte d’Ivoire</span>
     </div>
   </footer>

@@ -110,13 +110,13 @@ h1, h2, h3, p { margin: 0; }
 </style>
 </head>
 <body>
-<noscript><p style="padding:16px"><a href="index.html">Ouvrir le portfolio</a></p></noscript>
+<noscript><p style="padding:16px"><a href="classique.html">Ouvrir le portfolio</a></p></noscript>
 <div class="app">
   <header class="barre">
     <span class="marque">Jean Luc Houédanou</span>
     <div class="barre-droite">
       <div class="mode" role="group" aria-label="Version du portfolio">
-        <a id="mode-classique" href="index.html"></a>
+        <a id="mode-classique" href="classique.html"></a>
         <span id="mode-galerie" class="actif" aria-current="page"></span>
       </div>
       <button type="button" class="bouton" id="langue"></button>
@@ -130,7 +130,7 @@ h1, h2, h3, p { margin: 0; }
       <div class="ou">
         <small id="ou-avant"></small>
         <h1 id="ou-titre"></h1>
-        <a id="ou-entrer" href="index.html"></a>
+        <a id="ou-entrer" href="classique.html"></a>
       </div>
       <div class="aide">
         <div class="fleches">
@@ -262,14 +262,14 @@ function legende() {
   $('ou-avant').textContent = t.avant;
   $('ou-titre').textContent = t.col[s.groupe];
   $('ou-entrer').hidden = !col; $('ou-entrer').textContent = t.entrer + ' →';
-  if (col) $('ou-entrer').href = 'index.html?filtre=' + s.groupe + '&lang=' + langue + '#projets';
+  if (col) $('ou-entrer').href = 'classique.html?filtre=' + s.groupe + '&lang=' + langue + '#projets';
 }
 function textes() {
   const t = T[langue]; document.documentElement.lang = langue;
   $('mode-galerie').textContent = t.galerie; $('mode-classique').textContent = t.classique; $('langue').textContent = t.langue;
   $('langue').setAttribute('aria-label', langue === 'fr' ? 'Passer en anglais' : 'Passer en français');
   $('aide-texte').textContent = t.aide; courant = -1;
-  $('mode-classique').href = 'index.html?lang=' + langue;
+  $('mode-classique').href = 'classique.html?lang=' + langue;
   const c = t.contact; $('ouvrir-contact').textContent = c.bouton; $('contact-titre').textContent = c.titre; $('contact-texte').textContent = c.texte;
   $('l-nom').textContent = c.nom; $('l-email').textContent = c.email; $('l-sujet').textContent = c.sujet; $('l-message').textContent = c.message; $('c-envoyer').textContent = c.envoyer;
 }

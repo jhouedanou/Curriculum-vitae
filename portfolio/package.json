@@ -8,7 +8,7 @@
     "generate": "node scripts-sitemap.mjs && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "apercu": "NUXT_APP_BASE_URL=/next/ npm run generate && rm -rf ../next && cp -r .output/public ../next"
+    "racine": "npm run generate && node scripts-racine.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

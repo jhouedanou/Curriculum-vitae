@@ -1,8 +1,10 @@
 name: Publier le site (GitHub Pages)
 
 # Construit le nouveau portfolio (portfolio/, Nuxt 3) et publie tout le site.
-# Pour l'instant, ce workflow ne se lance qu'à la main : GitHub Pages sert encore la branche main telle quelle.
-# À la bascule : Settings → Pages → Source « GitHub Actions », puis ajouter ici « push: branches: [main] ».
+# Pour l'instant, GitHub Pages sert la branche main telle quelle : le site construit est copié à la racine du dépôt
+# par « npm run racine » (dossier portfolio/). Ce workflow est une solution plus propre, à activer plus tard :
+# Settings → Pages → Source « GitHub Actions », puis ajouter ici « push: branches: [main] » et retirer du dépôt
+# les fichiers construits (index.html, 200.html, 404.html, actifs/, projets/, cas/).
 on:
   workflow_dispatch:
 
@@ -32,13 +34,13 @@ jobs:
           npm run generate
       - name: Assembler le site
         run: |
-          mkdir -p site/classique
+          mkdir -p site
           # Le nouveau portfolio à la racine.
           cp -r portfolio/.output/public/. site/
-          # L'ancien site sous /classique/, avec ses fichiers.
-          cp index.html site/classique/index.html
-          cp galerie.html portfolio-vr.html portfolio-vr.js projects-data.js 1764523183346.jpg site/classique/
-          cp -r assets site/classique/assets
+          # L'ancien site, la galerie et le mode VR, à leurs adresses actuelles.
+          cp classique.html galerie.html portfolio-vr.html portfolio-vr.js projects-data.js 1764523183346.jpg site/
+          cp -r assets site/assets
+          cp -r next site/next
           # Les CV restent à la racine : leurs liens ne changent pas.
           cp ./*.pdf site/
           cp CNAME site/

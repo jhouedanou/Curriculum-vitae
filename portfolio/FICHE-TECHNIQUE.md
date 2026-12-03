@@ -98,7 +98,7 @@ Sur ordinateur : premier affichage en 0,6 seconde, plus grand élément affiché
 10. **Comment gères-tu l'accessibilité ?** Navigation complète au clavier, lien « Aller au contenu », contrastes vérifiés, textes alternatifs, respect de `prefers-reduced-motion`. Lighthouse donne 100.
 11. **Et la performance ?** Polices servies par le site et préchargées, 3D chargée à la demande, images chargées au survol, tree-shaking de Three.js. Je mesure avec Lighthouse.
 12. **Comment évites-tu les fuites de mémoire ?** Chaque composant nettoie en partant : `gsap.context().revert()` pour les animations, `dispose()` pour la géométrie, le matériau et les textures 3D, retrait des écouteurs d'événements.
-13. **Comment le site est-il déployé ?** GitHub Pages, sur un sous-domaine relié par un enregistrement DNS CNAME. Un workflow GitHub Actions construit le site.
+13. **Comment le site est-il déployé ?** GitHub Pages, sur un sous-domaine relié par un enregistrement DNS CNAME. Je construis le site, puis les fichiers générés sont publiés avec le dépôt. Un workflow GitHub Actions est prêt pour automatiser cette étape.
 14. **Comment fonctionne le formulaire sans serveur ?** Il envoie les données à Basin, un service qui me transmet le message. reCAPTCHA v3 donne un jeton qui prouve que l'envoi vient d'un humain.
 15. **Qu'est-ce qui a été le plus difficile ?** Une erreur à la navigation : la palette se fermait pendant qu'une page entrait, et Vue ne trouvait plus où insérer la page. Je l'ai corrigée en donnant à la page son propre conteneur dans `app.vue`.
 
@@ -139,7 +139,7 @@ npm run generate
 ```
 
 ```bash
-npm run apercu
+npm run racine
 ```
 
-`dev` lance le site en local. `generate` le construit dans `.output/public`. `apercu` le construit pour l'adresse `/next/` et le copie dans le dossier `next/` du dépôt.
+`dev` lance le site en local. `generate` le construit dans `.output/public`. `racine` le construit puis le copie à la racine du dépôt, là où GitHub Pages le sert.

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // Liste des projets. Au survol d'une ligne, l'aperçu du projet suit le curseur.
 import { projets as tous } from '~/data/projets'
-import { cas } from '~/data/cas'
+import { ordonner } from '~/data/cas'
 
 // Les projets mis en avant passent en premier.
-const projets = [...tous.filter(p => cas[p.slug]), ...tous.filter(p => !cas[p.slug])]
+const projets = ordonner(tous)
 
 const { t, langue } = useLangue()
 const base = useRuntimeConfig().app.baseURL
