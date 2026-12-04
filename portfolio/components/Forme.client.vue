@@ -4,7 +4,12 @@
 import { sommets, fragments, FENETRE } from '~/shaders/forme'
 import { projets } from '~/data/projets'
 
-const emit = defineEmits<{ site: [titre: string | null] }>()
+const emit = defineEmits<{ site: [site: { titre: string, slug: string } | null], prete: [] }>()
+const fini = useState('chargement-fini', () => false)
+// Vrai tant que la souris est sur la forme : le curseur s'en sert (Curseur.vue).
+const surLaForme = useState('sur-forme', () => false)
+// Vrai dès que le visiteur a survolé ou touché la forme : l'invite n'a plus lieu d'être (Accroche.vue).
+const touchee = useState('forme-touchee', () => false)
 const toile = ref<HTMLCanvasElement | null>(null)
 // ?sans3d dans l'adresse retire la toile 3D : utile pour mesurer le reste de la page.
 // L'adresse est lue dès le chargement (script en tête de page), avant que le routeur ne la réécrive.
@@ -38,7 +43,7 @@ onMounted(async () => {
     }
     return textures.get(i)!
   }
-  let rang = 0
+  let rang = 0, courant = 0
 
   const uniformes = {
     uTemps: { value: 0 }, uForce: { value: .26 }, uMorph: { value: 0 }, uSouris: { value: new THREE.Vector2() },
@@ -71,21 +76,38 @@ onMounted(async () => {
     const r = el.getBoundingClientRect()
     centre.copy(forme.position).project(camera)
     const cx = r.left + (centre.x * .5 + .5) * r.width, cy = r.top + (-centre.y * .5 + .5) * r.height
-    return Math.hypot(x - cx, y - cy) < r.height * (large ? .3 : .2)
+    return Math.hypot(x - cx, y - cy) < r.height * (large ? .38 : .3)
   }
   const changer = (etat: boolean) => {
     if (etat === dessus) return
     dessus = etat
-    if (etat) { uniformes.uSite.value = texture(rang); emit('site', sites[rang].title); rang = (rang + 1) % sites.length; texture(rang) }
+    if (etat) { courant = rang; uniformes.uSite.value = texture(rang); emit('site', { titre: sites[rang].title, slug: sites[rang].slug }); rang = (rang + 1) % sites.length; texture(rang) }
     else emit('site', null)
+  }
+  // Le visiteur agit lui-même : la démonstration s'arrête et l'invite disparaît pour la session.
+  let demo: ReturnType<typeof setTimeout>[] = []
+  const agir = (etat: boolean) => {
+    if (etat && !touchee.value) { touchee.value = true; try { sessionStorage.setItem('forme-touchee', '1') } catch {} }
+    if (etat) { demo.forEach(clearTimeout); demo = [] }
+    changer(etat)
   }
   const bouger = (e: PointerEvent) => {
     cible.set(e.clientX / window.innerWidth - .5, e.clientY / window.innerHeight - .5)
-    if (e.pointerType === 'mouse') changer(surForme(e.clientX, e.clientY))
+    if (e.pointerType !== 'mouse') return
+    const sur = surForme(e.clientX, e.clientY)
+    surLaForme.value = sur
+    if (sur || !demo.length) agir(sur)
   }
   // Au doigt : un appui sur la forme la transforme, un second la ramène.
-  const appuyer = (e: PointerEvent) => { if (e.pointerType !== 'mouse' && surForme(e.clientX, e.clientY)) changer(!dessus) }
-  window.addEventListener('pointermove', bouger); window.addEventListener('pointerdown', appuyer)
+  const appuyer = (e: PointerEvent) => { if (e.pointerType !== 'mouse' && surForme(e.clientX, e.clientY)) agir(!dessus) }
+  // À la souris : un clic sur la fenêtre ouvre la page du projet affiché.
+  const cliquer = (e: MouseEvent) => {
+    if ((e as PointerEvent).pointerType !== 'mouse' || e.button !== 0 || !dessus || !surForme(e.clientX, e.clientY)) return
+    if ((e.target as HTMLElement).closest('a, button, input, textarea')) return
+    surLaForme.value = false
+    navigateTo('/projets/' + sites[courant].slug)
+  }
+  window.addEventListener('pointermove', bouger); window.addEventListener('pointerdown', appuyer); window.addEventListener('click', cliquer)
 
   let visible = true
   const veilleur = new IntersectionObserver(([e]) => { visible = e.isIntersecting }); veilleur.observe(el)
@@ -116,10 +138,18 @@ onMounted(async () => {
   }
   if (calme) rendu.render(scene, camera); else dessiner()
   el.classList.add('pret')
+  if (!calme) {
+    emit('prete')
+    try { touchee.value = sessionStorage.getItem('forme-touchee') === '1' } catch {}
+    // Démonstration, une seule fois : après le chargement, la forme devient fenêtre un instant, puis revient.
+    const montrer = () => { if (touchee.value || dessus) return; demo = [setTimeout(() => changer(true), 1400), setTimeout(() => { demo = []; changer(false) }, 3000)] }
+    if (fini.value) montrer(); else { const arret = watch(fini, v => { if (v) { arret(); montrer() } }) }
+  }
 
   nettoyer = () => {
     cancelAnimationFrame(image); veilleur.disconnect()
-    window.removeEventListener('resize', taille); window.removeEventListener('pointermove', bouger); window.removeEventListener('pointerdown', appuyer)
+    window.removeEventListener('resize', taille); window.removeEventListener('pointermove', bouger); window.removeEventListener('pointerdown', appuyer); window.removeEventListener('click', cliquer)
+    demo.forEach(clearTimeout); surLaForme.value = false
     textures.forEach(t => t.dispose())
     forme.geometry.dispose(); (forme.material as InstanceType<typeof THREE.ShaderMaterial>).dispose(); rendu.dispose()
   }
