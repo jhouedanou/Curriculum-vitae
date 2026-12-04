@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Liste des projets. Au survol d'une ligne, l'aperçu du projet suit le curseur.
 import { projets as tous } from '~/data/projets'
-import { ordonner } from '~/data/cas'
+import { ordonner, captures } from '~/data/cas'
 
 // Les projets mis en avant passent en premier.
 const projets = ordonner(tous)
@@ -16,6 +16,8 @@ const section = ref<HTMLElement | null>(null)
 let versX: (v: number) => void = () => {}, versY: (v: number) => void = () => {}
 let contexte: { revert: () => void } | null = null
 
+// Miniature d'une ligne : l'image du projet, sinon sa grande capture s'il en a une.
+const vignette = (p: (typeof projets)[number]) => p.image || captures(p.slug)[0] || null
 const numero = (i: number) => String(i + 1).padStart(2, '0')
 const role = (p: (typeof projets)[number]) => (langue.value === 'en' && p.roleEn ? p.roleEn : p.role)
 
@@ -50,6 +52,11 @@ onBeforeUnmount(() => contexte?.revert())
       <li v-for="(p, i) in projets" :key="p.id">
         <NuxtLink :to="'/projets/' + p.slug" class="ligne" :class="{ estompe: actif !== null && actif !== i }"
            @pointerenter="actif = i" @pointerleave="actif = null" @focus="actif = i" @blur="actif = null">
+          <!-- Miniature : visible sur petit écran seulement, où l'aperçu au survol n'existe pas. -->
+          <span class="vignette" aria-hidden="true">
+            <img v-if="vignette(p)" :src="base + vignette(p)" alt="" width="88" height="55" loading="lazy" decoding="async">
+            <Logo v-else />
+          </span>
           <span class="mono num">{{ numero(i) }}</span>
           <span class="nom">{{ p.title }}</span>
           <span class="mono role">{{ role(p) }}</span>
@@ -76,6 +83,7 @@ onBeforeUnmount(() => contexte?.revert())
 .ligne:hover, .ligne:focus-visible { padding-inline: 14px; }
 .num, .role, .pile { color: var(--doux); }
 .nom { font: 300 clamp(22px, 2.7vw, 44px)/1.08 var(--titre); letter-spacing: -.02em; }
+.vignette { display: none; }
 .fleche { justify-self: end; color: var(--cuivre-clair); transform: translate(-8px, 8px); opacity: 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
 .ligne:hover .fleche, .ligne:focus-visible .fleche { transform: none; opacity: 1; }
 .apercu { position: fixed; left: 0; top: 0; z-index: 30; width: clamp(260px, 26vw, 440px); aspect-ratio: 8 / 5; margin: -14% 0 0 28px; overflow: hidden; border-radius: 6px; pointer-events: none; clip-path: inset(50% 0 50% 0); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1); }
@@ -83,7 +91,13 @@ onBeforeUnmount(() => contexte?.revert())
 .apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.12); transition: opacity .35s, transform .9s cubic-bezier(.2, .8, .2, 1); }
 .apercu img.montre { opacity: 1; transform: none; }
 @media (max-width: 900px) {
-  .ligne { grid-template-columns: 36px minmax(0, 1fr) 20px; }
+  .ligne { grid-template-columns: 88px minmax(0, 1fr) 20px; grid-template-areas: "vignette num fleche" "vignette nom fleche"; align-items: center; column-gap: 16px; row-gap: 4px; }
+  .vignette { grid-area: vignette; display: grid; place-items: center; width: 88px; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 6px; background: var(--papier); color: var(--doux); }
+  .vignette img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .vignette :deep(svg) { width: 20px; height: 20px; }
+  .num { grid-area: num; align-self: end; }
+  .nom { grid-area: nom; align-self: start; }
+  .fleche { grid-area: fleche; }
   .role, .pile { display: none; }
   .fleche { opacity: 1; transform: none; }
 }
