@@ -24,7 +24,7 @@ export default defineNuxtConfig({
   },
   // GitHub Pages (Jekyll) ignore les dossiers et fichiers qui commencent par « _ » : on les évite.
   experimental: { payloadExtraction: false },
-  nitro: { prerender: { crawlLinks: true, failOnError: false } },
+  nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai'] } },   // /essai : page d'essai, sans lien depuis le site
   app: {
     // Le site est d'abord publié sous /next/ ; la variable NUXT_APP_BASE_URL fixe le chemin.
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
