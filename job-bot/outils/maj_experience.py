@@ -69,6 +69,14 @@ def faire_pdf(noms: list[str]) -> None:
         print("PDF", n[:-3] + ".pdf")
     for n in paires[1::2]:
         print("PDF", n)
+    # Les PDF refaits sont allégés (images réduites). Sans pypdf ou Pillow, ils restent tels quels.
+    try:
+        from compresser_pdf import compresser
+        for n in [m[:-3] + ".pdf" for m in md] + paires[1::2]:
+            avant, apres = compresser(DEPOT / n)
+            print(f"  allégé : {n} {avant // 1024} Ko -> {apres // 1024} Ko")
+    except ImportError:
+        print("  pypdf ou Pillow absent : PDF non allégés")
 
 
 def main() -> int:
