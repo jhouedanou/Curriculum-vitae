@@ -34,6 +34,7 @@ onMounted(() => {
   <section id="projets" class="section enveloppe" @pointermove="suivre">
     <p class="etiquette repere">{{ t('Projets choisis', 'Selected work') }} <span class="compte">({{ projets.length }})</span></p>
     <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
+    <p class="intro">{{ t('Sites, applications et jeux développés pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne : ouvrez-le pour voir le site.', 'Websites, apps and games built for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live: open it to see the site.') }}</p>
     <ol class="liste">
       <li v-for="(p, i) in projets" :key="p.id">
         <NuxtLink :to="'/projets/' + p.slug" class="ligne" :class="{ estompe: actif !== null && actif !== i }"
@@ -60,7 +61,8 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.grand { font-size: clamp(38px, 6.4vw, 108px); max-width: 14ch; margin-bottom: clamp(32px, 6vw, 88px); text-wrap: balance; }
+.grand { font-size: clamp(38px, 6.4vw, 108px); max-width: 14ch; margin-bottom: clamp(20px, 2.6vw, 36px); text-wrap: balance; }
+.intro { max-width: 46ch; margin-bottom: clamp(32px, 6vw, 88px); color: var(--doux); font-size: clamp(16px, 1.35vw, 21px); }
 .compte { color: var(--cuivre-clair); }
 .liste { border-top: 1px solid var(--trait); }
 .ligne { display: grid; grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .9fr); align-items: baseline; gap: 16px; padding-block: clamp(14px, 1.7vw, 24px); border-bottom: 1px solid var(--trait); transition: opacity .35s, padding .45s cubic-bezier(.2, .8, .2, 1); }

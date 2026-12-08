@@ -15,13 +15,13 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
       <template v-if="site">{{ t('Idée devenue site', 'Idea turned website') }} : <NuxtLink :to="'/projets/' + site.slug" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></template>
       <b v-else-if="invite" class="invite"><span class="souris">{{ t('Survole la forme', 'Hover the shape') }}</span><span class="doigt">{{ t('Touche la forme', 'Tap the shape') }}</span></b>
     </p>
-    <p class="etiquette accroche-repere">{{ t('Développeur web full stack indépendant', 'Independent full-stack web developer') }} · Abidjan</p>
-    <h1 class="titre accroche-titre">
+    <h1 class="etiquette accroche-repere">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</h1>
+    <p class="titre accroche-titre">
       <template v-if="langue === 'fr'">Je transforme des idées en produits <em>vivants.</em></template>
       <template v-else>I turn ideas into <em>living</em> products.</template>
-    </h1>
+    </p>
     <div class="accroche-bas">
-      <p>{{ t('Je conçois, je développe et je mets en ligne des sites et des applications web, du premier pixel au dernier serveur.', 'I design, build and ship websites and web apps, from the first pixel to the last server.') }}</p>
+      <p>{{ t('Je conçois, je développe et je mets en ligne des sites et des applications web pour les entreprises de Côte d’Ivoire et d’ailleurs, du premier pixel au dernier serveur.', 'I design, build and ship websites and web apps for companies in Côte d’Ivoire and beyond, from the first pixel to the last server.') }}</p>
       <a href="#projets" class="etiquette defiler">{{ t('Voir les projets', 'See the work') }}</a>
     </div>
   </section>
