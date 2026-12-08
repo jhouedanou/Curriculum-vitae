@@ -15,8 +15,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/fonts'],
   fonts: {
     families: [
-      { name: 'Figtree', provider: 'google', weights: [400, 500, 700], styles: ['normal'], subsets: ['latin'], global: true },
-      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], styles: ['normal'], subsets: ['latin'], global: true },
+      { name: 'Figtree', provider: 'google', weights: [400, 700], styles: ['normal'], subsets: ['latin'], global: true },
     ],
     defaults: { preload: true },
     // Dossier sans « _ » au début : GitHub Pages ignore les dossiers qui commencent par un tiret bas.
@@ -52,8 +51,8 @@ export default defineNuxtConfig({
         type: 'application/ld+json',
         innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Jean Luc Houédanou', jobTitle: 'Développeur web full stack indépendant', url: SITE, address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' }, sameAs: ['https://github.com/jhouedanou', 'https://www.linkedin.com/in/jlhouedanou/', 'https://houedanou.com'] }),
       }, {
-        // Exécuté avant l'affichage : marque la page quand les polices sont prêtes.
-        innerHTML: "window.__sans3d=/[?&]sans3d/.test(location.search);document.documentElement.classList.add('js');var f=function(){document.documentElement.classList.add('polices')};document.fonts&&document.fonts.ready?document.fonts.ready.then(f):f();setTimeout(f,1500)",
+        // Exécuté avant l'affichage : ?sans3d coupe la forme 3D (tests de performance).
+        innerHTML: "window.__sans3d=/[?&]sans3d/.test(location.search)",
         tagPosition: 'head',
       }],
       link: [

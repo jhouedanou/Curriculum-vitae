@@ -1,20 +1,21 @@
 <script setup lang="ts">
 const { t } = useLangue()
+const { affiche, tel, whatsapp } = useContact()
 </script>
 
 <template>
   <footer id="contact" class="contact enveloppe">
-    <p class="mono repere">Contact</p>
+    <p class="etiquette repere">Contact</p>
     <h2 class="titre enorme">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
     <div class="deux">
       <div>
         <p class="texte">{{ t('Un projet, une idée, une refonte ? Raconte-moi. Je réponds vite, avec des mots simples et des pistes concrètes.', 'A project, an idea, a rebuild? Tell me. I answer quickly, with plain words and concrete ideas.') }}</p>
         <a class="courriel" href="mailto:jhouedanou@gmail.com">jhouedanou@gmail.com <span aria-hidden="true">↗</span></a>
-        <p class="mono tel">+225 07 48 34 82 21</p>
+        <p class="etiquette tel"><a :href="tel">{{ affiche }}</a><a :href="whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a></p>
       </div>
       <Formulaire />
     </div>
-    <div class="pied mono">
+    <div class="pied etiquette">
       <span>© 2026 Jean Luc Houédanou</span>
       <span class="liens">
         <a href="https://github.com/jhouedanou" target="_blank" rel="noopener">GitHub</a>
@@ -36,10 +37,13 @@ const { t } = useLangue()
 .enorme { font-size: clamp(44px, 9vw, 168px); max-width: 12ch; text-wrap: balance; }
 .deux { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 88px); align-items: start; }
 .texte { color: var(--doux); max-width: 34ch; font-size: clamp(16px, 1.35vw, 21px); }
-.tel { margin-top: 18px; color: var(--doux); }
+.tel { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; color: var(--doux); }
+.tel a { display: inline-flex; align-items: center; min-height: 44px; }
+.tel a:hover { color: var(--clair); }
 @media (max-width: 900px) { .deux { grid-template-columns: 1fr; } }
-.courriel { display: inline-flex; gap: 14px; margin-top: 28px; font: 300 clamp(20px, 2.2vw, 34px)/1.1 var(--titre); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
-.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: clamp(72px, 10vw, 160px); padding-top: 20px; border-top: 1px solid var(--trait); color: var(--doux); }
-.liens { display: flex; gap: 24px; }
+.courriel { display: inline-flex; align-items: center; min-height: 44px; gap: 14px; margin-top: 28px; font: 300 clamp(20px, 2.2vw, 34px)/1.1 var(--titre); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
+.pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: clamp(72px, 10vw, 160px); padding-top: 20px; border-top: 1px solid var(--trait); color: var(--doux); }
+.liens { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.liens a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .liens a:hover { color: var(--clair); }
 </style>

@@ -12,12 +12,15 @@ let avant: HTMLElement | null = null
 
 interface Commande { nom: string; aide: string; faire: () => void }
 
+const contact = useContact()
 const commandes = computed<Commande[]>(() => [
   { nom: t('Projets', 'Work'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#projets' }) },
   { nom: 'Services', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#services' }) },
   { nom: 'Contact', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#contact' }) },
   { nom: t('Passer en anglais', 'Switch to French'), aide: t('Langue', 'Language'), faire: basculer },
   { nom: copie.value ? t('Adresse copiée', 'Address copied') : t('Copier mon e-mail', 'Copy my email'), aide: 'jhouedanou@gmail.com', faire: copier },
+  { nom: t('Écrire sur WhatsApp', 'Message on WhatsApp'), aide: contact.affiche, faire: () => window.open(contact.whatsapp.value, '_blank', 'noopener') },
+  { nom: t('Appeler', 'Call'), aide: contact.affiche, faire: () => { window.location.href = contact.tel } },
   { nom: t('Télécharger le CV', 'Download résumé'), aide: 'PDF', faire: () => { window.location.href = '/' + (t('fr', 'en') === 'fr' ? 'CV_Jean_Luc_Houedanou_FR.pdf' : 'CV_Jean_Luc_Houedanou_EN.pdf') } },   // les CV sont à la racine du site
   { nom: 'GitHub', aide: t('Lien', 'Link'), faire: () => window.open('https://github.com/jhouedanou', '_blank', 'noopener') },
   ...projets.map(p => ({ nom: p.title, aide: t('Projet', 'Project'), faire: () => navigateTo('/projets/' + p.slug) })),
@@ -64,11 +67,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', clavier))
         <input ref="champ" v-model="recherche" type="text" class="champ" :placeholder="t('Chercher une rubrique, un projet, une action…', 'Search a section, a project, an action…')" autocomplete="off" spellcheck="false">
         <ul class="liste" role="listbox">
           <li v-for="(c, i) in resultats" :key="c.nom + c.aide" role="option" :aria-selected="i === choix" :class="{ actif: i === choix }" @pointermove="choix = i" @click="lancer(c)">
-            <span>{{ c.nom }}</span><span class="mono">{{ c.aide }}</span>
+            <span>{{ c.nom }}</span><span class="etiquette">{{ c.aide }}</span>
           </li>
           <li v-if="!resultats.length" class="vide">{{ t('Aucun résultat', 'No result') }}</li>
         </ul>
-        <p class="mono aide"><span>↑ ↓ {{ t('choisir', 'select') }}</span><span>↵ {{ t('valider', 'run') }}</span><span>esc {{ t('fermer', 'close') }}</span></p>
+        <p class="etiquette aide"><span>↑ ↓ {{ t('choisir', 'select') }}</span><span>↵ {{ t('valider', 'run') }}</span><span>esc {{ t('fermer', 'close') }}</span></p>
       </div>
     </div>
   </Transition>
@@ -82,8 +85,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', clavier))
 .liste { max-height: 46vh; overflow: auto; padding: 8px; }
 .liste li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 8px; cursor: pointer; }
 .liste li.actif { background: var(--papier); }
-.liste .mono { color: var(--doux); white-space: nowrap; }
-.liste li.actif .mono { color: var(--cuivre-clair); }
+.liste .etiquette { color: var(--doux); white-space: nowrap; }
+.liste li.actif .etiquette { color: var(--cuivre-clair); }
 .vide { color: var(--doux); cursor: default; }
 .aide { display: flex; gap: 22px; padding: 12px 22px; border-top: 1px solid var(--trait); color: var(--doux); }
 .palette-enter-active, .palette-leave-active { transition: opacity .25s; }

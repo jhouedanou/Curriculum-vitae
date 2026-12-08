@@ -28,67 +28,50 @@ const blocs = computed(() => [
 
 useHead({ title: `${p.title} : Jean Luc Houédanou`, meta: [{ name: 'description', content: p.description }] })
 
-const page = ref<HTMLElement | null>(null)
-let contexte: { revert: () => void } | null = null
-onMounted(() => {
-  if (useCalme()) return
-  const { $gsap, $SplitText } = useNuxtApp()
-  contexte = $gsap.context(() => {
-    const s = $SplitText.create('.cas-titre', { type: 'lines', mask: 'lines' })
-    $gsap.fromTo(s.lines, { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: .08, delay: .25 })
-    $gsap.fromTo('.cas-entree', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .07, delay: .55 })
-    // La fenêtre se dévoile de bas en haut ; les blocs de texte montent un à un.
-    $gsap.utils.toArray<HTMLElement>('.fenetre').forEach(bloc => {
-      $gsap.fromTo(bloc, { clipPath: 'inset(100% 0 0 0 round 12px)' }, { clipPath: 'inset(0% 0 0 0 round 12px)', duration: 1.2, ease: 'power4.inOut', scrollTrigger: { trigger: bloc, start: 'top 90%' } })
-    })
-    $gsap.fromTo('.cas-bloc', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.cas-recit', start: 'top 80%' } })
-  }, page.value!)
-})
-onBeforeUnmount(() => contexte?.revert())
 </script>
 
 <template>
-  <main ref="page" class="cas">
+  <main class="cas">
     <header class="cas-tete enveloppe" :class="{ 'sans-image': !images[0] }">
       <!-- Le titre à gauche ; à droite, la capture dans une fenêtre de navigateur (le motif de la forme 3D de l'accueil). -->
       <div class="cas-haut">
         <div>
-          <NuxtLink :to="{ path: '/', hash: '#projets' }" class="mono retour cas-entree">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
-          <p class="mono repere cas-entree">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
+          <NuxtLink :to="{ path: '/', hash: '#projets' }" class="etiquette retour">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
+          <p class="etiquette repere">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
           <h1 class="titre cas-titre">{{ p.title }}</h1>
         </div>
         <figure v-if="images[0]" class="fenetre">
-          <figcaption class="fenetre-barre"><i /><i /><i /><span class="mono">{{ domaine }}</span></figcaption>
+          <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
           <img :src="images[0]" :alt="t('Capture du site ', 'Screenshot of ') + p.title" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
         </figure>
       </div>
       <div class="cas-meta">
-        <p class="chapeau cas-entree">{{ lire(p.description, p.descriptionEn) }}.</p>
-        <dl class="fiche cas-entree">
-          <div><dt class="mono">{{ t('Rôle', 'Role') }}</dt><dd>{{ lire(p.role, p.roleEn) }}</dd></div>
-          <div><dt class="mono">{{ t('Technologies', 'Stack') }}</dt><dd>{{ p.technologies.join(', ') }}</dd></div>
-          <div><dt class="mono">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
+        <p class="chapeau">{{ lire(p.description, p.descriptionEn) }}.</p>
+        <dl class="fiche">
+          <div><dt class="etiquette">{{ t('Rôle', 'Role') }}</dt><dd>{{ lire(p.role, p.roleEn) }}</dd></div>
+          <div><dt class="etiquette">{{ t('Technologies', 'Stack') }}</dt><dd>{{ p.technologies.join(', ') }}</dd></div>
+          <div><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
         </dl>
       </div>
     </header>
 
     <section class="cas-recit enveloppe">
       <article v-for="(b, i) in blocs" :key="b.titre" class="cas-bloc">
-        <h2 class="mono"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
+        <h2 class="etiquette"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
         <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
       </article>
-      <a :href="p.url" target="_blank" rel="noopener" class="mono visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
+      <a :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>
 
     <figure v-if="images[1]" class="fenetre seule enveloppe-fenetre">
-      <figcaption class="fenetre-barre"><i /><i /><i /><span class="mono">{{ domaine }}</span></figcaption>
+      <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
       <img :src="images[1]" :alt="t('Autre vue du site ', 'Another view of ') + p.title" width="1600" height="1000" loading="lazy">
     </figure>
 
     <NuxtLink :to="'/projets/' + suivant.slug" class="suivant enveloppe">
       <span class="suivant-texte">
-        <span class="mono">{{ t('Projet suivant', 'Next project') }}</span>
-        <span class="titre">{{ suivant.title }} <em aria-hidden="true">→</em></span>
+        <span class="etiquette">{{ t('Projet suivant', 'Next project') }}</span>
+        <span class="titre">{{ suivant.title }}</span>
       </span>
       <img v-if="imageSuivant" :src="base + imageSuivant" alt="" loading="lazy" width="800" height="500">
     </NuxtLink>
@@ -100,7 +83,7 @@ onBeforeUnmount(() => contexte?.revert())
 .cas-tete { padding-top: calc(var(--etat) + clamp(96px, 11vw, 150px)); padding-bottom: clamp(32px, 4vw, 56px); }
 .cas-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .cas-tete.sans-image .cas-haut { grid-template-columns: 1fr; }
-.retour { display: inline-block; color: var(--doux); margin-bottom: clamp(28px, 4vw, 56px); }
+.retour { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); margin-bottom: clamp(16px, 3vw, 44px); }
 .retour:hover { color: var(--clair); }
 .cas-titre { font-size: clamp(44px, 7.2vw, 132px); text-wrap: balance; }
 .cas-tete.sans-image .cas-titre { font-size: clamp(46px, 9.4vw, 168px); max-width: 14ch; }
@@ -110,7 +93,7 @@ onBeforeUnmount(() => contexte?.revert())
 .fiche div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--trait); }
 .fiche dt { color: var(--doux); padding-top: 4px; }
 .fiche dd { margin: 0; }
-.lien { color: var(--cuivre-clair); }
+.lien { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); }
 
 /* Récit : trois blocs côte à côte, puis le bouton vers le site. */
 .cas-recit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); padding-block: clamp(40px, 6vw, 96px) clamp(64px, 9vw, 140px); }
@@ -132,12 +115,10 @@ onBeforeUnmount(() => contexte?.revert())
 
 .suivant { display: flex; align-items: center; justify-content: space-between; gap: clamp(24px, 5vw, 80px); padding-block: clamp(48px, 7vw, 110px); border-top: 1px solid var(--trait); }
 .suivant-texte { display: grid; gap: 18px; }
-.suivant .mono { color: var(--doux); }
+.suivant .etiquette { color: var(--doux); }
 .suivant .titre { font-size: clamp(36px, 6.6vw, 116px); transition: color .4s; }
-.suivant em { display: inline-block; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
 .suivant img { width: clamp(180px, 24vw, 380px); height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border-radius: 10px; flex: none; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
 .suivant:hover .titre { color: var(--cuivre-clair); }
-.suivant:hover em { transform: translateX(.2em); }
 .suivant:hover img { transform: scale(1.04) rotate(-1.5deg); }
 @media (max-width: 900px) {
   .cas-haut, .cas-meta, .cas-recit { grid-template-columns: 1fr; }

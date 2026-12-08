@@ -1,0 +1,52 @@
+# Audit anti-slop du portfolio
+
+Skills appliqués : `antislop`, `antislop-ui`, `antislop-layoutmobile`, `antislop-copywriting`, `antislop-code` (dossier `.claude/skills/`). Mode : pendant le travail.
+
+Lecture : portfolio d'un développeur indépendant pour des clients pressés, souvent sur téléphone. Langage visuel : nuit, cuivre, grands titres Fraunces. Réglages : ÉNERGIE 3, RYTHME 2, MOUVEMENT 1 (le site bouge quand le visiteur agit, pas tout seul).
+
+## Corrigé
+
+| Constat | Règle | Correction |
+|---|---|---|
+| Le titre, les projets, les services et la page projet arrivaient en glissant (SplitText, fondus au défilement). | R-19 | Supprimé. Le texte est là dès l'ouverture. SplitText n'est plus chargé. |
+| Écran de chargement d'environ 1,3 s sur ordinateur, et texte caché jusqu'à l'arrivée des polices. | R-19, R-40 | Supprimés. Le titre est visible à 300 ms sur téléphone, tablette et ordinateur. |
+| Rideau de 4 bandes entre deux pages (environ 1,2 s). | R-19 | Supprimé. La page suivante s'affiche tout de suite. |
+| Point vert `#7bd88f` qui pulsait sans fin, couleur hors palette. | R-19, R-29 | Point fixe cuivre clair. Il marque un état réel : disponible pour des missions. |
+| Flèches → ↓ ↗ sur presque tous les liens. | R-08 | Gardées pour les liens qui sortent du site (site du projet, blog, e-mail, WhatsApp) et pour « ← Tous les projets » (retour). Retirées ailleurs. |
+| Police monospace (JetBrains Mono) en majuscules espacées sur 38 étiquettes. | R-06 | Classe `.etiquette` : Figtree 14 px, chiffres à largeur fixe pour l'heure et les numéros. Une police de moins à télécharger. |
+| Graisse 500 sur trois éléments. | Charte | Passés en 700. Figtree n'est plus chargée qu'en 400 et 700. |
+| Cibles tactiles de moins de 44 px (FR / EN, Menu, liens du pied, e-mail, logo, lien du site du projet, page d'essai). | R-03 | Toutes à 44 px de haut au moins. Dans la barre d'état (34 px), une zone invisible élargit les boutons. |
+| Images de l'aperçu au survol sans largeur ni hauteur. | R-40 | `width` et `height` ajoutés. |
+| La page `/essai/` n'avait pas de `h1`. | R-39 | Le grand titre est devenu le `h1`. |
+| Flou sur trois éléments à la fois (barre d'état, palette, barre de contact). | R-10 | La barre de contact a un fond plein. |
+| Bouton d'envoi désactivé avec le curseur normal. | R-39 | `cursor: not-allowed`. |
+
+## Ajouté
+
+- Barre du bas sur téléphone et tablette : WhatsApp et Appeler, toujours visibles, 48 px de haut. Elle ne cache pas le pied de page.
+- Lien WhatsApp dans l'en-tête sur ordinateur, numéro et WhatsApp dans le contact, deux commandes dans la palette.
+
+## Gardé, avec la raison
+
+- **Thème sombre seul** : c'est le design system du dépôt (`CLAUDE.md`).
+- **Forme 3D et sa courte démonstration** : elle montre de vrais sites et réagit au visiteur. Coupée en mode « réduire les animations ».
+- **Défilement Lenis** : il suit la molette. Coupé en mode « réduire les animations ».
+- **Aperçu qui suit la souris sur la liste des projets** : il montre le projet survolé. Absent sur écran tactile.
+- **En-tête qui se cache quand on descend** : il laisse la place au contenu.
+- **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, le même motif que la forme 3D.
+- **Bordures fines entre les sections** : le dossier `portfolio/` est hors des règles anti-slop générales du dépôt.
+
+## Vérifié
+
+- Construction `npm run generate` sans erreur.
+- Téléphone (iPhone 13), tablette 820 px, ordinateur 1440 px, sur l'accueil, une page projet et `/essai/` : pas de débordement, aucune cible sous 44 px, aucune erreur JS.
+- Mode « réduire les animations » : aucune animation active.
+- Clic sur chaque élément : liens de l'en-tête, WhatsApp, « Parlons de ton projet », FR / EN, palette (Ctrl K, recherche, Échap, Menu sur téléphone), formulaire (réponse simulée), ligne de projet, projet suivant, retour, barre WhatsApp / Appeler. Tous passent.
+- Lighthouse mobile sur `?sans3d`, trois mesures chacune, valeur médiane :
+
+| | Performance | LCP | TBT | Speed Index |
+|---|---|---|---|---|
+| Avant | 61 | 8,3 s | 110 ms | 5,6 s |
+| Après | 65 | 8,9 s | 60 ms | 4,2 s |
+
+Le LCP reste haut. C'est le grand titre : il attend la police Fraunces (environ 70 Ko) et le JavaScript (Three.js, GSAP). Piste suivante : précharger Fraunces, ou charger la 3D plus tard.

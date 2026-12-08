@@ -24,6 +24,8 @@ Ne pas :
 
 Les règles anti-slop ci-dessus ne s'appliquent pas au dossier `portfolio/` (site Nuxt 3, GSAP, Lenis, Three.js). Deux règles restent valables partout : écrire « plusieurs années » et ne pas utiliser de tirets cadratins.
 
+Le portfolio suit les skills anti-slop installés dans `.claude/skills/anti-slop-*` (mode « pendant »). Les choix gardés et leurs raisons sont dans `portfolio/AUDIT-ANTISLOP.md` : thème sombre seul, forme 3D, Lenis, aperçu au survol. Pas d'animation d'entrée du texte, pas d'écran de chargement, pas de police monospace, cibles tactiles de 44 px au moins.
+
 ## Charte de ce dépôt
 
 - Police : Figtree pour le texte. Caprasimo seulement pour les grands titres du portfolio.
