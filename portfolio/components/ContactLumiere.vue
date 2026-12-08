@@ -43,12 +43,12 @@ onBeforeUnmount(() => brume?.arreter())
   <section class="lumiere">
     <div class="colonne">
       <div class="haut">
-        <p class="mono disponible"><span class="point" />{{ t('Disponible pour des missions', 'Available for work') }}</p>
-        <h2 class="titre">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
+        <p class="etiquette disponible"><span class="point" />{{ t('Disponible pour des missions', 'Available for work') }}</p>
+        <h1 class="titre">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h1>
         <p class="texte">{{ t('Un projet, une idée, une refonte ? Raconte-moi. Je réponds vite, avec des mots simples et des pistes concrètes.', 'A project, an idea, a rebuild? Tell me. I answer quickly, with plain words and concrete ideas.') }}</p>
         <a class="bouton" :href="'mailto:' + COURRIEL">{{ t('Parlons de ton projet', 'Let’s talk about your project') }} <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="bas mono">
+      <div class="bas etiquette">
         <span class="liens">
           <a href="https://github.com/jhouedanou" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/in/jlhouedanou/" target="_blank" rel="noopener">LinkedIn</a>
@@ -60,7 +60,7 @@ onBeforeUnmount(() => brume?.arreter())
 
     <div ref="panneau" class="panneau" @pointermove="bouger" @pointerleave="sortir">
       <canvas ref="toile" class="brume" aria-hidden="true" />
-      <div class="carte mono">
+      <div class="carte etiquette">
         <span>( {{ t('Écris-moi', 'Write to me') }} )</span>
         <a :href="'mailto:' + COURRIEL">{{ COURRIEL }}</a>
         <button type="button" @click="copier">{{ copie ? t('Copié', 'Copied') : t('Copier', 'Copy') }}</button>
@@ -80,12 +80,13 @@ onBeforeUnmount(() => brume?.arreter())
 .haut { display: grid; gap: clamp(18px, 2vw, 28px); justify-items: start; }
 .disponible { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: var(--papier); color: var(--clair); }
 .point { width: 7px; height: 7px; border-radius: 50%; background: var(--cuivre-clair); }
-.haut h2 { font-size: clamp(34px, 3.6vw, 64px); line-height: 1.04; text-wrap: balance; }
+.haut h1 { font-size: clamp(34px, 3.6vw, 64px); line-height: 1.04; text-wrap: balance; }
 .texte { color: var(--doux); max-width: 34ch; font-size: clamp(16px, 1.2vw, 19px); }
 .bouton { display: inline-flex; gap: 12px; padding: 16px 24px; border-radius: 999px; background: var(--clair); color: var(--nuit); font-weight: 700; transition: background .3s; }
 .bouton:hover, .bouton:focus-visible { background: var(--cuivre-clair); }
 .bas { display: grid; gap: 14px; color: var(--doux); }
-.liens { display: flex; gap: 24px; }
+.liens { display: flex; gap: 0 24px; }
+.liens a { display: inline-flex; align-items: center; min-height: 44px; }
 .liens a:hover { color: var(--clair); }
 
 /* Le dégradé CSS reste visible tant que la brume WebGL n'a rien dessiné (ou si WebGL manque). */
@@ -94,8 +95,8 @@ onBeforeUnmount(() => brume?.arreter())
 .brume { position: absolute; inset: -48px; width: calc(100% + 96px); height: calc(100% + 96px); filter: blur(24px); opacity: 0; transition: opacity .8s; }
 .brume-active .brume { opacity: 1; }
 .carte { position: relative; align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 16px; border-radius: 16px; background: rgba(11, 14, 24, .42); backdrop-filter: blur(14px); color: var(--clair); }
-.carte a { text-transform: none; letter-spacing: 0; font-size: 13px; }
-.carte button { padding: 6px 12px; border-radius: 999px; background: rgba(243, 238, 229, .16); color: var(--clair); }
+.carte a { display: inline-flex; align-items: center; min-height: 44px; text-transform: none; letter-spacing: 0; font-size: 14px; }
+.carte button { min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(243, 238, 229, .16); color: var(--clair); }
 .carte button:hover { background: rgba(243, 238, 229, .28); }
 .mot { position: relative; flex: 1; min-height: 0; display: block; margin-top: clamp(16px, 2vw, 32px); }
 .mot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }

@@ -37,12 +37,12 @@ const envoyer = async (e: Event) => {
 <template>
   <form class="formulaire" action="https://usebasin.com/f/92bbd2d1503a" method="POST" @submit.prevent="envoyer" @focusin="chargerRecaptcha">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-    <label><span class="mono">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
-    <label><span class="mono">Email</span><input type="email" name="email" required autocomplete="email"></label>
-    <label class="large"><span class="mono">{{ t('Ton projet', 'Your project') }}</span><textarea name="message" rows="4" required /></label>
+    <label><span class="etiquette">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
+    <label><span class="etiquette">Email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label class="large"><span class="etiquette">{{ t('Ton projet', 'Your project') }}</span><textarea name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">
-      <button type="submit" class="mono envoyer" :disabled="etat === 'envoi'">{{ etat === 'envoi' ? t('Envoi…', 'Sending…') : t('Envoyer le message', 'Send message') }} <span aria-hidden="true">↗</span></button>
+      <button type="submit" class="etiquette envoyer" :disabled="etat === 'envoi'">{{ etat === 'envoi' ? t('Envoi…', 'Sending…') : t('Envoyer le message', 'Send message') }}</button>
       <p v-if="etat === 'ok'" role="status">{{ t('Message envoyé. Je te réponds vite.', 'Message sent. I will reply soon.') }}</p>
       <p v-if="etat === 'erreur'" role="status" class="erreur">{{ t('Envoi impossible. Écris-moi à jhouedanou@gmail.com.', 'Could not send. Please email jhouedanou@gmail.com.') }}</p>
     </div>
@@ -59,7 +59,7 @@ input:focus, textarea:focus { border-color: var(--cuivre-clair); }
 .bas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .envoyer { display: inline-flex; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s; }
 .envoyer:hover { background: var(--cuivre-clair); }
-.envoyer[disabled] { opacity: .6; cursor: default; }
+.envoyer[disabled] { opacity: .6; cursor: not-allowed; }
 .erreur { color: var(--cuivre-clair); }
 @media (max-width: 720px) { .formulaire { grid-template-columns: 1fr; } }
 </style>

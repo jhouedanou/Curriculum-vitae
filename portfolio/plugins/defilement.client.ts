@@ -2,10 +2,9 @@
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
 
 export default defineNuxtPlugin(() => {
-  gsap.registerPlugin(ScrollTrigger, SplitText)
+  gsap.registerPlugin(ScrollTrigger)
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let lenis: Lenis | null = null
   if (!calme) {
@@ -15,5 +14,5 @@ export default defineNuxtPlugin(() => {
     gsap.ticker.add(temps => lenis!.raf(temps * 1000))
     gsap.ticker.lagSmoothing(0)
   }
-  return { provide: { lenis, gsap, ScrollTrigger, SplitText } }
+  return { provide: { lenis, gsap, ScrollTrigger } }
 })

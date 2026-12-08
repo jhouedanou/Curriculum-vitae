@@ -5,7 +5,6 @@ import { sommets, fragments, FENETRE } from '~/shaders/forme'
 import { projets } from '~/data/projets'
 
 const emit = defineEmits<{ site: [site: { titre: string, slug: string } | null], prete: [] }>()
-const fini = useState('chargement-fini', () => false)
 // Vrai tant que la souris est sur la forme : le curseur s'en sert (Curseur.vue).
 const surLaForme = useState('sur-forme', () => false)
 // Vrai dès que le visiteur a survolé ou touché la forme : l'invite n'a plus lieu d'être (Accroche.vue).
@@ -143,7 +142,7 @@ onMounted(async () => {
     try { touchee.value = sessionStorage.getItem('forme-touchee') === '1' } catch {}
     // Démonstration, une seule fois : après le chargement, la forme devient fenêtre un instant, puis revient.
     const montrer = () => { if (touchee.value || dessus) return; demo = [setTimeout(() => changer(true), 1400), setTimeout(() => { demo = []; changer(false) }, 3000)] }
-    if (fini.value) montrer(); else { const arret = watch(fini, v => { if (v) { arret(); montrer() } }) }
+    montrer()
   }
 
   nettoyer = () => {

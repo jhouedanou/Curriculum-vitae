@@ -6,7 +6,7 @@ const { t } = useLangue()
 <template>
   <aside id="blog" class="section enveloppe blog" :aria-label="t('Blog', 'Blog')">
     <div class="blog-haut">
-      <p class="mono repere">Blog</p>
+      <p class="etiquette repere">Blog</p>
       <p class="blog-texte titre">{{ t('J’écris aussi, entre deux projets. Tech, culture numérique et réflexions depuis Abidjan : mes billets sont réunis sur mon blog.', 'I also write, between two projects. Tech, digital culture and thoughts from Abidjan: my posts live on my blog.') }}</p>
     </div>
     <a class="blog-lien titre" href="https://houedanou.com" target="_blank" rel="noopener">
