@@ -9,7 +9,7 @@ const { affiche, tel, whatsapp } = useContact()
     <h2 class="titre enorme">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
     <div class="deux">
       <div>
-        <p class="texte">{{ t('Un projet, une idée, une refonte ? Raconte-moi. Je réponds vite, avec des mots simples et des pistes concrètes.', 'A project, an idea, a rebuild? Tell me. I answer quickly, with plain words and concrete ideas.') }}</p>
+        <p class="texte">{{ t('Un site, une application, une refonte ? Raconte-moi. Je travaille en freelance depuis Abidjan, sur place ou à distance, et je réponds vite, avec des mots simples et des pistes concrètes.', 'A website, an app, a rebuild? Tell me. I work freelance from Abidjan, on site or remotely, and I answer quickly, with plain words and concrete ideas.') }}</p>
         <a class="courriel" href="mailto:jhouedanou@gmail.com">jhouedanou@gmail.com <span aria-hidden="true">↗</span></a>
         <p class="etiquette tel"><a :href="tel">{{ affiche }}</a><a :href="whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a></p>
       </div>

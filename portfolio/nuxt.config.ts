@@ -30,16 +30,17 @@ export default defineNuxtConfig({
     buildAssetsDir: 'actifs/',
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'Jean Luc Houédanou : développeur web full stack indépendant',
+      title: 'Développeur web freelance à Abidjan : Jean Luc Houédanou',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Jean Luc Houédanou, développeur web full stack indépendant à Abidjan. Je conçois, développe et mets en ligne des produits web.' },
+        { name: 'description', content: 'Développeur web freelance à Abidjan : sites, applications web et mobiles en Vue, Nuxt et Laravel. Projets pour CIPREL, Castel Afrique, Soboa. Écrivez-moi sur WhatsApp.' },
         { name: 'theme-color', content: '#0b0e18' },
         // Aperçu quand le lien est partagé (LinkedIn, WhatsApp, etc.).
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Jean Luc Houédanou' },
-        { property: 'og:title', content: 'Jean Luc Houédanou : développeur web full stack indépendant' },
-        { property: 'og:description', content: 'Je conçois, développe et mets en ligne des produits web. Vue, Nuxt, Laravel. Abidjan.' },
+        { property: 'og:title', content: 'Développeur web freelance à Abidjan : Jean Luc Houédanou' },
+        { property: 'og:description', content: 'Développeur web freelance à Abidjan : sites, applications web et mobiles en Vue, Nuxt et Laravel. Projets pour CIPREL, Castel Afrique, Soboa. Écrivez-moi sur WhatsApp.' },
+        { property: 'og:locale', content: 'fr_CI' },
         { property: 'og:image', content: SITE + 'partage.jpg' },
         { property: 'og:url', content: SITE },
         { name: 'twitter:card', content: 'summary_large_image' },
@@ -47,9 +48,12 @@ export default defineNuxtConfig({
         ...(process.env.NUXT_APP_BASE_URL ? [{ name: 'robots', content: 'noindex' }] : []),
       ],
       script: [{
-        // Données structurées : dit aux moteurs de recherche qui est la personne derrière le site.
+        // Données structurées : la personne, et le service qu'elle propose à Abidjan (le numéro est déjà affiché sur le site).
         type: 'application/ld+json',
-        innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Jean Luc Houédanou', jobTitle: 'Développeur web full stack indépendant', url: SITE, address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' }, sameAs: ['https://github.com/jhouedanou', 'https://www.linkedin.com/in/jlhouedanou/', 'https://houedanou.com'] }),
+        innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+          { '@type': 'Person', '@id': SITE + '#moi', name: 'Jean Luc Houédanou', jobTitle: 'Développeur web freelance', url: SITE, image: SITE + 'partage.jpg', address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' }, knowsAbout: ['Vue.js', 'Nuxt', 'Laravel', 'PHP', 'WordPress', 'Figma', 'Docker', 'Linux'], sameAs: ['https://github.com/jhouedanou', 'https://www.linkedin.com/in/jlhouedanou/', 'https://houedanou.com'] },
+          { '@type': 'ProfessionalService', name: 'Jean Luc Houédanou, développeur web freelance à Abidjan', url: SITE, image: SITE + 'partage.jpg', telephone: '+2250748348221', founder: { '@id': SITE + '#moi' }, address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' }, areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }], serviceType: ['Création de site web', 'Développement d’applications web', 'Design d’interface', 'Hébergement et maintenance'] },
+        ] }),
       }, {
         // Exécuté avant l'affichage : ?sans3d coupe la forme 3D (tests de performance).
         innerHTML: "window.__sans3d=/[?&]sans3d/.test(location.search)",

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 const { t } = useLangue()
 const services = computed(() => [
-  { nom: t('Développement web', 'Web development'), texte: t('Applications et sites avec Vue, Nuxt, Laravel et PHP. Du prototype à la mise en production.', 'Apps and sites with Vue, Nuxt, Laravel and PHP. From prototype to production.'), outils: 'Vue · Nuxt · Laravel · Supabase' },
-  { nom: t('Design d’interface', 'Interface design'), texte: t('Maquettes Figma, design systems, puis intégration fidèle au pixel près.', 'Figma mockups, design systems, then pixel-faithful integration.'), outils: 'Figma · Adobe XD · UI/UX' },
-  { nom: t('Mise en ligne et serveurs', 'Shipping and servers'), texte: t('Hébergement, déploiement continu, sécurité et suivi des serveurs Linux.', 'Hosting, continuous deployment, security and Linux server monitoring.'), outils: 'Docker · GitLab CI/CD · Linux' },
+  { nom: t('Sites et applications web', 'Websites and web apps'), texte: t('Sites d’entreprise, applications métier (RH, CRM terrain), jeux et applications mobiles, avec Vue, Nuxt, Laravel et PHP. Du prototype à la mise en ligne.', 'Company websites, business apps (HR, field CRM), games and mobile apps, with Vue, Nuxt, Laravel and PHP. From prototype to launch.'), outils: 'Vue · Nuxt · Laravel · Supabase' },
+  { nom: t('Design d’interface (UI/UX)', 'Interface design (UI/UX)'), texte: t('Maquettes Figma et design systems, puis intégration fidèle au pixel près. Vous voyez le site avant qu’il soit codé.', 'Figma mockups and design systems, then pixel-faithful integration. You see the site before it is coded.'), outils: 'Figma · Adobe XD · UI/UX' },
+  { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('Mise en ligne, déploiement continu, sécurité et suivi des serveurs Linux, aussi après la livraison.', 'Launch, continuous deployment, security and Linux server monitoring, after delivery too.'), outils: 'Docker · GitLab CI/CD · Linux' },
 ])
 </script>
 
 <template>
   <section id="services" class="section enveloppe">
-    <p class="etiquette repere">{{ t('Ce que je fais', 'What I do') }}</p>
+    <p class="etiquette repere">{{ t('Services de développement web', 'Web development services') }}</p>
     <h2 class="titre grand">{{ t('Du premier pixel au dernier', 'From first pixel to last') }} <em>{{ t('serveur.', 'server.') }}</em></h2>
     <div class="grille">
       <article v-for="s in services" :key="s.nom" class="service">

@@ -17,7 +17,7 @@ onBeforeUnmount(() => clearInterval(minuterie))
   <div class="etat etiquette">
     <span class="etat-gauche">
       <span>Abidjan <b>{{ heure }}</b> GMT</span>
-      <span class="dispo"><i aria-hidden="true" />{{ t('Disponible pour des missions', 'Available for projects') }}</span>
+      <span class="dispo"><i aria-hidden="true" />{{ t('Disponible pour des missions freelance', 'Available for freelance work') }}</span>
     </span>
     <span class="etat-droite">
       <span class="cache-mobile">5.36° N, 4.01° O</span>

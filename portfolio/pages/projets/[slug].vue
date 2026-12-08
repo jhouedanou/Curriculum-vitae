@@ -26,7 +26,7 @@ const blocs = computed(() => [
   { titre: t('Le résultat', 'The outcome'), texte: lire(p.results, p.resultsEn) },
 ].filter(b => b.texte))
 
-useHead({ title: `${p.title} : Jean Luc Houédanou`, meta: [{ name: 'description', content: p.description }] })
+useHead({ title: `${p.title} : Jean Luc Houédanou, développeur web freelance à Abidjan`, meta: [{ name: 'description', content: p.description }], link: [{ rel: 'canonical', href: `https://portfolio.houedanou.com/projets/${p.slug}/` }] })
 
 </script>
 
