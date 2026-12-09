@@ -33,6 +33,7 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
 - **Défilement Lenis** : il suit la molette. Coupé en mode « réduire les animations ».
 - **Ouverture du logo JL** (exception voulue à R-19, demandée par le propriétaire) : le logo se dessine puis s'ouvre sur l'accueil, en 2,6 s environ. Une fois par visite, seulement à l'arrivée sur l'accueil, avec un bouton « Passer » de 48 px. Jamais en mode « réduire les animations ». La forme 3D attend la fin de l'ouverture pour démarrer.
 - **Carrousel « Projets choisis »** : 8 projets, qui défilent de côté quand le visiteur fait défiler la page (ordinateur) ou glisse (téléphone). Flèches, clavier, compteur « 3 sur 8 ». Rien ne bouge seul. En mode « réduire les animations », pas d'effet d'échelle. La liste complète reste en dessous.
+- **Barre WhatsApp flottante** (ordinateur) : « Votre projet » et « Pour quand » préparent le message WhatsApp. Elle se cache quand la section contact est à l'écran. Sur téléphone, la barre du bas (WhatsApp, Appeler) envoie le même message.
 - **En-tête qui se cache quand on descend** : il laisse la place au contenu.
 - **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, le même motif que la forme 3D.
 - **Bordures fines entre les sections** : le dossier `portfolio/` est hors des règles anti-slop générales du dépôt.

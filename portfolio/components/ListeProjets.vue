@@ -129,12 +129,13 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
 </template>
 
 <style scoped>
-.galerie { position: relative; --cw: min(62vw, 980px, calc((100svh - 520px) * 1.7)); }
-.scene { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 32px); padding-block: calc(var(--etat) + 84px) 40px; overflow: hidden; }
+.galerie { position: relative; --cw: clamp(440px, calc((100svh - 580px) * 1.7), min(62vw, 980px)); }
+.scene { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 32px); padding-block: calc(var(--etat) + 76px) 104px; overflow: hidden; }
+/* En bas, 104 px restent libres pour la barre WhatsApp flottante (ContactRapide.vue). */
 .tete-galerie { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
 .tete-galerie .repere { margin-bottom: 14px; }
-.grand { font-size: clamp(34px, 4.6vw, 72px); max-width: 16ch; margin-bottom: 12px; text-wrap: balance; }
-.intro { max-width: 52ch; color: var(--doux); font-size: clamp(16px, 1.2vw, 19px); }
+.grand { font-size: clamp(34px, 3.8vw, 60px); max-width: 22ch; margin-bottom: 12px; text-wrap: balance; }
+.intro { max-width: 68ch; color: var(--doux); font-size: clamp(16px, 1.2vw, 19px); }
 .commandes { display: flex; align-items: center; gap: 10px; }
 .compte { color: var(--doux); margin-right: 6px; white-space: nowrap; }
 .fleche { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(243, 238, 229, .1); cursor: pointer; }
@@ -155,6 +156,12 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
 .lien:hover { text-decoration: underline; }
 .legende p { grid-column: 1; color: var(--doux); font-size: 16px; }
 .legende .tech { font-size: 14px; }
+.legende p:not(.tech) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Écran bas (portable 720 à 800 px) : le carrousel doit tenir au-dessus de la barre flottante. */
+@media (min-width: 901px) and (max-height: 820px) {
+  .intro, .legende p:not(.tech) { display: none; }
+  .scene { padding-block: calc(var(--etat) + 64px) 96px; }
+}
 .jauge { margin-inline: var(--bord); height: 2px; background: var(--trait); overflow: hidden; }
 .jauge i { display: block; height: 100%; background: var(--cuivre); transform-origin: 0 50%; transform: scaleX(0); }
 .tous { padding-block: 8px clamp(40px, 6vw, 80px); }
