@@ -244,10 +244,10 @@ Jeu de puzzles : le visiteur assemble cinq centrales pour alimenter Abidjan
 *Rôle:* Conception UI & développement | *Technologies:* NuxtJS, Vue.js, Tailwind CSS
 18 questions oui/non pour découvrir ses soft skills et le département qui correspond à son profil
 
-### **SoboaFoot - Plateforme de Pronostics CAN 2025**
+### **SoboaFoot : plateforme de paris sportifs**
 **https://soboafoot.com/**
 *Rôle:* Développeur Full-stack | *Technologies:* Tailwind CSS, Alpine.js, Swiper.js, Service Worker
-Plateforme de pronostics sportifs pour la CAN 2025 avec système de classement, points et géolocalisation des partenaires
+Plateforme de paris sportifs avec système de points pour la Coupe du monde 2026, classement et carte des points de vente partenaires
 
 ### **Eat Is Family - Intégration Figma sur NuxtJS**
 **https://www.eatisfamily.fr/**
