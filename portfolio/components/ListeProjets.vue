@@ -1,89 +1,172 @@
 <script setup lang="ts">
-// Liste des projets. Au survol d'une ligne, l'aperçu du projet suit le curseur.
+// Projets choisis : un carrousel horizontal. Sur ordinateur, la section reste fixée et le défilement fait glisser
+// les projets (GSAP ScrollTrigger) ; sur téléphone, on glisse au doigt. Flèches et clavier partout.
+// Les projets bougent seulement quand le visiteur agit : rien ne défile tout seul.
+// Sous le carrousel, la liste complète reste disponible, repliée.
 import { projets as tous } from '~/data/projets'
-import { ordonner, captures } from '~/data/cas'
+import { ordonner, captures, enAvant } from '~/data/cas'
 
-// Les projets mis en avant passent en premier.
 const projets = ordonner(tous)
+const vedettes = projets.filter(p => enAvant.includes(p.slug))
 
 const { t, langue } = useLangue()
 const { alt } = useReferencement()
 const base = useRuntimeConfig().app.baseURL
-const actif = ref<number | null>(null)
-const vus = reactive(new Set<number>())   // lignes déjà survolées : leurs images restent en mémoire
-watch(actif, i => { if (i !== null) vus.add(i) })
-const apercu = ref<HTMLElement | null>(null)
-let versX: (v: number) => void = () => {}, versY: (v: number) => void = () => {}
+const image = (p: (typeof projets)[number]) => captures(p.slug)[0] || p.image || null
+const texte = (p: (typeof projets)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
 
-// Miniature d'une ligne : l'image du projet, sinon sa grande capture s'il en a une.
-const vignette = (p: (typeof projets)[number]) => p.image || captures(p.slug)[0] || null
-const numero = (i: number) => String(i + 1).padStart(2, '0')
-const role = (p: (typeof projets)[number]) => (langue.value === 'en' && p.roleEn ? p.roleEn : p.role)
+const section = ref<HTMLElement | null>(null)
+const scene = ref<HTMLElement | null>(null)
+const piste = ref<HTMLElement | null>(null)
+const jauge = ref<HTMLElement | null>(null)
+const actuel = ref(0)
+const fixe = ref(false)   // vrai quand la section est fixée et pilotée par le défilement (ordinateur)
+let tween: gsap.core.Tween | null = null
+let mm: gsap.MatchMedia | null = null
 
-const suivre = (e: PointerEvent) => { versX(e.clientX); versY(e.clientY) }
+// Chaque carte rétrécit et s'assombrit en s'éloignant du centre ; l'image glisse un peu moins vite que la carte.
+const maj = () => {
+  const el = piste.value; if (!el) return
+  const cartes = [...el.children] as HTMLElement[], cx = window.innerWidth / 2, calme = useCalme()
+  let proche = 0, dmin = Infinity
+  cartes.forEach((c, i) => {
+    const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - cx) / r.width, a = Math.min(1, Math.abs(d))
+    if (Math.abs(d) < dmin) { dmin = Math.abs(d); proche = i }
+    if (!calme) {
+      c.style.transform = `scale(${1 - a * .07})`
+      const img = c.querySelector('img'); if (img) img.style.transform = `translateX(${(-d * 4).toFixed(2)}%)`
+    }
+    const voile = c.querySelector<HTMLElement>('.voile'); if (voile) voile.style.opacity = (a * .55).toFixed(3)
+  })
+  const p = tween ? tween.progress() : el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)
+  if (tween) proche = Math.round(p * (cartes.length - 1))
+  if (jauge.value) jauge.value.style.transform = `scaleX(${Math.max(.02, p)})`
+  actuel.value = proche
+}
+
+const aller = (i: number) => {
+  const n = vedettes.length; i = Math.max(0, Math.min(n - 1, i))
+  const { $lenis } = useNuxtApp(), st = tween?.scrollTrigger
+  if (st) {
+    const y = st.start + (st.end - st.start) * (i / (n - 1))
+    if ($lenis) $lenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y, behavior: useCalme() ? 'auto' : 'smooth' })
+  } else if (piste.value) {
+    const c = piste.value.children[i] as HTMLElement, premier = piste.value.children[0] as HTMLElement
+    piste.value.scrollTo({ left: c.offsetLeft - premier.offsetLeft, behavior: useCalme() ? 'auto' : 'smooth' })
+  }
+}
+const touche = (e: KeyboardEvent) => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); aller(actuel.value + 1) }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); aller(actuel.value - 1) }
+}
+const surDefilement = () => { if (!tween) requestAnimationFrame(maj) }
 
 onMounted(() => {
   const { $gsap } = useNuxtApp()
-  if (apercu.value) {
-    versX = $gsap.quickTo(apercu.value, 'x', { duration: .6, ease: 'power3' })
-    versY = $gsap.quickTo(apercu.value, 'y', { duration: .6, ease: 'power3' })
-  }
+  mm = $gsap.matchMedia()
+  mm.add('(min-width: 901px)', () => {
+    const el = piste.value!
+    fixe.value = true
+    const distance = () => Math.max(0, el.scrollWidth - window.innerWidth)
+    tween = $gsap.to(el, {
+      x: () => -distance(), ease: 'none',
+      scrollTrigger: { trigger: section.value, pin: scene.value, start: 'top top', end: () => '+=' + distance(), scrub: .5, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (vedettes.length - 1), inertia: false, duration: { min: .2, max: .5 }, delay: .08 }, onRefresh: maj },
+    })
+    $gsap.ticker.add(maj); maj()
+    return () => { $gsap.ticker.remove(maj); tween = null; fixe.value = false; el.style.transform = '' }
+  })
+  mm.add('(max-width: 900px)', () => { maj() })
+  window.addEventListener('resize', maj)
 })
+onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) })
 </script>
 
 <template>
-  <section id="projets" class="section enveloppe" @pointermove="suivre">
-    <p class="etiquette repere">{{ t('Projets choisis', 'Selected work') }} <span class="compte">({{ projets.length }})</span></p>
-    <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
-    <p class="intro">{{ t('Sites, applications et jeux développés pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne : ouvrez-le pour voir le site.', 'Websites, apps and games built for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live: open it to see the site.') }}</p>
-    <ol class="liste">
-      <li v-for="(p, i) in projets" :key="p.id">
-        <NuxtLink :to="'/projets/' + p.slug" class="ligne" :class="{ estompe: actif !== null && actif !== i }"
-           @pointerenter="actif = i" @pointerleave="actif = null" @focus="actif = i" @blur="actif = null">
-          <!-- Miniature : visible sur petit écran seulement, où l'aperçu au survol n'existe pas. -->
-          <span class="vignette" aria-hidden="true">
-            <img v-if="vignette(p)" :src="base + vignette(p)" :alt="alt(p.title)" width="88" height="55" loading="lazy" decoding="async">
-            <Logo v-else />
-          </span>
-          <span class="etiquette num">{{ numero(i) }}</span>
-          <span class="nom">{{ p.title }}</span>
-          <span class="etiquette role">{{ role(p) }}</span>
-          <span class="etiquette pile">{{ p.technologies.slice(0, 2).join(' · ') }}</span>
-        </NuxtLink>
-      </li>
-    </ol>
-    <!-- Aperçu flottant : une image par projet, celle de la ligne survolée devient visible. -->
-    <div ref="apercu" class="apercu" :class="{ visible: actif !== null && projets[actif]?.image }" aria-hidden="true">
-      <template v-for="(p, i) in projets" :key="p.id">
-        <img v-if="p.image && vus.has(i)" :src="base + p.image" :alt="alt(p.title)" width="800" height="500" :class="{ montre: actif === i }">
-      </template>
+  <section id="projets" ref="section" class="galerie" :aria-label="t('Projets choisis', 'Selected work')" aria-roledescription="carrousel" @keydown="touche">
+    <div ref="scene" class="scene">
+      <div class="tete-galerie enveloppe">
+        <div>
+          <p class="etiquette repere">{{ t('Projets choisis', 'Selected work') }}</p>
+          <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
+          <p class="intro">{{ t('Sites, applications et jeux développés pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne : ouvrez-le pour voir le site.', 'Websites, apps and games built for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live: open it to see the site.') }}</p>
+        </div>
+        <div class="commandes">
+          <span class="etiquette compte" aria-live="polite">{{ actuel + 1 }} {{ t('sur', 'of') }} {{ vedettes.length }}</span>
+          <button class="fleche" type="button" :aria-label="t('Projet précédent', 'Previous project')" :disabled="actuel === 0" @click="aller(actuel - 1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button class="fleche" type="button" :aria-label="t('Projet suivant', 'Next project')" :disabled="actuel === vedettes.length - 1" @click="aller(actuel + 1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <div ref="piste" class="piste" :class="{ natif: !fixe }" @scroll.passive="surDefilement">
+        <article v-for="(p, i) in vedettes" :key="p.id" class="carte" :aria-label="`${i + 1} ${t('sur', 'of')} ${vedettes.length} : ${p.title}`">
+          <NuxtLink :to="'/projets/' + p.slug" class="capture" tabindex="-1">
+            <img v-if="image(p)" :src="base + image(p)" :alt="alt(p.title)" width="1600" height="1000" :loading="i < 2 ? 'eager' : 'lazy'" decoding="async">
+            <span class="voile" />
+          </NuxtLink>
+          <div class="legende">
+            <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug">{{ p.title }}</NuxtLink></h3>
+            <a v-if="p.url" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
+            <p>{{ texte(p) }}</p>
+            <p class="tech">{{ p.technologies.slice(0, 3).join(', ') }}</p>
+          </div>
+        </article>
+      </div>
+      <div class="jauge" aria-hidden="true"><i ref="jauge" /></div>
     </div>
   </section>
+  <div class="enveloppe tous">
+    <details>
+      <summary class="etiquette">{{ t('Voir les', 'See all') }} {{ projets.length }} {{ t('projets', 'projects') }}</summary>
+      <ul>
+        <li v-for="p in projets" :key="p.id"><NuxtLink :to="'/projets/' + p.slug">{{ p.title }}</NuxtLink></li>
+      </ul>
+    </details>
+  </div>
 </template>
 
 <style scoped>
-.grand { font-size: clamp(38px, 6.4vw, 108px); max-width: 14ch; margin-bottom: clamp(20px, 2.6vw, 36px); text-wrap: balance; }
-.intro { max-width: 46ch; margin-bottom: clamp(32px, 6vw, 88px); color: var(--doux); font-size: clamp(16px, 1.35vw, 21px); }
-.compte { color: var(--cuivre-clair); }
-.liste { border-top: 1px solid var(--trait); }
-.ligne { display: grid; grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .9fr); align-items: baseline; gap: 16px; padding-block: clamp(14px, 1.7vw, 24px); border-bottom: 1px solid var(--trait); transition: opacity .35s, padding .45s cubic-bezier(.2, .8, .2, 1); }
-.ligne.estompe { opacity: .32; }
-.ligne:hover, .ligne:focus-visible { padding-inline: 14px; }
-.num, .role, .pile { color: var(--doux); }
-.nom { font: 300 clamp(22px, 2.7vw, 44px)/1.08 var(--titre); letter-spacing: -.02em; }
-.vignette { display: none; }
-.apercu { position: fixed; left: 0; top: 0; z-index: 30; width: clamp(260px, 26vw, 440px); aspect-ratio: 8 / 5; margin: -14% 0 0 28px; overflow: hidden; border-radius: 6px; pointer-events: none; clip-path: inset(50% 0 50% 0); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1); }
-.apercu.visible { clip-path: inset(0); }
-.apercu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.12); transition: opacity .35s, transform .9s cubic-bezier(.2, .8, .2, 1); }
-.apercu img.montre { opacity: 1; transform: none; }
+.galerie { position: relative; --cw: min(62vw, 980px, calc((100svh - 520px) * 1.7)); }
+.scene { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 32px); padding-block: calc(var(--etat) + 84px) 40px; overflow: hidden; }
+.tete-galerie { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.tete-galerie .repere { margin-bottom: 14px; }
+.grand { font-size: clamp(34px, 4.6vw, 72px); max-width: 16ch; margin-bottom: 12px; text-wrap: balance; }
+.intro { max-width: 52ch; color: var(--doux); font-size: clamp(16px, 1.2vw, 19px); }
+.commandes { display: flex; align-items: center; gap: 10px; }
+.compte { color: var(--doux); margin-right: 6px; white-space: nowrap; }
+.fleche { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(243, 238, 229, .1); cursor: pointer; }
+.fleche:hover { background: rgba(243, 238, 229, .18); }
+.fleche:disabled { opacity: .35; cursor: default; }
+.fleche svg { width: 20px; height: 20px; stroke: var(--clair); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.piste { display: flex; gap: clamp(16px, 2vw, 28px); padding-inline: calc((100vw - var(--cw)) / 2); will-change: transform; }
+.piste.natif { overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--bord); scroll-padding-inline: var(--bord); scrollbar-width: none; }
+.piste.natif::-webkit-scrollbar { display: none; }
+.carte { flex: 0 0 var(--cw); scroll-snap-align: start; transform-origin: 50% 50%; }
+.capture { position: relative; display: block; aspect-ratio: 16 / 9.4; border-radius: 14px; overflow: hidden; background: var(--papier); }
+.capture img { position: absolute; inset: 0 -6%; width: 112%; height: 100%; object-fit: cover; object-position: top; }
+.voile { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; }
+.legende { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; padding-top: 14px; }
+.nom { font: 300 clamp(24px, 2.4vw, 36px)/1.08 var(--titre); letter-spacing: -.02em; }
+.nom a { display: inline-flex; min-height: 48px; align-items: center; }
+.lien { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; min-height: 48px; color: var(--cuivre-clair); font-weight: 700; white-space: nowrap; }
+.lien:hover { text-decoration: underline; }
+.legende p { grid-column: 1; color: var(--doux); font-size: 16px; }
+.legende .tech { font-size: 14px; }
+.jauge { margin-inline: var(--bord); height: 2px; background: var(--trait); overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--cuivre); transform-origin: 0 50%; transform: scaleX(0); }
+.tous { padding-block: 8px clamp(40px, 6vw, 80px); }
+.tous summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--cuivre-clair); }
+.tous ul { list-style: none; padding: 0; margin: 16px 0 0; columns: 3 220px; column-gap: 32px; }
+.tous li a { display: inline-flex; align-items: center; min-height: 44px; color: var(--clair); }
+.tous li a:hover { color: var(--cuivre-clair); }
 @media (max-width: 900px) {
-  .ligne { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "vignette num" "vignette nom"; align-items: center; column-gap: 16px; row-gap: 4px; }
-  .vignette { grid-area: vignette; display: grid; place-items: center; width: 88px; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 6px; background: var(--papier); color: var(--doux); }
-  .vignette img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .vignette :deep(svg) { width: 20px; height: 20px; }
-  .num { grid-area: num; align-self: end; }
-  .nom { grid-area: nom; align-self: start; }
-  .role, .pile { display: none; }
+  .galerie { --cw: 84vw; }
+  .scene { min-height: 0; padding-block: clamp(72px, 12vw, 120px) 24px; }
+  .legende { grid-template-columns: minmax(0, 1fr); }
+  .lien { grid-column: 1; grid-row: auto; }
+  .compte { display: none; }
 }
-@media (pointer: coarse) { .apercu { display: none; } }
 </style>

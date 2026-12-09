@@ -60,6 +60,14 @@ export default defineNuxtConfig({
         // Exécuté avant l'affichage : ?sans3d coupe la forme 3D (tests de performance).
         innerHTML: "window.__sans3d=/[?&]sans3d/.test(location.search)",
         tagPosition: 'head',
+      }, {
+        // Ouverture du logo (Ouverture.vue) : seulement à l'arrivée sur l'accueil, une fois par visite, et jamais
+        // avec « moins de mouvement ». ?ouverture la force, ?sansouverture la coupe (tests).
+        innerHTML: `(function(){try{var b=${JSON.stringify(process.env.NUXT_APP_BASE_URL || '/')},p=location.pathname,q=location.search;`
+          + `var accueil=p===b||p===b+'index.html',vu=sessionStorage.getItem('ouverture-jl');`
+          + `if(/[?&]sansouverture/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;`
+          + `if(/[?&]ouverture/.test(q)||(accueil&&!vu))document.documentElement.classList.add('ouv')}catch(e){}})()`,
+        tagPosition: 'head',
       }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: (process.env.NUXT_APP_BASE_URL || '/') + 'logo.svg' },
