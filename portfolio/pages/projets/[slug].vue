@@ -7,6 +7,7 @@ const projets = ordonner(tous)
 const route = useRoute()
 const { t, langue } = useLangue()
 const base = useRuntimeConfig().app.baseURL
+const { alt } = useReferencement()
 
 const rang = projets.findIndex(p => p.slug === route.params.slug)
 if (rang < 0) throw createError({ statusCode: 404, statusMessage: 'Projet introuvable', fatal: true })
@@ -26,7 +27,7 @@ const blocs = computed(() => [
   { titre: t('Le résultat', 'The outcome'), texte: lire(p.results, p.resultsEn) },
 ].filter(b => b.texte))
 
-useHead({ title: `${p.title} : Jean Luc Houédanou, développeur web freelance à Abidjan`, meta: [{ name: 'description', content: p.description }], link: [{ rel: 'canonical', href: `https://portfolio.houedanou.com/projets/${p.slug}/` }] })
+useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception de site web à Abidjan`, meta: [{ name: 'description', content: p.description }], link: [{ rel: 'canonical', href: `https://portfolio.houedanou.com/projets/${p.slug}/` }] })
 
 </script>
 
@@ -42,7 +43,7 @@ useHead({ title: `${p.title} : Jean Luc Houédanou, développeur web freelance �
         </div>
         <figure v-if="images[0]" class="fenetre">
           <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-          <img :src="images[0]" :alt="t('Capture du site ', 'Screenshot of ') + p.title" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
+          <img :src="images[0]" :alt="alt(t('Capture du site ', 'Screenshot of ') + p.title)" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
         </figure>
       </div>
       <div class="cas-meta">
@@ -65,7 +66,7 @@ useHead({ title: `${p.title} : Jean Luc Houédanou, développeur web freelance �
 
     <figure v-if="images[1]" class="fenetre seule enveloppe-fenetre">
       <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-      <img :src="images[1]" :alt="t('Autre vue du site ', 'Another view of ') + p.title" width="1600" height="1000" loading="lazy">
+      <img :src="images[1]" :alt="alt(t('Autre vue du site ', 'Another view of ') + p.title)" width="1600" height="1000" loading="lazy">
     </figure>
 
     <NuxtLink :to="'/projets/' + suivant.slug" class="suivant enveloppe">
@@ -73,7 +74,7 @@ useHead({ title: `${p.title} : Jean Luc Houédanou, développeur web freelance �
         <span class="etiquette">{{ t('Projet suivant', 'Next project') }}</span>
         <span class="titre">{{ suivant.title }}</span>
       </span>
-      <img v-if="imageSuivant" :src="base + imageSuivant" alt="" loading="lazy" width="800" height="500">
+      <img v-if="imageSuivant" :src="base + imageSuivant" :alt="alt(suivant.title)" aria-hidden="true" loading="lazy" width="800" height="500">
     </NuxtLink>
     <Contact />
   </main>

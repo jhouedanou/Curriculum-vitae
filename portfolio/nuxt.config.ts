@@ -30,7 +30,7 @@ export default defineNuxtConfig({
     buildAssetsDir: 'actifs/',
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'Développeur web freelance à Abidjan : Jean Luc Houédanou',
+      title: 'Développeur web freelance à Abidjan, conception de site web à Abidjan : Jean Luc Houédanou',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Développeur web freelance à Abidjan : sites, applications web et mobiles en Vue, Nuxt et Laravel. Projets pour CIPREL, Castel Afrique, Soboa. Écrivez-moi sur WhatsApp.' },
@@ -38,7 +38,7 @@ export default defineNuxtConfig({
         // Aperçu quand le lien est partagé (LinkedIn, WhatsApp, etc.).
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Jean Luc Houédanou' },
-        { property: 'og:title', content: 'Développeur web freelance à Abidjan : Jean Luc Houédanou' },
+        { property: 'og:title', content: 'Développeur web freelance à Abidjan, conception de site web à Abidjan : Jean Luc Houédanou' },
         { property: 'og:description', content: 'Développeur web freelance à Abidjan : sites, applications web et mobiles en Vue, Nuxt et Laravel. Projets pour CIPREL, Castel Afrique, Soboa. Écrivez-moi sur WhatsApp.' },
         { property: 'og:locale', content: 'fr_CI' },
         { property: 'og:image', content: SITE + 'partage.jpg' },
