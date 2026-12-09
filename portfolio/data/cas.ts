@@ -6,7 +6,7 @@ export const captures = (slug: string): string[] =>
   fichiers.filter(f => f.startsWith(slug + '-') && /^\d+\.jpg$/.test(f.slice(slug.length + 1))).sort().map(f => 'cas/' + f)
 
 // Projets mis en avant : ils passent en premier dans la liste.
-export const enAvant = ['eat-is-family', 'txtengage-landing-page-vodacom', 'laveiye', 'radar-by-feexpay', 'big-five-academy', 'friesland-bonnet-rouge-crm-terrain']
+export const enAvant = ['eat-is-family', 'txtengage-landing-page-vodacom', 'laveiye', 'radar-by-feexpay', 'bigfive-solutions', 'soboafoot-coupe-du-monde-2026', 'big-five-academy', 'friesland-bonnet-rouge-crm-terrain']
 
 export const ordonner = <T extends { slug: string }>(projets: T[]): T[] =>
   [...enAvant.map(s => projets.find(p => p.slug === s)).filter((p): p is T => !!p), ...projets.filter(p => !enAvant.includes(p.slug))]
