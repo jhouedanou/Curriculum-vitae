@@ -5,6 +5,7 @@ useHead({ link: [{ rel: 'canonical', href: 'https://portfolio.houedanou.com/' }]
 
 <template>
   <main>
+    <Ouverture />
     <Accroche />
     <ListeProjets />
     <Services />

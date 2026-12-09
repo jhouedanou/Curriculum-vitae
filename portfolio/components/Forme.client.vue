@@ -17,6 +17,12 @@ let nettoyer = () => {}
 
 onMounted(async () => {
   if (!active) return
+  // Pendant l'ouverture du logo (Ouverture.vue), la 3D attend : son démarrage bloque le navigateur et ferait sauter l'animation.
+  const html = document.documentElement
+  if (html.classList.contains('ouv')) await new Promise<void>(fin => {
+    const veille = new MutationObserver(() => { if (!html.classList.contains('ouv')) { veille.disconnect(); fin() } })
+    veille.observe(html, { attributes: true, attributeFilter: ['class'] })
+  })
   // La 3D attend que le navigateur soit au repos : le texte de la page passe d'abord.
   await new Promise<void>(pret => ('requestIdleCallback' in window ? requestIdleCallback(() => pret(), { timeout: 1500 }) : setTimeout(pret, 300)))
   const THREE = await import('~/lib/trois')
