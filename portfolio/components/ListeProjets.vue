@@ -7,6 +7,7 @@ import { ordonner, captures } from '~/data/cas'
 const projets = ordonner(tous)
 
 const { t, langue } = useLangue()
+const { alt } = useReferencement()
 const base = useRuntimeConfig().app.baseURL
 const actif = ref<number | null>(null)
 const vus = reactive(new Set<number>())   // lignes déjà survolées : leurs images restent en mémoire
@@ -41,7 +42,7 @@ onMounted(() => {
            @pointerenter="actif = i" @pointerleave="actif = null" @focus="actif = i" @blur="actif = null">
           <!-- Miniature : visible sur petit écran seulement, où l'aperçu au survol n'existe pas. -->
           <span class="vignette" aria-hidden="true">
-            <img v-if="vignette(p)" :src="base + vignette(p)" alt="" width="88" height="55" loading="lazy" decoding="async">
+            <img v-if="vignette(p)" :src="base + vignette(p)" :alt="alt(p.title)" width="88" height="55" loading="lazy" decoding="async">
             <Logo v-else />
           </span>
           <span class="etiquette num">{{ numero(i) }}</span>
@@ -54,7 +55,7 @@ onMounted(() => {
     <!-- Aperçu flottant : une image par projet, celle de la ligne survolée devient visible. -->
     <div ref="apercu" class="apercu" :class="{ visible: actif !== null && projets[actif]?.image }" aria-hidden="true">
       <template v-for="(p, i) in projets" :key="p.id">
-        <img v-if="p.image && vus.has(i)" :src="base + p.image" alt="" width="800" height="500" :class="{ montre: actif === i }">
+        <img v-if="p.image && vus.has(i)" :src="base + p.image" :alt="alt(p.title)" width="800" height="500" :class="{ montre: actif === i }">
       </template>
     </div>
   </section>
