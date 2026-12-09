@@ -6,5 +6,5 @@ export const useContact = () => {
   const tel = 'tel:' + NUMERO
   // Lien WhatsApp avec un premier message déjà écrit, dans la langue du site.
   const whatsapp = computed(() => 'https://wa.me/' + NUMERO.slice(1) + '?text=' + encodeURIComponent(t('Bonjour Jean Luc, j’ai vu votre portfolio.', 'Hello Jean Luc, I saw your portfolio.')))
-  return { affiche, tel, whatsapp }
+  return { affiche, tel, whatsapp, numero: NUMERO.slice(1) }
 }
