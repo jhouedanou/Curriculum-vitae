@@ -157,7 +157,7 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
       - { nom: Strategic planning, depuis: 2020, niveau: Advanced }
 
 projets:
-  - { id: soboafoot, nom: SoboaFoot — AFCON 2025 predictions, url: "https://soboafoot.com/", role: Full-stack developer, technos: [Tailwind CSS, Alpine.js, Swiper.js, Service Worker], description: "Sports predictions platform with rankings, points and partner geolocation" }
+  - { id: soboafoot, nom: "SoboaFoot: sports betting", url: "https://soboafoot.com/", role: Full-stack developer, technos: [Tailwind CSS, Alpine.js, Swiper.js, Service Worker], description: "Sports betting platform with a points system for the 2026 World Cup, leaderboard and map of partner outlets" }
   - { id: eatisfamily, nom: Eat Is Family, url: "https://www.eatisfamily.fr/", role: Front-end developer, technos: [NuxtJS, Vue.js, WordPress API, Figma], description: "Figma design built as a NuxtJS app with headless WordPress" }
   - { id: vodacom, nom: Vodacom landing page, url: "https://txtengage.co.za/", role: Lead developer, technos: [VueJS, Responsive Design], description: "Landing page for Vodacom South Africa" }
   - { id: castel, nom: CASTEL Africa, url: "https://castel-afrique.com", role: Project manager & developer, technos: [Adobe XD, Responsive Design], description: "Responsive corporate website built from Adobe XD designs" }

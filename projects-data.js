@@ -576,21 +576,21 @@ window.PORTFOLIO_PROJECTS = [
     },
     {
         id: 18,
-        title: "SoboaFoot - Pronostics CAN 2025",
+        title: "SoboaFoot - Coupe du monde 2026",
         role: "Développeur Full-stack",
         roleEn: "Full-stack Developer",
-        description: "Plateforme de pronostics sportifs pour la CAN 2025 avec système de classement et points",
-        descriptionEn: "Sports prediction gaming platform for CAN 2025 with leaderboard and points system",
-        fullDescription: "Développement d'une plateforme de pronostics sportifs pour la Coupe d'Afrique des Nations 2025 avec système de classement, accumulation de points, calendrier des matchs, géolocalisation des partenaires et application mobile dédiée.",
-        fullDescriptionEn: "Development of a sports prediction gaming platform for the 2025 Africa Cup of Nations with leaderboard system, points accumulation, match calendar, partner location mapping and dedicated mobile app.",
+        description: "Plateforme de paris sportifs avec système de points, pour la Coupe du monde 2026",
+        descriptionEn: "Sports betting platform with a points system, for the 2026 World Cup",
+        fullDescription: "SOBOA FOOT TIME est une plateforme de paris sportifs avec un système de points, utilisée pendant la Coupe du monde 2026. Le joueur fait ses pronostics sur les matchs et gagne des points : 1 point par connexion quotidienne, 1 point par pronostic, 3 points pour le bon vainqueur, 3 points pour le score exact, et 4 points de bonus pour un pronostic fait dans un point de vente partenaire. Une carte montre les points de vente partenaires autour de Dakar. Le classement est protégé contre la fraude : un seul passage compte par point de vente et par jour. Le jeu est réservé aux plus de 18 ans, et le site s'installe sur téléphone.",
+        fullDescriptionEn: "SOBOA FOOT TIME is a sports betting platform with a points system, used during the 2026 World Cup. Players predict match results and earn points: 1 point per daily login, 1 point per prediction, 3 points for the right winner, 3 points for the exact score, and a 4-point bonus for a prediction made at a partner outlet. A map shows the partner outlets around Dakar. The leaderboard is protected against fraud: only one visit counts per outlet per day. The game is for adults only (18+), and the site can be installed on a phone.",
         technologies: ["Tailwind CSS", "Alpine.js", "Swiper.js", "Service Worker"],
         url: "https://soboafoot.com/",
         category: "fullstack",
         icon: "sports_soccer",
-        thumb: "",
-        challenges: "Système de scoring en temps réel et gamification avec géolocalisation",
-        challengesEn: "Real-time scoring system and gamification with geolocation",
-        results: "Plateforme engageante avec des milliers de participants actifs durant la CAN 2025",
-        resultsEn: "Engaging platform with thousands of active participants during CAN 2025"
+        thumb: "assets/projets/soboafoot.jpg",
+        challenges: "Calcul des points, bonus en point de vente et contrôle de la fraude sur le classement",
+        challengesEn: "Points calculation, outlet bonus and fraud control on the leaderboard",
+        results: "Tournoi mené jusqu'au bout : classement final et gagnants publiés sur le site",
+        resultsEn: "Tournament run to the end: final leaderboard and winners published on the site"
     }
 ];

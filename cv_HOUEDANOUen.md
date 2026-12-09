@@ -244,10 +244,10 @@ Puzzle game: the visitor assembles five power plants to power Abidjan
 *Role:* UI design & development | *Technologies:* NuxtJS, Vue.js, Tailwind CSS
 18 yes/no questions to discover your soft skills and the department that fits your profile
 
-### **SoboaFoot - CAN 2025 Predictions Platform**
+### **SoboaFoot: sports betting platform**
 **https://soboafoot.com/**
 *Role:* Full-stack Developer | *Technologies:* Tailwind CSS, Alpine.js, Swiper.js, Service Worker
-Sports prediction gaming platform for CAN 2025 with leaderboard system, points and partner locations
+Sports betting platform with a points system for the 2026 World Cup, leaderboard and map of partner outlets
 
 ### **Eat Is Family - Figma to NuxtJS Integration**
 **https://www.eatisfamily.fr/**
