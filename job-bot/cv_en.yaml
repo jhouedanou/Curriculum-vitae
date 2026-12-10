@@ -131,6 +131,8 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
       - { nom: Supabase, depuis: 2023, niveau: Intermediate }
       - { nom: MySQL, depuis: 2017, niveau: Advanced }
       - { nom: RESTful APIs, depuis: 2019, niveau: Advanced }
+      - { nom: Python, depuis: 2025, niveau: Intermediate }
+      - { nom: Claude API (Anthropic), depuis: 2026, niveau: Intermediate }
       - { nom: Linux server administration, depuis: 2018, niveau: Advanced }
   - categorie: Design & tools
     items:
@@ -144,6 +146,7 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
     items:
       - { nom: GitLab CI/CD, depuis: 2022, niveau: Intermediate+ }
       - { nom: Docker, depuis: 2022, niveau: Intermediate+ }
+      - { nom: GitHub Actions automation, depuis: 2026, niveau: Intermediate }
       - { nom: "Database clusters (PostgreSQL BDR, MariaDB Galera)", depuis: 2021, niveau: Intermediate+ }
       - { nom: Web security, depuis: 2018, niveau: Advanced }
   - categorie: Project management
@@ -175,7 +178,7 @@ projets:
   - { id: soeguibe, nom: Soeguibe, url: "https://soeguibe.com", role: WordPress integrator, technos: [WordPress, Gutenberg, PHP], description: "Custom WordPress theme with an advanced editor" }
   - { id: kekeli, nom: Kekeli Power, url: "https://tinyurl.com/kekeli-power-ui", role: UI/UX designer, technos: [Figma], description: "Interface for an energy application" }
   - { id: hhb, nom: Amadou Hampâté Bâ Foundation, url: "https://tinyurl.com/fondation-hhb", role: UI/UX designer, technos: [Figma], description: "Institutional website" }
-  - { id: friesland, nom: Friesland Bonnet Rouge — field CRM and mobile app, url: "https://frieslandv3.vercel.app/", role: UI design & development, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "Web CRM and mobile app for field data collection and monitoring for FrieslandCampina Côte d'Ivoire" }
+  - { id: friesland, nom: Friesland Bonnet Rouge — field CRM and mobile app, url: "https://frieslandv3.vercel.app/", role: UI design & development, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "Web CRM and mobile app for field data collection and monitoring for FrieslandCampina Côte d'Ivoire, used by 63 users" }
   - { id: pae, nom: Abidjan Exhibition Centre, url: "https://pae-orpin.vercel.app/", role: UI design & development, technos: [HTML5, CSS3, JavaScript], description: "Bilingual (FR/EN) website with venues, services, agenda, 360° tour and quote requests" }
   - { id: azito, nom: Azito Energie booth games (SIREXE), url: "https://azitoenergie.vercel.app/", role: UI design & development, technos: [HTML5, CSS3, JavaScript, Design tokens], description: "Two mini-games under one minute for booth visitors, with a daily leaderboard" }
   - { id: expertenergie, nom: Energy expert quiz — CIPREL (SIREXE), url: "https://expertenergie.vercel.app/", role: UI design & development, technos: [NuxtJS, Vue.js], description: "Three timed quizzes on energy with points, rewards and a leaderboard" }
@@ -185,3 +188,4 @@ projets:
   - { id: academy, nom: Big Five Academy — E-Masterclass, url: "https://bigfiveacademy.com/", role: Development, technos: [NuxtJS, Vue.js], description: "E-learning platform with one-hour modules, two programmes, a cart and a learner space" }
   - { id: radar, nom: Radar by FeexPay — diagnostic for business leaders, url: "https://radar.feexpay.me/", role: Development, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "Online diagnostic for business leaders: leadership profile, company reach, cross reading and PDF report" }
   - { id: bracongo, nom: Bracongo Stages — internship management, url: "https://bracongostages.bigfive.dev/", role: Full-stack development, technos: [Laravel, PHP, Livewire, Tailwind CSS], description: "Application and tracking platform for BRACONGO internships, with digital internship certificates" }
+  - { id: jobbot, nom: "JobBot: AI-assisted job applications", url: "https://github.com/jhouedanou/Curriculum-vitae/tree/main/job-bot", role: Design & development, technos: [Python, Claude API (Anthropic), GitHub Actions], description: "Tool that collects job offers from several sites, scores them with AI (Claude API) and automatically generates tailored CVs, cover letters and emails as PDF; desktop app built by GitHub Actions" }

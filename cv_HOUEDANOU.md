@@ -147,6 +147,8 @@ Collège Jean Mermoz, Côte d'Ivoire
 - Supabase (3 ans d'expérience, Intermédiaire)
 - MySQL (9 ans d'expérience, Avancé)
 - APIs RESTful (7 ans d'expérience, Avancé)
+- Python (1 ans d'expérience, Intermédiaire)
+- API Claude (Anthropic) (1 ans d'expérience, Intermédiaire)
 - Administration serveur Linux (8 ans d'expérience, Avancé)
 
 ### **Design & Outils**
@@ -160,6 +162,7 @@ Collège Jean Mermoz, Côte d'Ivoire
 ### **DevOps & Infrastructure**
 - Pipelines CI/CD avec GitLab (4 ans d'expérience, Intermédiaire+)
 - Containerisation (Docker) (4 ans d'expérience, Intermédiaire+)
+- Automatisation GitHub Actions (1 ans d'expérience, Intermédiaire)
 - Gestion de clusters de bases de données (PostgreSQL BDR, MariaDB Galera) (5 ans d'expérience, Intermédiaire+)
 - Sécurité web (8 ans d'expérience, Avancé)
 
