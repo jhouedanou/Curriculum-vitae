@@ -138,6 +138,8 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
       - { nom: Supabase, depuis: 2023, niveau: Intermédiaire }
       - { nom: MySQL, depuis: 2017, niveau: Avancé }
       - { nom: APIs RESTful, depuis: 2019, niveau: Avancé }
+      - { nom: Python, depuis: 2025, niveau: Intermédiaire }
+      - { nom: API Claude (Anthropic), depuis: 2026, niveau: Intermédiaire }
       - { nom: Administration serveur Linux, depuis: 2018, niveau: Avancé }
   - categorie: Design & outils
     items:
@@ -151,6 +153,7 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
     items:
       - { nom: CI/CD GitLab, depuis: 2022, niveau: Intermédiaire+ }
       - { nom: Docker, depuis: 2022, niveau: Intermédiaire+ }
+      - { nom: Automatisation GitHub Actions, depuis: 2026, niveau: Intermédiaire }
       - { nom: "Clusters de bases de données (PostgreSQL BDR, MariaDB Galera)", depuis: 2021, niveau: Intermédiaire+ }
       - { nom: Sécurité web, depuis: 2018, niveau: Avancé }
   - categorie: Gestion de projet
@@ -182,7 +185,7 @@ projets:
   - { id: soeguibe, nom: Soeguibe, url: "https://soeguibe.com", role: Intégrateur WordPress, technos: [WordPress, Gutenberg, PHP], description: "Template WordPress personnalisé avec éditeur avancé" }
   - { id: kekeli, nom: Kekeli Power, url: "https://tinyurl.com/kekeli-power-ui", role: Designer UI/UX, technos: [Figma], description: "Interface d'une application énergétique" }
   - { id: hhb, nom: Fondation Amadou Hampâté Bâ, url: "https://tinyurl.com/fondation-hhb", role: Designer UI/UX, technos: [Figma], description: "Site institutionnel" }
-  - { id: friesland, nom: Friesland Bonnet Rouge — CRM terrain et application mobile, url: "https://frieslandv3.vercel.app/", role: Conception UI & développement, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "CRM web et application mobile de collecte de données terrain et de pilotage pour FrieslandCampina Côte d'Ivoire" }
+  - { id: friesland, nom: Friesland Bonnet Rouge — CRM terrain et application mobile, url: "https://frieslandv3.vercel.app/", role: Conception UI & développement, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "CRM web et application mobile de collecte de données terrain et de pilotage pour FrieslandCampina Côte d'Ivoire, utilisée par 63 utilisateurs" }
   - { id: pae, nom: Parc des Expositions d'Abidjan, url: "https://pae-orpin.vercel.app/", role: Conception UI & développement, technos: [HTML5, CSS3, JavaScript], description: "Site vitrine bilingue (FR/EN) : espaces, services, agenda, visite 360° et demande de devis" }
   - { id: azito, nom: Jeux du stand Azito Energie (SIREXE), url: "https://azitoenergie.vercel.app/", role: Conception UI & développement, technos: [HTML5, CSS3, JavaScript, Design tokens], description: "Deux mini-jeux de moins d'une minute pour les visiteurs du stand, avec classement du jour" }
   - { id: expertenergie, nom: Quiz expert énergie — CIPREL (SIREXE), url: "https://expertenergie.vercel.app/", role: Conception UI & développement, technos: [NuxtJS, Vue.js], description: "Trois quiz chronométrés sur l'énergie avec points, récompenses et classement" }
@@ -192,3 +195,4 @@ projets:
   - { id: academy, nom: Big Five Academy — E-Masterclass, url: "https://bigfiveacademy.com/", role: Développement, technos: [NuxtJS, Vue.js], description: "Plateforme de formation en ligne avec modules d'une heure, deux programmes, panier et espace apprenant" }
   - { id: radar, nom: Radar by FeexPay — diagnostic du dirigeant, url: "https://radar.feexpay.me/", role: Développement, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "Diagnostic en ligne pour dirigeants : profil de direction, rayonnement de l'entreprise, lecture croisée et rapport PDF" }
   - { id: bracongo, nom: Bracongo Stages — gestion des stages, url: "https://bracongostages.bigfive.dev/", role: Développement full-stack, technos: [Laravel, PHP, Livewire, Tailwind CSS], description: "Plateforme de candidature et de suivi des stages pour BRACONGO, avec délivrance d'attestations de stage numériques" }
+  - { id: jobbot, nom: "JobBot : candidatures assistées par IA", url: "https://github.com/jhouedanou/Curriculum-vitae/tree/main/job-bot", role: Conception & développement, technos: [Python, API Claude (Anthropic), GitHub Actions], description: "Outil qui collecte des offres d'emploi sur plusieurs sites, les note avec l'IA (API Claude) et génère automatiquement CV adaptés, lettres et emails en PDF ; application de bureau construite par GitHub Actions" }
