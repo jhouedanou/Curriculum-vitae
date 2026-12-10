@@ -490,8 +490,8 @@ def test_adapter_sans_ia(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     assert "chez ACME Fintech" in b["lettre"] and "VueJS (" in b["lettre"]
     assert "**Objet :** Candidature — Lead front-end react (H/F) — Jean-Luc Houédanou" in b["email"]
 
-    absent = adapter.mots_cles("Stack : Kubernetes, Terraform et Python. Figma apprécié.")
-    assert set(absent["absents"]) == {"Python", "Kubernetes", "Terraform"} and absent["presents"] == ["Figma"]
+    absent = adapter.mots_cles("Stack : Kubernetes, Terraform et Ansible. Figma apprécié.")
+    assert set(absent["absents"]) == {"Ansible", "Kubernetes", "Terraform"} and absent["presents"] == ["Figma"]
     sur = adapter.surligner("Figma & <script>alert(1)</script> Kubernetes", ["Figma", "Kubernetes"])
     assert "<mark>Figma</mark>" in sur and "<mark>Kubernetes</mark>" in sur and "<script>" not in sur
 
