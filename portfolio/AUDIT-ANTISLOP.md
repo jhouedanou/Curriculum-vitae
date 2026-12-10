@@ -34,6 +34,9 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
 - **Ouverture du logo JL** (exception voulue à R-19, demandée par le propriétaire) : le logo se dessine puis s'ouvre sur l'accueil, en 2,6 s environ. Une fois par visite, seulement à l'arrivée sur l'accueil, avec un bouton « Passer » de 48 px. Jamais en mode « réduire les animations ». La forme 3D attend la fin de l'ouverture pour démarrer.
 - **Carrousel « Projets choisis »** : 8 projets, qui défilent de côté quand le visiteur fait défiler la page (ordinateur) ou glisse (téléphone). Flèches, clavier, compteur « 3 sur 8 ». Rien ne bouge seul. En mode « réduire les animations », pas d'effet d'échelle. La liste complète reste en dessous.
 - **Barre WhatsApp flottante** (ordinateur) : « Votre projet » et « Pour quand » préparent le message WhatsApp. Elle se cache quand la section contact est à l'écran. Sur téléphone, la barre du bas (WhatsApp, Appeler) envoie le même message.
+- **Volet d'images dans l'accroche** (exception voulue à R-19, demandée par le propriétaire, idée de mag28.com) : les captures se remplacent toutes les 3,5 s. Bouton Pause de 44 px, arrêt au survol, au focus et hors de l'écran ; coupé en mode « réduire les animations ».
+- **Bande de texte, services en spirale 3D, carte Abidjan vers le monde** : ils suivent seulement le défilement. En mode « réduire les animations » : texte fixe, services à plat, carte déjà dessinée.
+- **Derniers articles du blog en galerie à glisser** : de vrais articles (flux RSS de houedanou.com), mis à jour chaque soir par une action GitHub.
 - **En-tête qui se cache quand on descend** : il laisse la place au contenu.
 - **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, le même motif que la forme 3D.
 - **Bordures fines entre les sections** : le dossier `portfolio/` est hors des règles anti-slop générales du dépôt.
@@ -50,5 +53,14 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
 |---|---|---|---|---|
 | Avant | 61 | 8,3 s | 110 ms | 5,6 s |
 | Après | 65 | 8,9 s | 60 ms | 4,2 s |
+
+Ajout des effets (volet, bande, spirale, carte, blog), mesuré le même jour sur la même machine, sans la 3D (`?sans3d`) :
+
+| | Performance | LCP | TBT | Speed Index |
+|---|---|---|---|---|
+| `main` avant les effets | 64 | 9,2 s | 20 à 30 ms | 4,2 à 4,4 s |
+| Avec les effets | 63 | 10,0 s | 20 à 60 ms | 4,8 à 4,9 s |
+
+Sur téléphone, le LCP devient l'image du volet. La carte est chargée à part (`LazyCarte`) et les images du blog en différé.
 
 Le LCP reste haut. C'est le grand titre : il attend la police Fraunces (environ 70 Ko) et le JavaScript (Three.js, GSAP). Piste suivante : précharger Fraunces, ou charger la 3D plus tard.

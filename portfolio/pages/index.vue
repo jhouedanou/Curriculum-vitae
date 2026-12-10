@@ -7,8 +7,10 @@ useHead({ link: [{ rel: 'canonical', href: 'https://portfolio.houedanou.com/' }]
   <main>
     <Ouverture />
     <Accroche />
+    <Bande />
     <ListeProjets />
     <Services />
+    <LazyCarte />
     <Blog />
     <Contact />
   </main>

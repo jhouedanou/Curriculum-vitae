@@ -1,0 +1,47 @@
+name: Blog, derniers articles du portfolio
+
+# Chaque soir, relit le flux RSS de houedanou.com (portfolio/scripts-blog.mjs).
+# Si la liste des articles a changé, reconstruit le portfolio (npm run racine) et commite sur main :
+# GitHub Pages republie alors le site. Sans nouvel article, rien n'est reconstruit ni commité.
+on:
+  schedule:
+    - cron: '13 22 * * *'   # 22 h 13 à Abidjan (UTC), après les publications du soir
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-quotidien
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+      - name: Lire le flux du blog
+        id: flux
+        working-directory: portfolio
+        run: |
+          node scripts-blog.mjs
+          if git diff --quiet -- data/blog.json; then echo "change=non" >> "$GITHUB_OUTPUT"; else echo "change=oui" >> "$GITHUB_OUTPUT"; fi
+      - name: Reconstruire le portfolio
+        if: steps.flux.outputs.change == 'oui'
+        working-directory: portfolio
+        run: |
+          npm ci
+          npm run racine
+      - name: Commiter
+        if: steps.flux.outputs.change == 'oui'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Blog : derniers articles"
+          git push

@@ -28,6 +28,12 @@ Le portfolio suit les skills anti-slop installés dans `.claude/skills/anti-slop
 
 Exception voulue : l'ouverture du logo JL (`Ouverture.vue`). Le logo se dessine puis s'ouvre sur l'accueil en 2,6 s environ. Elle se joue une fois par visite, seulement à l'arrivée sur l'accueil, jamais avec « moins de mouvement », avec un bouton « Passer ». Le carrousel « Projets choisis » (`ListeProjets.vue`) bouge seulement quand le visiteur fait défiler ou clique.
 
+Effets ajoutés à la demande du propriétaire (références : mag28.com et copingwithcapitalism.com) :
+- `Volet.vue` : dans l'accroche, les captures des projets se remplacent par un volet qui monte, toutes les 3,5 s. C'est le seul effet qui bouge sans action du visiteur : bouton Pause, arrêt au survol, au focus et hors de l'écran, coupé en mode « moins de mouvement ».
+- `Bande.vue`, spirale de `Services.vue`, arcs de `Carte.vue` : ils suivent seulement le défilement.
+- Blog : `data/blog.json` est écrit au build par `portfolio/scripts-blog.mjs` (flux https://houedanou.com/feed.xml). L'action `blog-quotidien` reconstruit et commite sur `main` chaque soir, seulement s'il y a de nouveaux articles.
+- Carte : `data/carte.json` est écrit au build par `portfolio/scripts-carte.mjs` (d3 au build seulement). Les pays des clients y sont listés à la main, seulement quand la fiche du projet les cite.
+
 ## Charte de ce dépôt
 
 - Police : Figtree pour le texte. Caprasimo seulement pour les grands titres du portfolio.
