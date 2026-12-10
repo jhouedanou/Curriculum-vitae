@@ -22,6 +22,7 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
     </p>
     <div class="accroche-bas">
       <p>{{ t('Je conçois, je développe et je mets en ligne des sites et des applications web pour les entreprises de Côte d’Ivoire et d’ailleurs, du premier pixel au dernier serveur.', 'I design, build and ship websites and web apps for companies in Côte d’Ivoire and beyond, from the first pixel to the last server.') }}</p>
+      <Volet class="accroche-volet" />
       <a href="#projets" class="etiquette defiler">{{ t('Voir les projets', 'See the work') }}</a>
     </div>
   </section>
@@ -44,6 +45,10 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
 .accroche-titre { font-size: clamp(52px, 11.4vw, 196px); max-width: 11ch; text-wrap: balance; }
 .accroche-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-top: clamp(16px, 2vw, 28px); border-top: 1px solid var(--trait); }
 .accroche-bas p { max-width: 38ch; color: var(--doux); font-size: clamp(16px, 1.35vw, 21px); }
+.accroche-volet { margin-left: auto; width: 280px; }
+/* Sur ordinateur, le bas de l'accroche laisse la place à la barre WhatsApp flottante (ContactRapide.vue). */
+@media (min-width: 901px) { .accroche { padding-bottom: 108px; } }
+@media (max-width: 900px) { .accroche-volet { margin-left: 0; width: 100%; } }
 .defiler { display: inline-flex; align-items: center; min-height: 44px; color: var(--clair); }
 @media (max-width: 900px) { .accroche-titre { max-width: none; } }
 </style>
