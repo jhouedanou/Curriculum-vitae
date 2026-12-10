@@ -23,6 +23,9 @@ const { affiche, tel, whatsapp } = useContact()
         <a href="https://houedanou.com" target="_blank" rel="noopener">Blog</a>
       </span>
       <span class="liens">
+        <NuxtLink to="/developpeur-web-freelance-abidjan/">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</NuxtLink>
+      </span>
+      <span class="liens">
         <a href="/classique.html">{{ t('Version classique', 'Classic version') }}</a>
         <a href="/galerie.html">{{ t('Galerie', 'Gallery') }}</a>
         <a href="/portfolio-vr.html">VR</a>

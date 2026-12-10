@@ -49,6 +49,7 @@ Effets ajoutés à la demande du propriétaire (références : mag28.com et copi
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
 - `projects-data.js` : projets du portfolio. `portfolio/data/projets.ts` le lit sans rien recopier.
 - Portfolio en ligne : les sources sont dans `portfolio/` (Nuxt 3). Les fichiers `index.html`, `200.html`, `404.html`, `actifs/`, `projets/`, `cas/` à la racine sont **construits** : ne pas les modifier à la main. Après un changement dans `portfolio/` ou `projects-data.js`, lancer `npm run racine` dans `portfolio/`, puis commiter.
+- `developpeur-web-freelance-abidjan/` (source : `portfolio/pages/developpeur-web-freelance-abidjan.vue`) : page de service pour la recherche « développeur web freelance Abidjan ». Absente du menu, liée depuis le pied de page et présente dans le sitemap. Construite : ne pas la modifier à la main. Pas de prix ni d'avis clients inventés.
 - `essai/` (source : `portfolio/pages/essai.vue`) : page d'essai d'un template Scrolltide, sans lien depuis le site, non indexée. Construite elle aussi : ne pas la modifier à la main.
 - `.claude/skills/scrolltide-ai-studio/` : skill Scrolltide AI Studio (tiers, licence dans le dossier). Ses templates sont en React : les porter en Vue dans `portfolio/`, avec la palette du dépôt.
 - `classique.html` : l'ancien portfolio. `galerie.html` : la galerie circulaire. `portfolio-vr.html` : le mode VR.
