@@ -86,7 +86,7 @@ useHead({
         </a>
       </li>
     </ol>
-    <p class="enveloppe tous"><a href="https://houedanou.com" target="_blank" rel="noopener">{{ t('Tous les articles sur houedanou.com', 'All posts on houedanou.com') }} ↗</a></p>
+    <p class="enveloppe tous"><NuxtLink to="/blog/">{{ t('Le blog : conseils web à Abidjan', 'The blog: web tips from Abidjan') }} →</NuxtLink> <a href="https://houedanou.com" target="_blank" rel="noopener">{{ t('Tous les articles sur houedanou.com', 'All posts on houedanou.com') }} ↗</a></p>
   </section>
 </template>
 
@@ -112,7 +112,7 @@ useHead({
 .titre-article { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
 .article a:hover .titre-article { color: var(--cuivre-clair); }
 .resume { color: var(--doux); font-size: 16px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.tous { margin-top: clamp(24px, 3vw, 40px); }
+.tous { margin-top: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .tous a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); font-weight: 700; }
 .tous a:hover { text-decoration: underline; }
 </style>
