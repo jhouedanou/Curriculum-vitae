@@ -19,9 +19,11 @@ brouillon: non
 ---
 ```
 
-3. Écrire le texte en Markdown : `##` et `###` pour les intertitres, listes `-`, liens `[texte](adresse)`, **gras**, *italique*.
+3. Écrire le texte en Markdown : `##` et `###` pour les intertitres, listes `-`, liens `[texte](adresse)`, **gras**, *italique*, tableaux `| a | b |`. Chaque intertitre `##` entre dans le sommaire du billet.
 4. Dans `portfolio/`, lancer `npm run racine`, puis commiter. Ou lancer l'action GitHub « Reconstruire le portfolio ».
 
 Un billet avec `brouillon: oui`, ou daté dans le futur, n'est pas publié.
 Les images vont dans `portfolio/public/blog/images/`.
 Un fichier dont le nom commence par `_` est ignoré (modèle, notes).
+
+Le flux RSS (`/blog/rss.xml`) et le sitemap se mettent à jour tout seuls au build.

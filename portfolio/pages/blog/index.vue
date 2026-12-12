@@ -9,6 +9,7 @@ const SITE = 'https://portfolio.houedanou.com/'
 const ADRESSE = SITE + 'blog/'
 const { langue } = useLangue()
 const date = (d: string) => new Date(d).toLocaleDateString(langue.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const minutes = (m: number) => Math.max(1, Math.round(m / 220))
 const titre = 'Blog : développeur web freelance à Abidjan, conseils pour votre site web | Jean Luc Houédanou'
 const description = 'Le blog de Jean Luc Houédanou, développeur web freelance à Abidjan : création de site web, prix, hébergement, SEO et applications web pour les entreprises de Côte d’Ivoire.'
 
@@ -19,13 +20,20 @@ useHead({
     { property: 'og:title', content: titre },
     { property: 'og:description', content: description },
     { property: 'og:url', content: ADRESSE },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:title', content: titre },
+    { name: 'twitter:description', content: description },
   ],
-  link: [{ rel: 'canonical', href: ADRESSE }],
+  link: [
+    { rel: 'canonical', href: ADRESSE },
+    { rel: 'alternate', type: 'application/rss+xml', title: 'Blog de Jean Luc Houédanou', href: ADRESSE + 'rss.xml' },
+  ],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Blog', '@id': ADRESSE + '#blog', name: 'Blog de Jean Luc Houédanou, développeur web freelance à Abidjan', url: ADRESSE, description, inLanguage: 'fr',
       author: { '@id': SITE + '#moi' }, publisher: { '@id': SITE + '#moi' },
       about: [{ '@type': 'Thing', name: 'Développement web' }, { '@type': 'Place', name: 'Abidjan, Côte d’Ivoire' }],
-      blogPost: billets.map(b => ({ '@type': 'BlogPosting', headline: b.titre, url: ADRESSE + b.slug + '/', datePublished: b.date })) },
+      blogPost: billets.map(b => ({ '@type': 'BlogPosting', '@id': ADRESSE + b.slug + '/#billet', headline: b.titre, description: b.description, url: ADRESSE + b.slug + '/', datePublished: b.date, dateModified: b.maj || b.date, keywords: b.motscles.join(', '), author: { '@id': SITE + '#moi' } })) },
+    { '@type': 'ItemList', itemListElement: billets.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: ADRESSE + b.slug + '/', name: b.titre })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: ADRESSE },
@@ -48,9 +56,10 @@ useHead({
       <ol v-if="billets.length" class="billets">
         <li v-for="b in billets" :key="b.slug">
           <NuxtLink :to="'/blog/' + b.slug + '/'" class="billet">
-            <time class="etiquette" :datetime="b.date">{{ date(b.date) }}</time>
+            <span class="etiquette meta"><time :datetime="b.date">{{ date(b.date) }}</time><span>{{ minutes(b.mots) }} min de lecture</span></span>
             <span class="titre nom">{{ b.titre }}</span>
             <span class="resume">{{ b.description }}</span>
+            <span class="etiquette lire">Lire le billet →</span>
           </NuxtLink>
         </li>
       </ol>
@@ -83,8 +92,11 @@ useHead({
 .billets { list-style: none; margin: 0; padding: 0; display: grid; }
 .billet { display: grid; gap: 10px; padding-block: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--trait); color: var(--clair); }
 .billet time { color: var(--doux); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--doux); }
+.lire { color: var(--cuivre-clair); }
 .nom { font-size: clamp(26px, 2.6vw, 42px); line-height: 1.1; }
 .billet:hover .nom { color: var(--cuivre-clair); }
-.resume { color: var(--doux); max-width: 70ch; }
+.resume { color: var(--doux); max-width: 70ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.55; }
+.nom { max-width: 28ch; text-wrap: balance; }
 .vide { color: var(--doux); }
 </style>
