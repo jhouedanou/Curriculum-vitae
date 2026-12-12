@@ -31,6 +31,12 @@ Exception voulue : l'ouverture du logo JL (`Ouverture.vue`). Le logo se dessine 
 Effets ajoutés à la demande du propriétaire (références : mag28.com et copingwithcapitalism.com) :
 - `Volet.vue` : dans l'accroche, les captures des projets se remplacent par un volet qui monte, toutes les 3,5 s. C'est le seul effet qui bouge sans action du visiteur : bouton Pause, arrêt au survol, au focus et hors de l'écran, coupé en mode « moins de mouvement ».
 - `Bande.vue`, spirale de `Services.vue`, arcs de `Carte.vue` : ils suivent seulement le défilement.
+- Sept familles d'effets, toutes liées à une action du visiteur et coupées en mode « moins de mouvement » (détail dans `portfolio/AUDIT-ANTISLOP.md`) :
+  - `Relais.vue` : une section reste en place pendant que la suivante monte par-dessus (ordinateur). Les sections fixées qui ajoutent de la hauteur gardent `refreshPriority: 1`.
+  - Transitions entre pages : API View Transitions (`experimental.viewTransition`), image partagée avec `partir` (`composables/useVoyage.ts`) et la classe `voyage`.
+  - `composables/useDefilement.ts` : parallaxe (`data-parallaxe`, 8 % au plus) et trait sous le mot en italique des titres `h2`.
+  - `Curseur.vue` lit `data-curseur` : `voir`, `glisser`, `lien`, `aimant`.
+  - Micro-interactions partagées dans `assets/css/base.css`, moins de 300 ms.
 - Blog : `data/blog.json` est écrit au build par `portfolio/scripts-blog.mjs` (flux https://houedanou.com/feed.xml). L'action `blog-quotidien` reconstruit et commite sur `main` chaque soir, seulement s'il y a de nouveaux articles.
 - Carte : `data/carte.json` est écrit au build par `portfolio/scripts-carte.mjs` (d3 au build seulement). Les pays des clients y sont listés à la main, seulement quand la fiche du projet les cite.
 
@@ -49,8 +55,10 @@ Effets ajoutés à la demande du propriétaire (références : mag28.com et copi
 - `job-bot/cv.yaml` et `cv_en.yaml` : contenu des CV.
 - `projects-data.js` : projets du portfolio. `portfolio/data/projets.ts` le lit sans rien recopier.
 - Portfolio en ligne : les sources sont dans `portfolio/` (Nuxt 3). Les fichiers `index.html`, `200.html`, `404.html`, `actifs/`, `projets/`, `cas/` à la racine sont **construits** : ne pas les modifier à la main. Après un changement dans `portfolio/` ou `projects-data.js`, lancer `npm run racine` dans `portfolio/`, puis commiter.
+- `developpeur-web-freelance-abidjan/` (source : `portfolio/pages/developpeur-web-freelance-abidjan.vue`) : page de service pour la recherche « développeur web freelance Abidjan ». Absente du menu, liée depuis le pied de page et présente dans le sitemap. Construite : ne pas la modifier à la main. Pas de prix ni d'avis clients inventés.
 - `essai/` (source : `portfolio/pages/essai.vue`) : page d'essai d'un template Scrolltide, sans lien depuis le site, non indexée. Construite elle aussi : ne pas la modifier à la main.
 - `.claude/skills/scrolltide-ai-studio/` : skill Scrolltide AI Studio (tiers, licence dans le dossier). Ses templates sont en React : les porter en Vue dans `portfolio/`, avec la palette du dépôt.
+- `.claude/skills/site-vivant/` : skill maison. Il décrit les sept familles d'effets du portfolio (règles, modèles de code, pièges, tests) pour les reprendre sur d'autres sites.
 - `classique.html` : l'ancien portfolio. `galerie.html` : la galerie circulaire. `portfolio-vr.html` : le mode VR.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
 - CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.

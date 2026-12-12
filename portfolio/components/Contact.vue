@@ -1,16 +1,27 @@
 <script setup lang="ts">
 const { t } = useLangue()
 const { affiche, tel, whatsapp } = useContact()
+// Un clic sur « Copier » met l'adresse dans le presse-papiers et le dit pendant 2 s.
+const racine = ref<HTMLElement | null>(null)
+useDefilement(racine)
+const copie = ref(false)
+const copier = async (e: Event) => {
+  const adresse = (e.currentTarget as HTMLElement).dataset.adresse || ''
+  try { await navigator.clipboard.writeText(adresse); copie.value = true; setTimeout(() => { copie.value = false }, 2000) } catch { /* presse-papiers refusé : le lien mailto reste */ }
+}
 </script>
 
 <template>
-  <footer id="contact" class="contact enveloppe">
+  <footer id="contact" ref="racine" class="contact enveloppe">
     <p class="etiquette repere">Contact</p>
-    <h2 class="titre enorme">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
+    <h2 class="titre enorme" data-parallaxe=".06">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
     <div class="deux">
       <div>
         <p class="texte">{{ t('Un site, une application, une refonte ? Raconte-moi. Je travaille en freelance depuis Abidjan, sur place ou à distance, et je réponds vite, avec des mots simples et des pistes concrètes.', 'A website, an app, a rebuild? Tell me. I work freelance from Abidjan, on site or remotely, and I answer quickly, with plain words and concrete ideas.') }}</p>
-        <a class="courriel" href="mailto:jhouedanou@gmail.com">jhouedanou@gmail.com <span aria-hidden="true">↗</span></a>
+        <p class="ligne-courriel">
+          <a class="courriel" href="mailto:jhouedanou@gmail.com" data-curseur="lien">jhouedanou@gmail.com <span aria-hidden="true">↗</span></a>
+          <button type="button" class="etiquette copier" :class="{ fait: copie }" data-adresse="jhouedanou@gmail.com" @click="copier"><span aria-live="polite">{{ copie ? t('Copié', 'Copied') : t('Copier', 'Copy') }}</span></button>
+        </p>
         <p class="etiquette tel"><a :href="tel">{{ affiche }}</a><a :href="whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a></p>
       </div>
       <Formulaire />
@@ -21,6 +32,9 @@ const { affiche, tel, whatsapp } = useContact()
         <a href="https://github.com/jhouedanou" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/jlhouedanou/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://houedanou.com" target="_blank" rel="noopener">Blog</a>
+      </span>
+      <span class="liens">
+        <NuxtLink to="/developpeur-web-freelance-abidjan/">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</NuxtLink>
       </span>
       <span class="liens">
         <a href="/classique.html">{{ t('Version classique', 'Classic version') }}</a>
@@ -42,6 +56,13 @@ const { affiche, tel, whatsapp } = useContact()
 .tel a:hover { color: var(--clair); }
 @media (max-width: 900px) { .deux { grid-template-columns: 1fr; } }
 .courriel { display: inline-flex; align-items: center; min-height: 44px; gap: 14px; margin-top: 28px; font: 300 clamp(20px, 2.2vw, 34px)/1.1 var(--titre); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
+.ligne-courriel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }
+.ligne-courriel .courriel { margin-top: 0; }
+.courriel span { transition: translate .2s; }
+.courriel:hover span { translate: 3px -3px; }
+.copier { min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(243, 238, 229, .1); color: var(--doux); transition: background .25s, color .25s, scale .15s; }
+.copier:hover { color: var(--clair); }
+.copier.fait { background: var(--cuivre-clair); color: var(--nuit); }
 .pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: clamp(72px, 10vw, 160px); padding-top: 20px; border-top: 1px solid var(--trait); color: var(--doux); }
 .liens { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .liens a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }

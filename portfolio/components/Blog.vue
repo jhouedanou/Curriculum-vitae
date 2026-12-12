@@ -7,6 +7,8 @@ import articles from '~/data/blog.json'
 
 const { t, langue } = useLangue()
 const piste = ref<HTMLElement | null>(null)
+const racine = ref<HTMLElement | null>(null)
+useDefilement(racine)
 const actuel = ref(0)
 const n = articles.length
 
@@ -58,7 +60,7 @@ useHead({
 </script>
 
 <template>
-  <section id="blog" class="section blog" :aria-label="t('Derniers articles du blog', 'Latest blog posts')">
+  <section id="blog" ref="racine" class="section blog" :aria-label="t('Derniers articles du blog', 'Latest blog posts')">
     <div class="tete enveloppe">
       <div>
         <p class="etiquette repere">Blog</p>
@@ -74,7 +76,7 @@ useHead({
         </button>
       </div>
     </div>
-    <ol ref="piste" class="piste" @scroll.passive="surDefilement" @pointerdown="presser" @pointermove="bouger" @pointerup="lacher" @pointerleave="lacher" @click.capture="clic">
+    <ol ref="piste" class="piste" data-curseur="glisser" @scroll.passive="surDefilement" @pointerdown="presser" @pointermove="bouger" @pointerup="lacher" @pointerleave="lacher" @click.capture="clic">
       <li v-for="(a, i) in articles" :key="a.lien" class="article">
         <a :href="a.lien" target="_blank" rel="noopener" draggable="false">
           <span class="image">
