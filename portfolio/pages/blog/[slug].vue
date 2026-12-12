@@ -142,6 +142,7 @@ useHead({
 .ariane ol { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 clamp(20px, 3vw, 40px); padding: 0; color: var(--doux); }
 .ariane li { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .ariane li + li::before { content: "/"; opacity: .5; }
+.ariane li[aria-current]::before { margin-right: 10px; }
 .ariane li[aria-current] { max-width: 38ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; line-height: 44px; }
 .ariane a:hover { color: var(--clair); }
 .repere { flex-wrap: wrap; gap: 6px 8px; }
