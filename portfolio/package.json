@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "generate": "node scripts-sitemap.mjs && node scripts-blog.mjs && node scripts-carte.mjs && nuxt generate",
+    "generate": "node scripts-articles.mjs && node scripts-sitemap.mjs && node scripts-blog.mjs && node scripts-carte.mjs && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "racine": "npm run generate && node scripts-racine.mjs"
