@@ -28,3 +28,4 @@ Un fichier dont le nom commence par `_` est ignoré (modèle, notes).
 
 Le flux RSS (`/blog/rss.xml`) et le sitemap se mettent à jour tout seuls au build.
 Pour un billet sans sommaire, mettre un seul intertitre `##` ou aucun.
+Le pied de page de toutes les pages contient aussi un court paragraphe de référencement (`components/Contact.vue`).

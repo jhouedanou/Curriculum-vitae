@@ -29,6 +29,11 @@ const { affiche, tel, whatsapp } = useContact()
       </span>
       <span>Abidjan, Côte d’Ivoire</span>
     </div>
+    <!-- Paragraphe pour le référencement : visible, en petit, uniquement des faits déjà présents sur le site. -->
+    <p class="seo">{{ t(
+      'Jean Luc Houédanou, développeur web freelance à Abidjan, Côte d’Ivoire. Je crée des sites web, des sites vitrines et des applications web et mobiles sur mesure en Vue, Nuxt et Laravel, et j’assure l’hébergement, la maintenance et le dépannage de sites WordPress. J’ai travaillé pour CIPREL, Castel Afrique et Soboa, et j’accompagne les entreprises d’Abidjan et d’ailleurs, sur place ou à distance.',
+      'Jean Luc Houédanou, freelance web developer in Abidjan, Côte d’Ivoire. I build websites, showcase sites and custom web and mobile apps with Vue, Nuxt and Laravel, and I handle hosting, maintenance and WordPress troubleshooting. I have worked for CIPREL, Castel Afrique and Soboa, and I support businesses in Abidjan and beyond, on site or remotely.'
+    ) }}</p>
   </footer>
 </template>
 
@@ -46,4 +51,5 @@ const { affiche, tel, whatsapp } = useContact()
 .liens { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .liens a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .liens a:hover { color: var(--clair); }
+.seo { margin-top: 12px; max-width: 110ch; font-size: 13px; line-height: 1.6; color: var(--doux); opacity: .85; }
 </style>
