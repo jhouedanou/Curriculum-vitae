@@ -1,6 +1,7 @@
 // Portfolio de Jean Luc Houédanou : Nuxt 3, généré en fichiers statiques (nuxt generate).
 import { cpSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import billets from './data/articles.json'
 
 const DEPOT = resolve(__dirname, '..')
 const SITE = 'https://portfolio.houedanou.com/'
@@ -23,9 +24,9 @@ export default defineNuxtConfig({
   },
   // GitHub Pages (Jekyll) ignore les dossiers et fichiers qui commencent par « _ » : on les évite.
   experimental: { payloadExtraction: false },
-  nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai', '/projets/soboafoot-pronostics-can-2025'] } },
+  nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai', '/projets/soboafoot-pronostics-can-2025', '/blog/', ...billets.map(b => `/blog/${b.slug}/`)] } },
   // Ancienne adresse du projet SoboaFoot : redirigée vers la nouvelle.
-  routeRules: { '/projets/soboafoot-pronostics-can-2025': { redirect: { to: '/projets/soboafoot-coupe-du-monde-2026', statusCode: 301 } } },   // /essai : page d'essai, sans lien depuis le site
+  routeRules: { '/projets/soboafoot-pronostics-can-2025': { redirect: { to: '/projets/soboafoot-coupe-du-monde-2026', statusCode: 301 } } },   // /essai : page d'essai, sans lien depuis le site. /blog : sans lien dans le menu, listé dans le sitemap.
   app: {
     // Le site est d'abord publié sous /next/ ; la variable NUXT_APP_BASE_URL fixe le chemin.
     baseURL: process.env.NUXT_APP_BASE_URL || '/',

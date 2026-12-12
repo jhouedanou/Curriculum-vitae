@@ -1,6 +1,7 @@
 name: Blog, derniers articles du portfolio
 
-# Chaque soir, relit le flux RSS de houedanou.com (portfolio/scripts-blog.mjs).
+# Chaque soir, relit le flux RSS de houedanou.com (portfolio/scripts-blog.mjs) et les billets du blog du portfolio
+# (portfolio/scripts-articles.mjs) : un billet daté du jour paraît ainsi le soir même.
 # Si la liste des articles a changé, reconstruit le portfolio (npm run racine) et commite sur main :
 # GitHub Pages republie alors le site. Sans nouvel article, rien n'est reconstruit ni commité.
 on:
@@ -30,7 +31,8 @@ jobs:
         working-directory: portfolio
         run: |
           node scripts-blog.mjs
-          if git diff --quiet -- data/blog.json; then echo "change=non" >> "$GITHUB_OUTPUT"; else echo "change=oui" >> "$GITHUB_OUTPUT"; fi
+          node scripts-articles.mjs
+          if git diff --quiet -- data/blog.json data/articles.json; then echo "change=non" >> "$GITHUB_OUTPUT"; else echo "change=oui" >> "$GITHUB_OUTPUT"; fi
       - name: Reconstruire le portfolio
         if: steps.flux.outputs.change == 'oui'
         working-directory: portfolio

@@ -1,0 +1,40 @@
+name: Reconstruire le portfolio
+
+# Reconstruit le portfolio (npm run racine) et commite le site construit sur main : GitHub Pages le republie.
+# Se lance seul quand un billet du blog change (portfolio/blog/), ou à la main (onglet Actions).
+on:
+  push:
+    branches: [main]
+    paths: ['portfolio/blog/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-quotidien
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+      - name: Construire
+        working-directory: portfolio
+        run: |
+          npm ci
+          npm run racine
+      - name: Commiter
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à commiter"; exit 0; fi
+          git commit -m "Portfolio : site reconstruit"
+          git push
