@@ -11,6 +11,23 @@ const { t, langue } = useLangue()
 const { alt } = useReferencement()
 const { numero, affiche, tel } = useContact()
 const base = useRuntimeConfig().app.baseURL
+// Mouvements liés au défilement : traits des titres, et ligne qui relie les 5 étapes de la méthode.
+const page = ref<HTMLElement | null>(null)
+const methode = ref<HTMLElement | null>(null)
+useDefilement(page)
+let mm: gsap.MatchMedia | null = null
+onMounted(() => {
+  const { $gsap } = useNuxtApp()
+  mm = $gsap.matchMedia()
+  mm.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+    const liste = methode.value!, pas = [...liste.children] as HTMLElement[]
+    liste.classList.add('suivi')
+    $gsap.fromTo(liste, { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: liste, start: 'top 80%', end: 'top 35%', scrub: true,
+      onUpdate: st => pas.forEach((li, i) => li.classList.toggle('fait', st.progress >= i / pas.length)) } })
+    return () => { liste.classList.remove('suivi'); pas.forEach(li => li.classList.remove('fait')) }
+  })
+})
+onBeforeUnmount(() => mm?.revert())
 const ADRESSE = 'https://portfolio.houedanou.com/developpeur-web-freelance-abidjan/'
 
 const realisations = enAvant.slice(0, 6)
@@ -95,7 +112,7 @@ useHead({
 </script>
 
 <template>
-  <main class="service">
+  <main ref="page" class="service">
     <header class="tete enveloppe">
       <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</span></nav>
       <h1 class="titre geant">{{ t('Développeur web freelance', 'Freelance web developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>
@@ -140,9 +157,9 @@ useHead({
     <section id="realisations" class="section enveloppe" aria-labelledby="titre-realisations">
       <p class="etiquette repere">{{ t('Réalisations', 'Work') }}</p>
       <h2 id="titre-realisations" class="titre grand">{{ t('Des projets', 'Projects') }} <em>{{ t('en ligne.', 'that are live.') }}</em></h2>
-      <div class="grille trois">
-        <NuxtLink v-for="p in realisations" :key="p.slug" :to="'/projets/' + p.slug" class="projet">
-          <span class="image"><img :src="p.capture" :alt="alt(p.title)" width="800" height="470" loading="lazy" decoding="async"></span>
+      <div class="grille trois vitrine">
+        <NuxtLink v-for="p in realisations" :key="p.slug" :to="'/projets/' + p.slug" class="projet" data-curseur="voir" @click="partir">
+          <span class="image" data-voyage><img :src="p.capture" :alt="alt(p.title)" width="800" height="470" loading="lazy" decoding="async"></span>
           <span class="nom titre">{{ p.title }}</span>
           <span class="resume">{{ resume(p) }}</span>
         </NuxtLink>
@@ -153,7 +170,7 @@ useHead({
     <section class="section enveloppe" aria-labelledby="methode">
       <p class="etiquette repere">{{ t('Méthode', 'Process') }}</p>
       <h2 id="methode" class="titre grand">{{ t('De l’idée', 'From idea') }} <em>{{ t('au site en ligne.', 'to live site.') }}</em></h2>
-      <ol class="etapes">
+      <ol ref="methode" class="etapes">
         <li v-for="([nom, texte], i) in etapes" :key="nom"><span class="numero titre" aria-hidden="true">{{ i + 1 }}</span><h3 class="titre">{{ nom }}</h3><p>{{ texte }}</p></li>
       </ol>
     </section>
@@ -230,6 +247,16 @@ useHead({
 .projet:hover .nom { color: var(--cuivre-clair); }
 .projet .resume { color: var(--doux); font-size: 16px; }
 .plus { margin-top: 24px; }
+/* La première réalisation est affichée en grand ; les autres l'entourent. */
+@media (min-width: 901px) { .vitrine .projet:first-child { grid-column: span 2; grid-row: span 2; align-content: start; } .vitrine .projet:first-child .nom { font-size: clamp(30px, 3vw, 48px); } }
+/* Méthode : une ligne relie les étapes et se remplit avec le défilement ; les étapes passées sont en cuivre. */
+@media (min-width: 1101px) {
+  .etapes { position: relative; padding-top: 28px; }
+  .etapes::before, .etapes::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--trait); }
+  .etapes::after { background: var(--cuivre-clair); transform-origin: 0 50%; transform: scaleX(var(--p, 1)); }
+  .etapes .numero { transition: color .25s; }
+  .etapes.suivi li:not(.fait) .numero { color: var(--doux); }
+}
 .etapes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 2vw, 28px); counter-reset: e; }
 .etapes li { display: grid; gap: 10px; align-content: start; }
 .etapes h3 { font-size: clamp(22px, 1.8vw, 28px); }
@@ -241,8 +268,10 @@ useHead({
 .faq details { border-radius: 14px; background: var(--papier); padding: 0 24px; }
 .faq summary { display: flex; align-items: center; min-height: 64px; cursor: pointer; font-size: clamp(20px, 1.7vw, 26px); list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; margin-left: auto; padding-left: 16px; color: var(--cuivre-clair); font-family: var(--texte); }
-.faq details[open] summary::after { content: "−"; }
+.faq summary::after { content: "+"; margin-left: auto; width: 44px; text-align: center; flex: none; color: var(--cuivre-clair); font-family: var(--texte); transition: rotate .25s; }
+.faq details[open] summary::after { rotate: 45deg; }
+.faq summary { transition: color .25s; }
+.faq summary:hover { color: var(--cuivre-clair); }
 .faq p { color: var(--doux); padding-bottom: 22px; max-width: 70ch; }
 .lectures { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .lectures a { display: grid; gap: 6px; padding: 18px 0; color: var(--clair); }

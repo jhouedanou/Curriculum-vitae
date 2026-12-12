@@ -42,8 +42,11 @@ const envoyer = async (e: Event) => {
     <label class="large"><span class="etiquette">{{ t('Ton projet', 'Your project') }}</span><textarea name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">
-      <button type="submit" class="etiquette envoyer" :disabled="etat === 'envoi'">{{ etat === 'envoi' ? t('Envoi…', 'Sending…') : t('Envoyer le message', 'Send message') }}</button>
-      <p v-if="etat === 'ok'" role="status">{{ t('Message envoyé. Je te réponds vite.', 'Message sent. I will reply soon.') }}</p>
+      <button type="submit" class="etiquette envoyer" :class="etat" :disabled="etat === 'envoi'">
+        <svg v-if="etat === 'ok'" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        {{ etat === 'envoi' ? t('Envoi…', 'Sending…') : etat === 'ok' ? t('Message envoyé', 'Message sent') : t('Envoyer le message', 'Send message') }}
+      </button>
+      <p v-if="etat === 'ok'" role="status">{{ t('Je te réponds vite.', 'I will reply soon.') }}</p>
       <p v-if="etat === 'erreur'" role="status" class="erreur">{{ t('Envoi impossible. Écris-moi à jhouedanou@gmail.com.', 'Could not send. Please email jhouedanou@gmail.com.') }}</p>
     </div>
   </form>
@@ -53,12 +56,18 @@ const envoyer = async (e: Event) => {
 .formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
 .large { grid-column: 1 / -1; }
 label { display: grid; gap: 10px; }
-label span { color: var(--doux); }
+label span { color: var(--doux); transition: color .25s; }
+/* Le libellé du champ actif passe en cuivre. */
+label:focus-within span { color: var(--cuivre-clair); }
 input, textarea { width: 100%; padding: 10px 0 12px; background: none; border: 0; border-bottom: 1px solid var(--trait); color: var(--clair); font: 300 clamp(20px, 2vw, 28px)/1.3 var(--titre); outline: none; resize: vertical; transition: border-color .3s; }
 input:focus, textarea:focus { border-color: var(--cuivre-clair); }
 .bas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.envoyer { display: inline-flex; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s; }
+.envoyer { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s, scale .15s; }
 .envoyer:hover { background: var(--cuivre-clair); }
+/* Après l'envoi : une coche se trace dans le bouton. */
+.envoyer svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; animation: coche .28s ease-out both; }
+@keyframes coche { from { stroke-dashoffset: 24; } }
+.envoyer.ok { background: var(--lavande-claire); }
 .envoyer[disabled] { opacity: .6; cursor: not-allowed; }
 .erreur { color: var(--cuivre-clair); }
 @media (max-width: 720px) { .formulaire { grid-template-columns: 1fr; } }

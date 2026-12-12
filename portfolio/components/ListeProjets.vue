@@ -20,6 +20,7 @@ const scene = ref<HTMLElement | null>(null)
 const piste = ref<HTMLElement | null>(null)
 const jauge = ref<HTMLElement | null>(null)
 const actuel = ref(0)
+useDefilement(section)
 const fixe = ref(false)   // vrai quand la section est fixée et pilotée par le défilement (ordinateur)
 let tween: gsap.core.Tween | null = null
 let mm: gsap.MatchMedia | null = null
@@ -70,7 +71,7 @@ onMounted(() => {
     const distance = () => Math.max(0, el.scrollWidth - window.innerWidth)
     tween = $gsap.to(el, {
       x: () => -distance(), ease: 'none',
-      scrollTrigger: { trigger: section.value, pin: scene.value, start: 'top top', end: () => '+=' + distance(), scrub: .5, invalidateOnRefresh: true,
+      scrollTrigger: { trigger: section.value, pin: scene.value, refreshPriority: 1, start: 'top top', end: () => '+=' + distance(), scrub: .5, invalidateOnRefresh: true,
         snap: { snapTo: 1 / (vedettes.length - 1), inertia: false, duration: { min: .2, max: .5 }, delay: .08 }, onRefresh: maj },
     })
     $gsap.ticker.add(maj); maj()
@@ -102,13 +103,13 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
         </div>
       </div>
       <div ref="piste" class="piste" :class="{ natif: !fixe }" @scroll.passive="surDefilement">
-        <article v-for="(p, i) in vedettes" :key="p.id" class="carte" :aria-label="`${i + 1} ${t('sur', 'of')} ${vedettes.length} : ${p.title}`">
-          <NuxtLink :to="'/projets/' + p.slug" class="capture" tabindex="-1">
+        <article v-for="(p, i) in vedettes" :key="p.id" class="carte" data-voyage-groupe :aria-label="`${i + 1} ${t('sur', 'of')} ${vedettes.length} : ${p.title}`">
+          <NuxtLink :to="'/projets/' + p.slug" class="capture" tabindex="-1" data-curseur="voir" data-voyage @click="partir">
             <img v-if="image(p)" :src="base + image(p)" :alt="alt(p.title)" width="1600" height="1000" :loading="i < 2 ? 'eager' : 'lazy'" decoding="async">
             <span class="voile" />
           </NuxtLink>
           <div class="legende">
-            <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug">{{ p.title }}</NuxtLink></h3>
+            <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug" @click="partir">{{ p.title }}</NuxtLink></h3>
             <a v-if="p.url" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
             <p>{{ texte(p) }}</p>
             <p class="tech">{{ p.technologies.slice(0, 3).join(', ') }}</p>
@@ -148,6 +149,10 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
 .carte { flex: 0 0 var(--cw); scroll-snap-align: start; transform-origin: 50% 50%; }
 .capture { position: relative; display: block; aspect-ratio: 16 / 9.4; border-radius: 14px; overflow: hidden; background: var(--papier); }
 .capture img { position: absolute; inset: 0 -6%; width: 112%; height: 100%; object-fit: cover; object-position: top; }
+/* Survol : l'image fait un léger zoom et le nom passe en cuivre. `scale` ne touche pas au `transform` du défilement. */
+.capture img { transition: scale .3s cubic-bezier(.2, .8, .2, 1); }
+.nom a { transition: color .25s; }
+@media (hover: hover) { .carte:hover .capture img { scale: 1.04; } .carte:hover .nom a { color: var(--cuivre-clair); } }
 .voile { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; }
 .legende { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; padding-top: 14px; }
 .nom { font: 300 clamp(24px, 2.4vw, 36px)/1.08 var(--titre); letter-spacing: -.02em; }

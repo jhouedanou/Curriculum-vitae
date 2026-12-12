@@ -31,6 +31,40 @@ img { display: block; max-width: 100%; }
 .repere { display: flex; align-items: center; gap: 10px; color: var(--doux); margin-bottom: clamp(24px, 4vw, 56px); }
 .repere::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cuivre); }
 
+/* Micro-interactions : un petit retour à chaque survol, clic et changement d'état. Toutes durent moins de 300 ms. */
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+/* Clic : le bouton s'enfonce un peu. `scale` est une propriété à part : elle ne casse aucun `transform` existant. */
+button, .presse { transition: scale .15s; }
+button:not(:disabled):active, .presse:active { scale: .97; }
+/* Liens de texte : le soulignement se trace de gauche à droite. */
+.trace, .liens a, .tel a, .retour, .lien, .tous a, .defiler { background: linear-gradient(currentColor, currentColor) 0 calc(50% + .8em) / 0 1px no-repeat; transition: background-size .25s, color .25s; }
+@media (hover: hover) { .trace:hover, .liens a:hover, .tel a:hover, .retour:hover, .lien:hover, .tous a:hover, .defiler:hover { background-size: 100% 1px; text-decoration: none; } }
+.trace:focus-visible, .liens a:focus-visible, .tel a:focus-visible, .retour:focus-visible, .lien:focus-visible { background-size: 100% 1px; }
+/* Flèches des carrousels : la flèche glisse de 3 px dans son sens. */
+.fleche svg { transition: translate .2s; }
+.fleche:not(:disabled):hover svg { translate: 3px 0; }
+.fleche:first-of-type:not(:disabled):hover svg { translate: -3px 0; }
+
+/* Titres de section : un trait cuivre se trace sous le mot en italique, selon le défilement (useDefilement.ts).
+   Sans script, ou en mode « moins de mouvement », le trait est déjà tracé. */
+h2.titre em { background: linear-gradient(var(--cuivre), var(--cuivre)) 0 96% / calc(var(--trace, 1) * 100%) 2px no-repeat; }
+
+/* Relais de sections (Relais.vue) : la section qui arrive passe au-dessus de celle qui reste en place. */
+.releve { position: relative; z-index: 1; }
+.releve-fond { background: var(--nuit); overflow: clip; }
+@media (min-width: 901px) { .releve-fond.arrondi { border-radius: 28px 28px 0 0; box-shadow: 0 -30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 var(--trait); } }
+.voyage { view-transition-name: capture; }
+
+/* Parallaxe (composables/useParallaxe.ts) : l'élément attend son déplacement sur le processeur graphique. */
+[data-parallaxe] { will-change: transform; }
+
+/* Changement de page (API View Transitions) : fondu croisé court ; la capture du projet voyage d'une page à l'autre.
+   Sans prise en charge, ou en mode « moins de mouvement », la page s'affiche d'un coup. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+::view-transition-group(capture) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(capture), ::view-transition-new(capture) { height: 100%; object-fit: cover; object-position: top; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* Sur petit écran, la barre de contact (ContactRapide.vue) est fixée en bas : on lui laisse sa place. */

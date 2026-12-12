@@ -31,6 +31,12 @@ Exception voulue : l'ouverture du logo JL (`Ouverture.vue`). Le logo se dessine 
 Effets ajoutés à la demande du propriétaire (références : mag28.com et copingwithcapitalism.com) :
 - `Volet.vue` : dans l'accroche, les captures des projets se remplacent par un volet qui monte, toutes les 3,5 s. C'est le seul effet qui bouge sans action du visiteur : bouton Pause, arrêt au survol, au focus et hors de l'écran, coupé en mode « moins de mouvement ».
 - `Bande.vue`, spirale de `Services.vue`, arcs de `Carte.vue` : ils suivent seulement le défilement.
+- Sept familles d'effets, toutes liées à une action du visiteur et coupées en mode « moins de mouvement » (détail dans `portfolio/AUDIT-ANTISLOP.md`) :
+  - `Relais.vue` : une section reste en place pendant que la suivante monte par-dessus (ordinateur). Les sections fixées qui ajoutent de la hauteur gardent `refreshPriority: 1`.
+  - Transitions entre pages : API View Transitions (`experimental.viewTransition`), image partagée avec `partir` (`composables/useVoyage.ts`) et la classe `voyage`.
+  - `composables/useDefilement.ts` : parallaxe (`data-parallaxe`, 8 % au plus) et trait sous le mot en italique des titres `h2`.
+  - `Curseur.vue` lit `data-curseur` : `voir`, `glisser`, `lien`, `aimant`.
+  - Micro-interactions partagées dans `assets/css/base.css`, moins de 300 ms.
 - Blog : `data/blog.json` est écrit au build par `portfolio/scripts-blog.mjs` (flux https://houedanou.com/feed.xml). L'action `blog-quotidien` reconstruit et commite sur `main` chaque soir, seulement s'il y a de nouveaux articles.
 - Carte : `data/carte.json` est écrit au build par `portfolio/scripts-carte.mjs` (d3 au build seulement). Les pays des clients y sont listés à la main, seulement quand la fiche du projet les cite.
 

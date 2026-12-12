@@ -22,7 +22,7 @@ export default defineNuxtConfig({
     assets: { prefix: '/polices/' },
   },
   // GitHub Pages (Jekyll) ignore les dossiers et fichiers qui commencent par « _ » : on les évite.
-  experimental: { payloadExtraction: false },
+  experimental: { payloadExtraction: false, viewTransition: true },
   nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai', '/developpeur-web-freelance-abidjan', '/projets/soboafoot-pronostics-can-2025'] } },
   // Ancienne adresse du projet SoboaFoot : redirigée vers la nouvelle.
   routeRules: { '/projets/soboafoot-pronostics-can-2025': { redirect: { to: '/projets/soboafoot-coupe-du-monde-2026', statusCode: 301 } } },   // /essai : page d'essai, sans lien depuis le site
