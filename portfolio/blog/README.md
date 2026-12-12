@@ -27,3 +27,4 @@ Les images vont dans `portfolio/public/blog/images/`.
 Un fichier dont le nom commence par `_` est ignoré (modèle, notes).
 
 Le flux RSS (`/blog/rss.xml`) et le sitemap se mettent à jour tout seuls au build.
+Pour un billet sans sommaire, mettre un seul intertitre `##` ou aucun.
