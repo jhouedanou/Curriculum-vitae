@@ -146,6 +146,24 @@ class Base:
                 return r["id"]
         return None
 
+    def deja_postule(self, o: Offre) -> Optional[int]:
+        """Candidature déjà envoyée pour cette offre (même lien, ou même poste chez la même entreprise) ?"""
+        rows = self.cx.execute(
+            """SELECT o.id, o.url, o.titre, o.entreprise FROM offres o JOIN suivi s ON s.offre_id = o.id
+               WHERE s.statut IN ('envoye', 'entretien', 'refus')"""
+        ).fetchall()
+        url = (o.url or "").rstrip("/")
+        cle = _cle_titre(o.titre)
+        ent = normaliser(o.entreprise).strip()
+        for r in rows:
+            if url and (r["url"] or "").rstrip("/") == url:
+                return r["id"]
+            autre_ent = normaliser(r["entreprise"] or "").strip()
+            if ent and autre_ent and len(cle) >= 6 and _cle_titre(r["titre"]) == cle \
+                    and (ent in autre_ent or autre_ent in ent):
+                return r["id"]
+        return None
+
     def offre(self, offre_id: int) -> Optional[Offre]:
         r = self.cx.execute("SELECT * FROM offres WHERE id=?", (offre_id,)).fetchone()
         return _vers_offre(r) if r else None
@@ -277,15 +295,29 @@ class Base:
         with self.cx:
             self.cx.execute("UPDATE suivi SET relance_le=? WHERE offre_id=?", (_maintenant(), offre_id))
 
-    def relances_dues(self, apres_jours: int, aujourdhui: Optional[date] = None) -> list[sqlite3.Row]:
-        """Candidatures envoyées depuis au moins N jours, pas encore relancées."""
-        limite = datetime.combine(aujourdhui or date.today(), datetime.min.time()) - timedelta(days=apres_jours)
+    def relances_dues(self, apres_jours: int, aujourdhui: Optional[date] = None,
+                      max_jours: int = 30) -> list[sqlite3.Row]:
+        """Candidatures envoyées depuis N à max_jours jours, pas encore relancées.
+
+        Au-delà de max_jours, une relance ne sert plus : on ne la propose pas.
+        """
+        jour = datetime.combine(aujourdhui or date.today(), datetime.min.time())
+        limite = jour - timedelta(days=apres_jours)
+        plus_vieux = jour - timedelta(days=max_jours)
         return self.cx.execute(
             """SELECT o.id, o.titre, o.entreprise, s.envoye_le, n.detail FROM suivi s
                JOIN offres o ON o.id = s.offre_id LEFT JOIN notes n ON n.offre_id = o.id
-               WHERE s.statut = 'envoye' AND s.relance_le IS NULL AND s.envoye_le <= ?
+               WHERE s.statut = 'envoye' AND s.relance_le IS NULL AND s.envoye_le <= ? AND s.envoye_le >= ?
                ORDER BY s.envoye_le""",
-            (limite.isoformat(timespec="seconds"),),
+            (limite.isoformat(timespec="seconds"), plus_vieux.date().isoformat()),
+        ).fetchall()
+
+    def suivies_sans_note(self) -> list[sqlite3.Row]:
+        """Offres suivies mais jamais notées (ex. : candidatures de historique.yaml)."""
+        return self.cx.execute(
+            """SELECT o.id, o.source, o.titre, o.entreprise, o.lieu, o.url, o.vue_le, s.statut, s.envoye_le
+               FROM suivi s JOIN offres o ON o.id = s.offre_id LEFT JOIN notes n ON n.offre_id = o.id
+               WHERE n.offre_id IS NULL ORDER BY s.envoye_le DESC"""
         ).fetchall()
 
     def compter_statuts(self) -> dict[str, int]:

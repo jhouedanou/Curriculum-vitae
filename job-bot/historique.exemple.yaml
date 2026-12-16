@@ -1,0 +1,22 @@
+# Candidatures envoyées hors du bot. Copie ce fichier en historique.yaml (il reste sur ton ordinateur :
+# il n'est pas envoyé sur GitHub), remplis-le, puis lance : python -m jobbot historique
+#
+# Obligatoire : date, entreprise, poste.
+# Facultatif : canal (email, linkedin, formulaire…), lien, lieu, type (offre ou spontanee),
+#              statut (envoye par défaut, entretien, refus, ignore), relance (date de la relance), remarque.
+# Relancer la commande ne crée pas de doublon.
+
+candidatures:
+  - date: 2026-12-15
+    entreprise: Exemple SA
+    poste: Développeur Full Stack
+    canal: formulaire
+    lien: https://exemple.com/offres/developpeur-full-stack
+    lieu: Abidjan
+
+  - date: 2026-12-02
+    entreprise: Agence Exemple
+    poste: Lead développeur web & mobile
+    canal: email
+    type: spontanee
+    relance: 2026-12-11

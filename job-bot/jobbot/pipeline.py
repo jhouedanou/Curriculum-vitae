@@ -42,7 +42,7 @@ def collecter(db: Base, http: Optional[Http] = None, log: Log = print) -> int:
                         o = source.completer(o)
                     except Exception as err:
                         log(f"  ! détail illisible ({o.url}) : {err}")
-                double = db.doublon(o) if ok else None
+                double = (db.deja_postule(o) or db.doublon(o)) if ok else None
                 if double:
                     doublons += 1
                     ok = False
@@ -52,7 +52,7 @@ def collecter(db: Base, http: Optional[Http] = None, log: Log = print) -> int:
             db.marquer_visite(nom)
         except Exception as err:
             log(f"! {nom} : {err}")
-        extra = f", {doublons} déjà vues ailleurs" if doublons else ""
+        extra = f", {doublons} déjà vues ou déjà postulées" if doublons else ""
         log(f"· {nom} : {nouvelles} nouvelles offres, {gardees} passent le filtre{extra}")
         retenues += gardees
     return retenues

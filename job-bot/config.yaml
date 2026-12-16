@@ -19,6 +19,8 @@ parallele: 4
 
 # Relancer une candidature envoyée restée sans réponse après N jours
 relance_apres_jours: 7
+# … mais plus au-delà de N jours après l'envoi : trop tard pour relancer
+relance_max_jours: 30
 
 # Pré-filtre GRATUIT (avant l'IA), sur le titre + la description.
 # Une offre passe si elle contient AU MOINS UN mot de "inclure"
