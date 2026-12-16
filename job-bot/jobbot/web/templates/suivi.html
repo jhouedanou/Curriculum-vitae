@@ -25,7 +25,7 @@
       {% for c in cartes %}
       <li class="carte" draggable="true" data-id="{{ c.id }}">
         <div class="carte-tete">
-          {{ score(c.score) }}
+          {% if c.score is not none %}{{ score(c.score) }}{% endif %}
           <a href="/offre/{{ c.id }}" class="carte-titre">{{ c.titre }}</a>
         </div>
         {% if c.entreprise %}<p class="doux carte-ent">{{ c.entreprise }}</p>{% endif %}

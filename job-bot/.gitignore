@@ -1,5 +1,6 @@
 .env
 jobbot.db
+historique.yaml
 candidatures/
 __pycache__/
 .venv/

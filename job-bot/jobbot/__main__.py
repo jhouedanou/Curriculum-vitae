@@ -20,6 +20,7 @@ Avec une clé API (ANTHROPIC_API_KEY dans .env) :
   python -m jobbot relances              candidatures envoyées à relancer
   python -m jobbot relancer 12           rédiger le message de relance (IA)
   python -m jobbot entretien 12          préparer l'entretien : questions, réponses STAR, questions à poser (IA)
+  python -m jobbot historique            ajouter au suivi les candidatures de historique.yaml
   python -m jobbot web                   ouvrir l'interface (ordinateur + téléphone sur le même Wi-Fi)
 """
 from __future__ import annotations
@@ -64,6 +65,8 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("statut")
     s.add_argument("id", type=int)
     s.add_argument("valeur", choices=[*STATUTS, "nouveau"])
+    hi = sub.add_parser("historique")
+    hi.add_argument("fichier", nargs="?", default=None, help="défaut : historique.yaml")
     sub.add_parser("relances")
     rl = sub.add_parser("relancer")
     rl.add_argument("id", type=int)
@@ -140,9 +143,16 @@ def main(argv: list[str] | None = None) -> None:
         elif args.cmd == "statut":
             ok = db.changer_statut(args.id, args.valeur)
             print("✓ Statut mis à jour." if ok else "Offre inconnue.")
+        elif args.cmd == "historique":
+            from pathlib import Path
+            from . import historique
+            lignes = historique.lire(Path(args.fichier)) if args.fichier else historique.lire()
+            ajoutees, maj = historique.importer(db, lignes)
+            print(f"✓ {ajoutees} candidature(s) ajoutée(s) au suivi, {maj} mise(s) à jour.")
+            print("  Le bot ne proposera plus ces offres. Page « Suivi » : python -m jobbot web")
         elif args.cmd == "relances":
             jours = int(config().get("relance_apres_jours", 7))
-            rows = db.relances_dues(jours)
+            rows = db.relances_dues(jours, max_jours=int(config().get("relance_max_jours", 30)))
             if not rows:
                 print(f"Aucune candidature envoyée depuis plus de {jours} jours sans relance.")
             for r in rows:

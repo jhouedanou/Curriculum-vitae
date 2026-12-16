@@ -594,3 +594,21 @@ def test_annees_experience():
     attendu = maj_experience.fichiers(jour)
     assert "HTML5 (13 ans" in attendu["cv_HOUEDANOU.md"] and "plusieurs années d'expertise" in attendu["cv_HOUEDANOU.md"]
     assert "HTML5 (13 years" in attendu["cv_HOUEDANOUen.md"]
+
+
+def test_historique(tmp_path):
+    from jobbot import historique
+    db = Base(tmp_path / "t.db")
+    lignes = [{"date": "2026-12-01", "entreprise": "Acme", "poste": "Développeur Vue.js", "canal": "email",
+               "lien": "https://acme.ci/offre/1"},
+              {"date": "2025-08-04", "entreprise": "Beta", "poste": "Lead", "statut": "refus"}]
+    assert historique.importer(db, lignes) == (2, 0)
+    assert historique.importer(db, lignes) == (0, 2)  # pas de doublon
+    assert db.compter_statuts() == {"envoye": 1, "refus": 1}
+    assert db.a_noter(10) == []  # jamais envoyées à la notation
+    assert db.deja_postule(Offre(source="novojob", ref="z", titre="Développeur Vue.js", entreprise="ACME"))
+    assert db.deja_postule(Offre(source="novojob", ref="z", titre="Autre", url="https://acme.ci/offre/1/"))
+    assert not db.deja_postule(Offre(source="novojob", ref="z", titre="Développeur Vue.js", entreprise="Gamma"))
+    from datetime import date
+    assert len(db.relances_dues(7, date(2026, 12, 16))) == 1
+    assert db.relances_dues(7, date(2027, 2, 1)) == []  # trop tard pour relancer

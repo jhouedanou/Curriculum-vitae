@@ -228,7 +228,7 @@ def accueil(request: Request, vue: str = "", source: str = "", q: str = "", peri
             cartes = [c for c in cartes if k in normaliser(f"{c['titre']} {c['entreprise']} {c['lieu']}")]
         jours = int(config().get("relance_apres_jours", 7))
         relances = [{"id": r["id"], "titre": r["titre"], "entreprise": r["entreprise"] or "",
-                     "envoye_le": r["envoye_le"]} for r in db.relances_dues(jours)]
+                     "envoye_le": r["envoye_le"]} for r in db.relances_dues(jours, max_jours=int(config().get("relance_max_jours", 30)))]
         visites = {nom: db.derniere_visite(nom) for nom in SOURCES}
         derniere = max(visites.values() or [0])
         return vues.TemplateResponse(request, "offres.html", {
@@ -293,9 +293,11 @@ def page_suivi(request: Request):
     db = Base()
     try:
         cartes = [_carte(r) for r in db.classement(0, 1000) if r["statut"]]
+        cartes += [{"id": r["id"], "titre": r["titre"], "entreprise": r["entreprise"] or "", "score": None,
+                    "statut": r["statut"], "envoye_le": r["envoye_le"]} for r in db.suivies_sans_note()]
         colonnes = {k: [c for c in cartes if c["statut"] == k] for k in STATUTS}
         jours = int(config().get("relance_apres_jours", 7))
-        dues = {r["id"] for r in db.relances_dues(jours)}
+        dues = {r["id"] for r in db.relances_dues(jours, max_jours=int(config().get("relance_max_jours", 30)))}
         return vues.TemplateResponse(request, "suivi.html", {
             **_commun(request, db, "suivi"), "colonnes": colonnes, "dues": dues,
         })

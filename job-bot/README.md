@@ -123,6 +123,20 @@ il reste connecté 6 mois. Le lien contient une clé secrète, ne le partage pas
 Le bouton **Lancer la recherche** fait comme `go` ; le journal s'affiche en direct.
 Une seule tâche tourne à la fois, et chaque bouton qui appelle Claude le dit.
 
+## 2 bis. Ajouter les candidatures déjà envoyées
+
+Les candidatures envoyées avant le bot, ou sans lui, vont dans `historique.yaml`
+(modèle : `historique.exemple.yaml`). Ce fichier reste sur ton ordinateur : il n'est pas envoyé sur GitHub.
+
+```bash
+python -m jobbot historique
+```
+
+- Elles arrivent dans la page **Suivi**, avec leur date d'envoi.
+- Le bot ne propose plus une offre déjà postulée (même lien, ou même poste chez la même entreprise).
+- Les relances : seulement entre 7 et 30 jours après l'envoi (`relance_apres_jours`, `relance_max_jours`).
+- Relancer la commande ne crée pas de doublon.
+
 ## 3. Premier essai : une offre collée à la main
 
 Copie une offre (LinkedIn, email, WhatsApp…) dans `offre.txt`, puis :
