@@ -139,6 +139,9 @@ Jean Mermoz College, Côte d'Ivoire
 - HTML5 (13 years experience, Expert)
 - CSS3 (13 years experience, Expert)
 - Responsive Web Design (9 years experience, Advanced)
+- Interactive charts and data visualisation (1 years experience, Intermediate)
+- Leaflet (interactive maps) (1 years experience, Intermediate)
+- Web accessibility (Lighthouse / DevTools audits) (1 years experience, Intermediate)
 
 ### **Backend Development**
 - PHP (11 years experience, Expert)
