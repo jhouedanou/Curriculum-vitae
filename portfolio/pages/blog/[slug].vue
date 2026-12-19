@@ -114,6 +114,7 @@ useHead({
             <p class="liens-auteur">
               <NuxtLink :to="{ path: '/', hash: '#projets' }">Voir mes projets</NuxtLink>
               <NuxtLink :to="{ path: '/', hash: '#services' }">Mes services</NuxtLink>
+              <NuxtLink to="/creation-site-web/">Tarifs et devis</NuxtLink>
               <NuxtLink :to="{ path: '/', hash: '#contact' }">Parlons de votre projet</NuxtLink>
             </p>
           </aside>

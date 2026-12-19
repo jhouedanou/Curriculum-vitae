@@ -24,7 +24,7 @@ export default defineNuxtConfig({
   },
   // GitHub Pages (Jekyll) ignore les dossiers et fichiers qui commencent par « _ » : on les évite.
   experimental: { payloadExtraction: false },
-  nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai', '/projets/soboafoot-pronostics-can-2025', '/blog/', ...billets.map(b => `/blog/${b.slug}/`)] } },
+  nitro: { prerender: { crawlLinks: true, failOnError: false, routes: ['/', '/essai', '/projets/soboafoot-pronostics-can-2025', '/blog/', '/creation-site-web/', ...billets.map(b => `/blog/${b.slug}/`)] } },
   // Ancienne adresse du projet SoboaFoot : redirigée vers la nouvelle.
   routeRules: { '/projets/soboafoot-pronostics-can-2025': { redirect: { to: '/projets/soboafoot-coupe-du-monde-2026', statusCode: 301 } } },   // /essai : page d'essai, sans lien depuis le site. /blog : sans lien dans le menu, listé dans le sitemap.
   app: {
