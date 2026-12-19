@@ -130,9 +130,9 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
       - { nom: HTML5, depuis: 2013, niveau: Expert }
       - { nom: CSS3, depuis: 2013, niveau: Expert }
       - { nom: Responsive Web Design, depuis: 2017, niveau: Avancé }
-      - { nom: Graphiques interactifs et visualisation de données }
-      - { nom: Leaflet (cartes interactives) }
-      - { nom: "Accessibilité web (audits Lighthouse / DevTools)" }
+      - { nom: Graphiques interactifs et visualisation de données, depuis: 2026, niveau: Intermédiaire }
+      - { nom: Leaflet (cartes interactives), depuis: 2026, niveau: Intermédiaire }
+      - { nom: "Accessibilité web (audits Lighthouse / DevTools)", depuis: 2026, niveau: Intermédiaire }
   - categorie: Développement backend
     items:
       - { nom: PHP, depuis: 2015, niveau: Expert }
