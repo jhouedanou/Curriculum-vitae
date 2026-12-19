@@ -123,6 +123,9 @@ competences:   # depuis = année de début ; le nombre d'années est calculé (j
       - { nom: HTML5, depuis: 2013, niveau: Expert }
       - { nom: CSS3, depuis: 2013, niveau: Expert }
       - { nom: Responsive Web Design, depuis: 2017, niveau: Advanced }
+      - { nom: Interactive charts and data visualisation }
+      - { nom: Leaflet (interactive maps) }
+      - { nom: "Web accessibility (Lighthouse / DevTools audits)" }
   - categorie: Backend development
     items:
       - { nom: PHP, depuis: 2015, niveau: Expert }
@@ -185,3 +188,4 @@ projets:
   - { id: academy, nom: Big Five Academy — E-Masterclass, url: "https://bigfiveacademy.com/", role: Development, technos: [NuxtJS, Vue.js], description: "E-learning platform with one-hour modules, two programmes, a cart and a learner space" }
   - { id: radar, nom: Radar by FeexPay — diagnostic for business leaders, url: "https://radar.feexpay.me/", role: Development, technos: [NuxtJS, Vue.js, Tailwind CSS], description: "Online diagnostic for business leaders: leadership profile, company reach, cross reading and PDF report" }
   - { id: bracongo, nom: Bracongo Stages — internship management, url: "https://bracongostages.bigfive.dev/", role: Full-stack development, technos: [Laravel, PHP, Livewire, Tailwind CSS], description: "Application and tracking platform for BRACONGO internships, with digital internship certificates" }
+  - { id: datafriday, nom: Datafriday (in progress), url: "https://datafriday-frontend.vercel.app/", role: Front-end development, technos: [JavaScript], description: "Web application with interactive charts, project in progress" }
