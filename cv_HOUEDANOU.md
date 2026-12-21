@@ -43,7 +43,7 @@ Dirige le développement et l'intégration de solutions web full-stack et platef
 
 **Réalisations clés:**
 - Développement et lancement de 17+ projets web majeurs, dont des sites corporate pour Vodacom, CASTEL Afrique et CIPREL, générant une augmentation moyenne de 40% du trafic client
-- Supervision et mentoring d'une équipe de 2 développeurs et designers avec un taux de satisfaction client de 95% et 100% de projets livrés dans les délais
+- Supervision et mentoring d'une équipe de 4 personnes (développeurs et designers) avec un taux de satisfaction client de 95% et 100% de projets livrés dans les délais
 - Gestion et sécurisation de 8 serveurs Linux (CentOS, Ubuntu) pour hébergement haute disponibilité, réduisant les temps d'arrêt de 90%
 - Implémentation de technologies modernes (VueJS, Supabase, Filament) pour des applications web interactives, améliorant les performances de 60%
 

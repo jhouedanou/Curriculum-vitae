@@ -43,7 +43,7 @@ Leads the development and integration of full-stack web solutions and digital pl
 
 **Key Achievements:**
 - Development and launch of 17+ major web projects, including corporate sites for Vodacom, CASTEL Africa and CIPREL, generating an average 40% increase in client traffic
-- Supervision and mentoring of a team of 2 developers and designers with 95% client satisfaction rate and 100% on-time project delivery
+- Supervision and mentoring of a team of 4 people (developers and designers) with 95% client satisfaction rate and 100% on-time project delivery
 - Management and securing of 8 Linux servers (CentOS, Ubuntu) for high availability hosting, reducing downtime by 90%
 - Implementation of modern technologies (VueJS, Supabase, Filament) for interactive web applications, improving performance by 60%
 
