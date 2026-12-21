@@ -37,6 +37,14 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
 - **Volet d'images dans l'accroche** (exception voulue à R-19, demandée par le propriétaire, idée de mag28.com) : les captures se remplacent toutes les 3,5 s. Bouton Pause de 44 px, arrêt au survol, au focus et hors de l'écran ; coupé en mode « réduire les animations ».
 - **Bande de texte, services en spirale 3D, carte Abidjan vers le monde** : ils suivent seulement le défilement. En mode « réduire les animations » : texte fixe, services à plat, carte déjà dessinée.
 - **Derniers articles du blog en galerie à glisser** : de vrais articles (flux RSS de houedanou.com), mis à jour chaque soir par une action GitHub.
+- **Sept familles d'effets demandées par le propriétaire.** Règle commune : chaque effet répond à une action du visiteur (défilement, survol, clic) ; aucun ne cache de texte au chargement ; tous sont coupés en mode « réduire les animations ».
+  - **Relais de sections** (`Relais.vue`, ordinateur) : l'accroche, la carte et le blog restent en place, rétrécissent un peu et s'assombrissent pendant que la section suivante monte par-dessus.
+  - **Transitions entre pages** (API View Transitions) : fondu croisé de 250 ms ; la capture cliquée devient la grande capture de la page projet. Sans prise en charge, la page s'affiche d'un coup.
+  - **Parallaxe** (`useDefilement.ts`, `data-parallaxe`) : 8 % au plus, sur les halos de l'accroche, le titre du contact, la carte et la seconde capture d'un projet. Jamais sur le texte courant.
+  - **Animations au défilement** : trait cuivre sous le mot en italique des titres, barre de lecture et captures qui s'ouvrent sur la page projet, ligne qui relie les 5 étapes de la page de service.
+  - **Curseur** (`Curseur.vue`, `data-curseur`) : « Voir » sur une capture, « Glisser » sur la galerie du blog, flèche sur un lien externe, aimant de 6 px au plus sur le bouton WhatsApp, caché sur les champs et les paragraphes. Le curseur natif reste visible.
+  - **Médias** : grande capture sous le titre de la page projet, zoom léger au survol dans le carrousel, première réalisation en grand sur la page de service. Pas de vidéo : le dépôt n'en a pas.
+  - **Micro-interactions** (moins de 300 ms) : soulignement tracé des liens, bouton qui s'enfonce au clic, flèches qui glissent de 3 px, trait sous FR / EN, libellé du champ actif en cuivre, coche après l'envoi, bouton « Copier » l'e-mail, signe + de la FAQ qui tourne.
 - **En-tête qui se cache quand on descend** : il laisse la place au contenu.
 - **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, le même motif que la forme 3D.
 - **Bordures fines entre les sections** : le dossier `portfolio/` est hors des règles anti-slop générales du dépôt.
@@ -64,3 +72,5 @@ Ajout des effets (volet, bande, spirale, carte, blog), mesuré le même jour sur
 Sur téléphone, le LCP devient l'image du volet. La carte est chargée à part (`LazyCarte`) et les images du blog en différé.
 
 Le LCP reste haut. C'est le grand titre : il attend la police Fraunces (environ 70 Ko) et le JavaScript (Three.js, GSAP). Piste suivante : précharger Fraunces, ou charger la 3D plus tard.
+
+Ajout des sept familles d'effets (relais, transitions de pages, parallaxe, curseur, micro-interactions), sans la 3D (`?sans3d`), trois mesures : performance 61 à 62, LCP 8,9 à 9,0 s, TBT 120 à 140 ms, Speed Index 5,0 s, CLS 0,004. Le TBT monte d'environ 80 ms par rapport à la mesure précédente et reste sous 200 ms.

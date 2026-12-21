@@ -22,7 +22,7 @@ onBeforeUnmount(() => clearInterval(minuterie))
     <span class="etat-droite">
       <span class="cache-mobile">5.36° N, 4.01° O</span>
       <button type="button" class="etiquette touche" :title="t('Ouvrir la palette de commandes', 'Open the command palette')" @click="palette = true">{{ tactile ? 'Menu' : (mac ? '⌘K' : 'Ctrl K') }}</button>
-      <button type="button" class="etiquette" :title="t('Passer en anglais', 'Switch to French')" @click="basculer">
+      <button type="button" class="etiquette langues" :class="langue" :title="t('Passer en anglais', 'Switch to French')" @click="basculer">
         <b :class="{ actif: langue === 'fr' }">FR</b> / <b :class="{ actif: langue === 'en' }">EN</b>
       </button>
     </span>
@@ -35,6 +35,10 @@ onBeforeUnmount(() => clearInterval(minuterie))
 b { font-weight: 700; color: var(--clair); }
 button b { color: var(--doux); }
 button b.actif { color: var(--cuivre-clair); }
+button b { transition: color .25s; }
+/* Un trait glisse sous la langue active. */
+.langues::before { content: ""; position: absolute; left: 0; bottom: -3px; width: 1.25em; height: 1px; background: var(--cuivre-clair); transition: translate .25s; }
+.langues.en::before { translate: 2.05em 0; }
 .touche { padding: 3px 8px; border: 1px solid var(--trait); border-radius: 5px; color: var(--clair); }
 .touche:hover { border-color: var(--cuivre); }
 .dispo { display: inline-flex; align-items: center; gap: 8px; }

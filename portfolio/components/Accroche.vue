@@ -5,12 +5,14 @@ const site = ref<{ titre: string, slug: string } | null>(null)   // site affich�
 const prete = ref(false)                                          // la forme 3D tourne et réagit
 const touchee = useState('forme-touchee', () => false)
 // Au repos, tant que le visiteur n'a pas essayé : une invite dit que la forme réagit.
+const racine = ref<HTMLElement | null>(null)
+useDefilement(racine)
 const invite = computed(() => prete.value && !touchee.value && !site.value)
 </script>
 
 <template>
-  <section id="haut" class="accroche enveloppe">
-    <div class="accroche-fond"><ClientOnly><Forme @site="site = $event" @prete="prete = true" /></ClientOnly></div>
+  <section id="haut" ref="racine" class="accroche enveloppe">
+    <div class="accroche-fond"><div class="halo" data-parallaxe=".08" /><ClientOnly><Forme @site="site = $event" @prete="prete = true" /></ClientOnly></div>
     <p class="etiquette accroche-site" :class="{ visible: site || invite }" aria-hidden="true">
       <template v-if="site">{{ t('Idée devenue site', 'Idea turned website') }} : <NuxtLink :to="'/projets/' + site.slug" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></template>
       <b v-else-if="invite" class="invite"><span class="souris">{{ t('Survole la forme', 'Hover the shape') }}</span><span class="doigt">{{ t('Touche la forme', 'Tap the shape') }}</span></b>
@@ -30,7 +32,9 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
 
 <style scoped>
 .accroche { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 3vw, 40px); padding-top: calc(var(--etat) + 96px); padding-bottom: clamp(28px, 5vw, 64px); overflow: hidden; }
-.accroche-fond { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 72% 42%, rgba(137, 148, 228, .16), transparent 70%), radial-gradient(ellipse 45% 40% at 30% 80%, rgba(194, 122, 91, .12), transparent 70%); }
+.accroche-fond { position: absolute; inset: 0; }
+/* Les halos glissent un peu moins vite que le texte : une profondeur légère. */
+.halo { position: absolute; inset: -8% 0; background: radial-gradient(ellipse 60% 55% at 72% 42%, rgba(137, 148, 228, .16), transparent 70%), radial-gradient(ellipse 45% 40% at 30% 80%, rgba(194, 122, 91, .12), transparent 70%); }
 .accroche-repere, .accroche-titre, .accroche-bas { position: relative; }
 .accroche-repere { color: var(--doux); }
 .accroche-site { position: absolute; right: var(--bord); top: calc(var(--etat) + 96px); color: var(--doux); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }

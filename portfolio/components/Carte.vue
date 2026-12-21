@@ -9,6 +9,7 @@ const { t, langue } = useLangue()
 const section = ref<HTMLElement | null>(null)
 const svg = ref<SVGSVGElement | null>(null)
 let mm: gsap.MatchMedia | null = null
+useDefilement(section)
 
 const pays = computed(() => carte.clients.map(c => ({
   ...c,
@@ -47,7 +48,7 @@ onBeforeUnmount(() => mm?.revert())
         </li>
       </ul>
     </div>
-    <svg ref="svg" class="dessin" :viewBox="`0 0 ${carte.largeur} ${carte.hauteur}`" role="img" :aria-label="t('Carte de l’Afrique et de l’Europe : des arcs partent d’Abidjan vers les pays des clients.', 'Map of Africa and Europe: arcs leave Abidjan towards the clients’ countries.')">
+    <svg ref="svg" class="dessin" data-parallaxe=".05" :viewBox="`0 0 ${carte.largeur} ${carte.hauteur}`" role="img" :aria-label="t('Carte de l’Afrique et de l’Europe : des arcs partent d’Abidjan vers les pays des clients.', 'Map of Africa and Europe: arcs leave Abidjan towards the clients’ countries.')">
       <path class="fond" :d="carte.fond" />
       <path v-for="c in carte.clients" :key="c.id" class="client" :d="c.trace" />
       <path v-for="c in carte.clients.filter(c => c.arc)" :key="'a' + c.id" class="arc" pathLength="1" :d="c.arc" />

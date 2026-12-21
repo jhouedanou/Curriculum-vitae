@@ -6,12 +6,13 @@ useHead({ link: [{ rel: 'canonical', href: 'https://portfolio.houedanou.com/' }]
 <template>
   <main>
     <Ouverture />
-    <Accroche />
-    <Bande />
-    <ListeProjets />
+    <!-- Relais : l'accroche reste en place, la bande et les projets montent par-dessus. Même jeu en bas de page. -->
+    <Relais><Accroche /></Relais>
+    <div class="releve releve-fond arrondi"><Bande /></div>
+    <div class="releve releve-fond"><ListeProjets /></div>
     <Services />
-    <LazyCarte />
-    <Blog />
-    <Contact />
+    <Relais><LazyCarte /></Relais>
+    <Relais releve><Blog /></Relais>
+    <div class="releve releve-fond arrondi"><Contact /></div>
   </main>
 </template>

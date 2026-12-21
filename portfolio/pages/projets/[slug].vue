@@ -27,13 +27,32 @@ const blocs = computed(() => [
   { titre: t('Le résultat', 'The outcome'), texte: lire(p.results, p.resultsEn) },
 ].filter(b => b.texte))
 
+// Mouvements liés au défilement : barre de lecture, première capture qui s'élargit, seconde qui s'ouvre.
+const page = ref<HTMLElement | null>(null)
+const premiere = ref<HTMLElement | null>(null)
+const seconde = ref<HTMLElement | null>(null)
+const barre = ref<HTMLElement | null>(null)
+useDefilement(page)
+let mm: gsap.MatchMedia | null = null
+onMounted(() => {
+  const { $gsap } = useNuxtApp()
+  mm = $gsap.matchMedia()
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    $gsap.fromTo(barre.value, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: page.value, start: 'top top', end: 'bottom bottom', scrub: true } })
+    if (nette && premiere.value) $gsap.fromTo(premiere.value, { scale: .9 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: premiere.value, start: 'top bottom', end: 'top 22%', scrub: true } })
+    if (seconde.value) $gsap.fromTo(seconde.value, { clipPath: 'inset(6% 10% 6% 10% round 12px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'none', scrollTrigger: { trigger: seconde.value, start: 'top bottom', end: 'top 30%', scrub: true } })
+  })
+})
+onBeforeUnmount(() => mm?.revert())
+
 useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception de site web à Abidjan`, meta: [{ name: 'description', content: p.description }], link: [{ rel: 'canonical', href: `https://portfolio.houedanou.com/projets/${p.slug}/` }] })
 
 </script>
 
 <template>
-  <main class="cas">
-    <header class="cas-tete enveloppe" :class="{ 'sans-image': !images[0] }">
+  <main ref="page" class="cas">
+    <div class="lecture" aria-hidden="true"><i ref="barre" /></div>
+    <header class="cas-tete enveloppe" :class="{ 'sans-image': !images[0], scene: nette }">
       <!-- Le titre à gauche ; à droite, la capture dans une fenêtre de navigateur (le motif de la forme 3D de l'accueil). -->
       <div class="cas-haut">
         <div>
@@ -41,9 +60,9 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
           <p class="etiquette repere">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
           <h1 class="titre cas-titre">{{ p.title }}</h1>
         </div>
-        <figure v-if="images[0]" class="fenetre">
+        <figure v-if="images[0]" ref="premiere" class="fenetre">
           <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-          <img :src="images[0]" :alt="alt(t('Capture du site ', 'Screenshot of ') + p.title)" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
+          <img class="voyage" :src="images[0]" :alt="alt(t('Capture du site ', 'Screenshot of ') + p.title)" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
         </figure>
       </div>
       <div class="cas-meta">
@@ -64,17 +83,17 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
       <a :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>
 
-    <figure v-if="images[1]" class="fenetre seule enveloppe-fenetre">
+    <figure v-if="images[1]" ref="seconde" class="fenetre seule enveloppe-fenetre">
       <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-      <img :src="images[1]" :alt="alt(t('Autre vue du site ', 'Another view of ') + p.title)" width="1600" height="1000" loading="lazy">
+      <span class="cadre"><img :src="images[1]" :alt="alt(t('Autre vue du site ', 'Another view of ') + p.title)" width="1600" height="1000" loading="lazy" data-parallaxe=".05"></span>
     </figure>
 
-    <NuxtLink :to="'/projets/' + suivant.slug" class="suivant enveloppe">
+    <NuxtLink :to="'/projets/' + suivant.slug" class="suivant enveloppe" data-curseur="voir" @click="partir">
       <span class="suivant-texte">
         <span class="etiquette">{{ t('Projet suivant', 'Next project') }}</span>
         <span class="titre">{{ suivant.title }}</span>
       </span>
-      <img v-if="imageSuivant" :src="base + imageSuivant" :alt="alt(suivant.title)" aria-hidden="true" loading="lazy" width="800" height="500">
+      <img v-if="imageSuivant" :src="base + imageSuivant" :alt="alt(suivant.title)" aria-hidden="true" loading="lazy" width="800" height="500" data-voyage>
     </NuxtLink>
     <Contact />
   </main>
@@ -84,6 +103,15 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
 .cas-tete { padding-top: calc(var(--etat) + clamp(96px, 11vw, 150px)); padding-bottom: clamp(32px, 4vw, 56px); }
 .cas-haut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .cas-tete.sans-image .cas-haut { grid-template-columns: 1fr; }
+/* Grande capture : elle passe sous le titre, sur toute la largeur, comme l'événement principal de la page. */
+.cas-tete.scene .cas-haut { grid-template-columns: 1fr; align-items: start; }
+.cas-tete.scene .cas-titre { font-size: clamp(46px, 9.4vw, 168px); }
+.cas-tete.scene .fenetre { transform-origin: 50% 0; will-change: transform; }
+/* Barre de lecture, sous la barre d'état : elle se remplit avec le défilement. */
+.lecture { position: fixed; inset: var(--etat) 0 auto; z-index: 41; height: 2px; pointer-events: none; }
+.lecture i { display: block; height: 100%; background: var(--cuivre-clair); transform-origin: 0 50%; transform: scaleX(0); }
+.seule .cadre { display: block; overflow: hidden; }
+.seule .cadre img { scale: 1.12; }
 .retour { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); margin-bottom: clamp(16px, 3vw, 44px); }
 .retour:hover { color: var(--clair); }
 .cas-titre { font-size: clamp(44px, 7.2vw, 132px); text-wrap: balance; }

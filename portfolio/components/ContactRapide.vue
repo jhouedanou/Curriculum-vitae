@@ -43,7 +43,7 @@ onBeforeUnmount(() => veille?.disconnect())
     <label>{{ t('Pour quand', 'When') }}
       <select v-model="delai"><option v-for="(o, i) in delais" :key="i" :value="i">{{ t(o[0], o[1]) }}</option></select>
     </label>
-    <a class="envoyer-wa" :href="lien" target="_blank" rel="noopener">{{ t('Écrire sur WhatsApp', 'Message on WhatsApp') }}</a>
+    <a class="envoyer-wa presse" data-curseur="aimant" :href="lien" target="_blank" rel="noopener">{{ t('Écrire sur WhatsApp', 'Message on WhatsApp') }}</a>
   </form>
   <nav class="rapide" :aria-label="t('Contact direct', 'Direct contact')">
     <a class="whatsapp" :href="lien" target="_blank" rel="noopener">WhatsApp</a>
@@ -57,7 +57,7 @@ onBeforeUnmount(() => veille?.disconnect())
 .flottante label { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 48px; font-size: 14px; font-weight: 700; line-height: 1.2; }
 .flottante label + label { padding-left: 16px; box-shadow: inset 1px 0 0 rgba(11, 14, 24, .15); }
 .flottante select { font: 400 16px/1.3 var(--texte); color: var(--papier); background: transparent; border: 0; padding: 2px 0; cursor: pointer; width: 100%; }
-.envoyer-wa { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); font-weight: 700; white-space: nowrap; }
+.envoyer-wa { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); font-weight: 700; white-space: nowrap; transition: background .25s, translate .2s, scale .15s; }
 .envoyer-wa:hover { background: var(--cuivre-clair); }
 .rapide { display: none; }
 @media (max-width: 900px) {

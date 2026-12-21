@@ -16,6 +16,7 @@ const MONTEE = 150      // pixels de montée entre deux cartes
 
 const section = ref<HTMLElement | null>(null)
 const scene = ref<HTMLElement | null>(null)
+useDefilement(section)
 const helice = ref<HTMLElement | null>(null)
 const actuel = ref(0)
 const spirale = ref(false)   // vrai sur ordinateur sans « moins de mouvement »
@@ -58,7 +59,7 @@ onMounted(() => {
     nextTick(() => {
       tween = $gsap.fromTo(helice.value, { rotateY: 0, y: 0, z: () => -rayon() }, {
         rotateY: -(n - 1) * PAS, y: -(n - 1) * MONTEE, z: () => -rayon(), ease: 'none',
-        scrollTrigger: { trigger: section.value, pin: scene.value, start: 'top top', end: () => '+=' + distance(), scrub: .6, invalidateOnRefresh: true,
+        scrollTrigger: { trigger: section.value, pin: scene.value, refreshPriority: 1, start: 'top top', end: () => '+=' + distance(), scrub: .6, invalidateOnRefresh: true,
           snap: { snapTo: 1 / (n - 1), inertia: false, duration: { min: .2, max: .6 }, delay: .08 } },
       })
       $gsap.ticker.add(maj); maj()

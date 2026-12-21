@@ -10,7 +10,7 @@ const billets = JSON.parse(readFileSync(new URL('./data/articles.json', import.m
 // Les billets portent leur date de mise à jour (lastmod) : Google repasse plus vite sur ce qui change.
 const jour = d => d.slice(0, 10)
 const recent = billets.map(b => b.maj || b.date).sort().pop()
-const adresses = [{ loc: SITE }, { loc: SITE + 'creation-site-web/' }, ...fenetre.PORTFOLIO_PROJECTS.map(p => ({ loc: SITE + 'projets/' + slug(p.title) + '/' })),
+const adresses = [{ loc: SITE }, { loc: SITE + 'creation-site-web/' }, { loc: SITE + 'developpeur-web-freelance-abidjan/' }, ...fenetre.PORTFOLIO_PROJECTS.map(p => ({ loc: SITE + 'projets/' + slug(p.title) + '/' })),
   { loc: SITE + 'blog/', lastmod: recent && jour(recent) }, ...billets.map(b => ({ loc: SITE + 'blog/' + b.slug + '/', lastmod: jour(b.maj || b.date) }))]
 
 writeFileSync(new URL('./public/sitemap.xml', import.meta.url),
