@@ -1,5 +1,54 @@
 [
  {
+  "slug": "site-web-lent-abidjan-cache-litespeed",
+  "titre": "Site web lent à Abidjan, comment je vérifie le cache LiteSpeed",
+  "description": "Optimisation d'un site WordPress lent à Abidjan. L'en-tête x-litespeed-cache, le piège des requêtes HEAD avec curl -I, et ce que je regarde quand le cache marche déjà.",
+  "date": "2026-12-21T17:30:00.000Z",
+  "image": "/blog/images/site-web-lent-abidjan-cache-litespeed.png",
+  "motscles": [
+   "optimisation site web Abidjan",
+   "site web lent",
+   "cache LiteSpeed",
+   "x-litespeed-cache",
+   "développeur web freelance Abidjan"
+  ],
+  "mots": 1442,
+  "sommaire": [
+   {
+    "id": "le-site-et-le-serveur",
+    "texte": "Le site et le serveur"
+   },
+   {
+    "id": "1-lire-les-en-tetes-de-la-page",
+    "texte": "1. Lire les en-têtes de la page"
+   },
+   {
+    "id": "2-le-piege-des-requetes-head",
+    "texte": "2. Le piège des requêtes HEAD"
+   },
+   {
+    "id": "3-verifier-le-module-cache-du-serveur",
+    "texte": "3. Vérifier le module cache du serveur"
+   },
+   {
+    "id": "4-chercher-ce-qui-passe-a-cote-du-cache",
+    "texte": "4. Chercher ce qui passe à côté du cache"
+   },
+   {
+    "id": "5-ce-que-je-regle-ensuite",
+    "texte": "5. Ce que je règle ensuite"
+   },
+   {
+    "id": "a-retenir",
+    "texte": "À retenir"
+   },
+   {
+    "id": "mon-avis-sur-les-sites-lents",
+    "texte": "Mon avis sur les sites lents"
+   }
+  ]
+ },
+ {
   "slug": "application-mobile-qr-code-expire",
   "titre": "Le QR code de votre application a expiré, et maintenant ?",
   "description": "Un QR code imprimé qui renvoie vers une page morte, sur un compte que plus personne n'ouvre. Comment je l'ai remplacé par un lien unique qui détecte Android ou iOS.",
