@@ -3,6 +3,8 @@
 // Le script de Google n'est chargé qu'au premier clic dans le formulaire.
 const { t } = useLangue()
 const CLE = '6Les66kUAAAAANyLrgkl7iuN4JUpNlB5upaMovI4' // clé de site reCAPTCHA fournie par Basin
+// Texte prérempli par le calculateur de devis (pages/creation-site-web.vue).
+const message = useState('message-projet', () => '')
 const etat = ref<'' | 'envoi' | 'ok' | 'erreur'>('')
 let charge = false
 
@@ -29,7 +31,7 @@ const envoyer = async (e: Event) => {
     if (j) { donnees.set('g-recaptcha-response', j); donnees.set('g-recaptcha-version', 'v3') }
     const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: donnees })
     if (!r.ok) throw new Error('HTTP ' + r.status)
-    form.reset(); etat.value = 'ok'
+    form.reset(); message.value = ''; etat.value = 'ok'
   } catch { etat.value = 'erreur' }
 }
 </script>
@@ -39,7 +41,7 @@ const envoyer = async (e: Event) => {
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label><span class="etiquette">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
     <label><span class="etiquette">Email</span><input type="email" name="email" required autocomplete="email"></label>
-    <label class="large"><span class="etiquette">{{ t('Ton projet', 'Your project') }}</span><textarea name="message" rows="4" required /></label>
+    <label class="large"><span class="etiquette">{{ t('Ton projet', 'Your project') }}</span><textarea v-model="message" name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">
       <button type="submit" class="etiquette envoyer" :class="etat" :disabled="etat === 'envoi'">

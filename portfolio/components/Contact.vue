@@ -43,6 +43,11 @@ const copier = async (e: Event) => {
       </span>
       <span>Abidjan, Côte d’Ivoire</span>
     </div>
+    <!-- Paragraphe pour le référencement : visible, en petit, uniquement des faits déjà présents sur le site. -->
+    <p class="seo">{{ t(
+      'Développeur web freelance à Abidjan, je crée des sites internet et des applications web pour les entreprises de Côte d’Ivoire. Création de site web, refonte, hébergement et maintenance : un seul interlocuteur, à Abidjan ou à distance.',
+      'Freelance web developer in Abidjan, I build websites and web applications for businesses in Côte d’Ivoire. Website creation, redesign, hosting and maintenance: one point of contact, in Abidjan or remotely.'
+    ) }}</p>
   </footer>
 </template>
 
@@ -67,4 +72,5 @@ const copier = async (e: Event) => {
 .liens { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .liens a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .liens a:hover { color: var(--clair); }
+.seo { margin-top: 12px; max-width: 110ch; font-size: 13px; line-height: 1.6; color: var(--doux); opacity: .85; }
 </style>

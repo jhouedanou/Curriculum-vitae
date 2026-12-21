@@ -13,7 +13,8 @@ const texte = s => (s || '')
 const balise = (bloc, nom) => texte((bloc.match(new RegExp(`<${nom}[^>]*>([\\s\\S]*?)</${nom}>`)) || [])[1])
 
 try {
-  const reponse = await fetch(FLUX, { signal: AbortSignal.timeout(15000) })
+  // Cloudflare refuse parfois les robots sans en-têtes (code 403 depuis GitHub Actions) : on se présente comme un lecteur de flux.
+  const reponse = await fetch(FLUX, { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'Mozilla/5.0 (compatible; lecteur-de-flux-portfolio)', Accept: 'application/rss+xml, application/xml;q=0.9, */*;q=0.8' } })
   if (!reponse.ok) throw new Error('code ' + reponse.status)
   const xml = await reponse.text()
   const articles = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, NOMBRE).map(([, b]) => ({
@@ -27,5 +28,7 @@ try {
   writeFileSync(new URL('./data/blog.json', import.meta.url), JSON.stringify(articles, null, 1) + '\n')
   console.log('blog :', articles.length, 'articles')
 } catch (e) {
+  // Dans GitHub Actions, l'avertissement s'affiche sur la page de l'exécution.
+  if (process.env.GITHUB_ACTIONS) console.log('::warning title=Blog::Flux de houedanou.com illisible (' + e.message + ') : la liste des articles n’a pas été mise à jour.')
   console.warn('blog : flux illisible (' + e.message + '), data/blog.json gardé tel quel')
 }

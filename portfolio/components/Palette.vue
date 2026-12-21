@@ -16,6 +16,7 @@ const contact = useContact()
 const commandes = computed<Commande[]>(() => [
   { nom: t('Projets', 'Work'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#projets' }) },
   { nom: 'Services', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#services' }) },
+  { nom: t('Tarifs et devis', 'Pricing and quote'), aide: 'Page', faire: () => navigateTo('/creation-site-web/') },
   { nom: 'Contact', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#contact' }) },
   { nom: t('Passer en anglais', 'Switch to French'), aide: t('Langue', 'Language'), faire: basculer },
   { nom: copie.value ? t('Adresse copiée', 'Address copied') : t('Copier mon e-mail', 'Copy my email'), aide: 'jhouedanou@gmail.com', faire: copier },

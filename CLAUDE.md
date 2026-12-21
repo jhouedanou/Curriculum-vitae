@@ -38,6 +38,7 @@ Effets ajoutés à la demande du propriétaire (références : mag28.com et copi
   - `Curseur.vue` lit `data-curseur` : `voir`, `glisser`, `lien`, `aimant`.
   - Micro-interactions partagées dans `assets/css/base.css`, moins de 300 ms.
 - Blog : `data/blog.json` est écrit au build par `portfolio/scripts-blog.mjs` (flux https://houedanou.com/feed.xml). L'action `blog-quotidien` reconstruit et commite sur `main` chaque soir, seulement s'il y a de nouveaux articles.
+- Blog du portfolio : un fichier `.md` par billet dans `portfolio/blog/` (mode d'emploi : `portfolio/blog/README.md`). `portfolio/scripts-articles.mjs` écrit au build la liste `data/articles.json` (sans le texte), un fichier par billet dans `data/billets/` et le flux `public/blog/rss.xml`. Pages `/blog/` et `/blog/<slug>/`, volontairement absentes du menu et de la palette : elles sont dans le sitemap pour Google. L'action `reconstruire` publie dès qu'un billet est poussé sur `main` ; un billet daté dans le futur paraît le soir de sa date (action `blog-quotidien`).
 - Carte : `data/carte.json` est écrit au build par `portfolio/scripts-carte.mjs` (d3 au build seulement). Les pays des clients y sont listés à la main, seulement quand la fiche du projet les cite.
 
 ## Charte de ce dépôt
