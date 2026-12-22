@@ -39,8 +39,6 @@ const copier = async (e: Event) => {
         <NuxtLink to="/creation-site-web/">{{ t('Création de site web : tarifs', 'Website creation: pricing') }}</NuxtLink>
       </span>
       <span class="liens">
-        <a href="/classique.html">{{ t('Version classique', 'Classic version') }}</a>
-        <a href="/galerie.html">{{ t('Galerie', 'Gallery') }}</a>
         <a href="/portfolio-vr.html">VR</a>
       </span>
       <span>Abidjan, Côte d’Ivoire</span>

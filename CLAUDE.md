@@ -62,7 +62,7 @@ Effets ajoutés à la demande du propriétaire (références : mag28.com et copi
 - `essai/` (source : `portfolio/pages/essai.vue`) : page d'essai d'un template Scrolltide, sans lien depuis le site, non indexée. Construite elle aussi : ne pas la modifier à la main.
 - `.claude/skills/scrolltide-ai-studio/` : skill Scrolltide AI Studio (tiers, licence dans le dossier). Ses templates sont en React : les porter en Vue dans `portfolio/`, avec la palette du dépôt.
 - `.claude/skills/site-vivant/` : skill maison. Il décrit les sept familles d'effets du portfolio (règles, modèles de code, pièges, tests) pour les reprendre sur d'autres sites.
-- `classique.html` : l'ancien portfolio. `galerie.html` : la galerie circulaire. `portfolio-vr.html` : le mode VR.
+- `classique.html` (ancien portfolio) et `galerie.html` (galerie circulaire) : retirés du portfolio, sans lien depuis le site. Ne pas remettre ces liens. `portfolio-vr.html` : le mode VR.
 - Années d'expérience : écrire « plusieurs années », jamais un total chiffré. Les années par compétence sont calculées (`job-bot/jobbot/experience.py`).
-- CV visuel : les PDF `CV_visuel_*.pdf` n'ont pas de source dans le dépôt. Ne pas les refaire sans demande.
+- CV visuel et CV ATS (`CV_visuel_*.pdf`, `CV_ATS_*.pdf`) : `python job-bot/outils/cv_visuel.py`. Textes et ordre des projets dans `job-bot/cv_visuel.yaml`, mise en page dans `job-bot/templates/cv_visuel.html`. Le CV visuel suit le style du portfolio et du blog (Fraunces pour les titres, Figtree pour le texte), à la demande du propriétaire.
 - CV Markdown et classiques : `python job-bot/outils/maj_experience.py --pdf`.
