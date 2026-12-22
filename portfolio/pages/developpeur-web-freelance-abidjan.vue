@@ -39,11 +39,11 @@ const realisations = enAvant.slice(0, 6)
 const resume = (p: (typeof tous)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
 
 const inclus = computed(() => [
-  [t('Maquette avant le code', 'Mockup before code'), t('Vous voyez et validez les écrans sur Figma avant la première ligne de code.', 'You see and approve the screens in Figma before the first line of code.')],
+  [t('Adresse de test', 'Test address'), t('Vous suivez l’avancement en ligne et vous donnez votre avis avant la mise en ligne.', 'You follow progress online and give feedback before launch.')],
   [t('Site rapide sur téléphone', 'Fast on phones'), t('Pensé d’abord pour le téléphone, là où vos clients vous cherchent.', 'Designed for phones first, where your customers look for you.')],
   [t('Référencement de base', 'SEO basics'), t('Titres, descriptions, données structurées et sitemap pour être trouvé sur Google à Abidjan.', 'Titles, descriptions, structured data and sitemap to be found on Google in Abidjan.')],
   [t('Contact direct', 'Direct contact'), t('Boutons WhatsApp et appel, formulaire de contact protégé contre le spam.', 'WhatsApp and call buttons, a contact form protected against spam.')],
-  [t('Français et anglais', 'French and English'), t('Un site en deux langues quand votre activité le demande.', 'A two-language site when your business needs it.')],
+  [t('Prise en main', 'Hand-over'), t('Un accès au back-office et une explication pour modifier vos textes et vos images.', 'Back office access and a walkthrough to update your texts and images.')],
   [t('Mise en ligne et suivi', 'Launch and follow-up'), t('Nom de domaine, hébergement, sécurité et mises à jour après la livraison.', 'Domain name, hosting, security and updates after delivery.')],
 ])
 
@@ -54,7 +54,7 @@ const raisons = computed(() => [
 ])
 
 const formules = computed(() => [
-  { nom: t('Site vitrine', 'Showcase website'), cible: t('Présenter votre entreprise et être trouvé sur Google.', 'Present your company and be found on Google.'), liste: [t('Maquette Figma', 'Figma mockup'), t('Pages adaptées au téléphone', 'Phone-ready pages'), t('Référencement de base', 'SEO basics'), t('WhatsApp et formulaire', 'WhatsApp and form')], message: t('un site vitrine', 'a showcase website') },
+  { nom: t('Site vitrine', 'Showcase website'), cible: t('Présenter votre entreprise et être trouvé sur Google.', 'Present your company and be found on Google.'), liste: [t('Maquette Figma en option', 'Optional Figma mockup'), t('Pages adaptées au téléphone', 'Phone-ready pages'), t('Référencement de base', 'SEO basics'), t('WhatsApp et formulaire', 'WhatsApp and form')], message: t('un site vitrine', 'a showcase website') },
   { nom: t('Application web', 'Web app'), cible: t('Gérer une activité : RH, CRM terrain, plateforme par abonnement.', 'Run a business: HR, field CRM, subscription platform.'), liste: [t('Comptes et rôles', 'Accounts and roles'), t('Tableaux de bord', 'Dashboards'), t('Vue, Nuxt ou Laravel', 'Vue, Nuxt or Laravel'), t('Hébergement sécurisé', 'Secure hosting')], message: t('une application web', 'a web app') },
   { nom: t('Application mobile ou jeu', 'Mobile app or game'), cible: t('Une application installable, un quiz ou un jeu pour un salon ou une campagne.', 'An installable app, a quiz or a game for a trade show or campaign.'), liste: [t('Application installable (PWA)', 'Installable app (PWA)'), t('Jeux et quiz de marque', 'Branded games and quizzes'), t('Classements et points', 'Leaderboards and points'), t('Fonctionne hors ligne si besoin', 'Works offline if needed')], message: t('une application mobile ou un jeu', 'a mobile app or a game') },
   { nom: t('Maintenance', 'Maintenance'), cible: t('Garder un site existant à jour, rapide et en sécurité.', 'Keep an existing site up to date, fast and secure.'), liste: [t('Mises à jour', 'Updates'), t('Sauvegardes', 'Backups'), t('Corrections', 'Fixes'), t('Suivi des serveurs Linux', 'Linux server monitoring')], message: t('la maintenance de mon site', 'maintenance for my website') },
@@ -65,7 +65,7 @@ const ecrire = (texte: string) => 'https://wa.me/' + numero + '?text=' + encodeU
 
 const etapes = computed(() => [
   [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan : vos objectifs, vos délais, votre budget.', 'On WhatsApp, on a video call or over coffee in Abidjan: your goals, timing and budget.')],
-  [t('Devis et maquette', 'Quote and mockup'), t('Un devis clair, puis la maquette des écrans à valider.', 'A clear quote, then the screen mockup to approve.')],
+  [t('Devis', 'Quote'), t('Un devis clair, puis la maquette des écrans à valider si vous la choisissez.', 'A clear quote, then the screen mockup to approve if you choose it.')],
   [t('Développement', 'Build'), t('Vous suivez l’avancement sur une adresse de test, étape par étape.', 'You follow progress on a test address, step by step.')],
   [t('Mise en ligne', 'Launch'), t('Nom de domaine, hébergement, référencement, puis prise en main.', 'Domain name, hosting, SEO, then a hand-over.')],
   [t('Suivi', 'Follow-up'), t('Corrections, mises à jour et nouvelles pages quand vous en avez besoin.', 'Fixes, updates and new pages when you need them.')],
@@ -132,6 +132,7 @@ useHead({
       <ul class="grille trois">
         <li v-for="[nom, texte] in inclus" :key="nom" class="bloc"><h3 class="titre">{{ nom }}</h3><p>{{ texte }}</p></li>
       </ul>
+      <p class="intro options">{{ t(`En option : une maquette Figma (${fcfa(TARIFS.maquette)}, comprise dans le site sur mesure) et une langue en plus (${fcfa(TARIFS.langue)}).`, `Optional: a Figma mockup (${fcfa(TARIFS.maquette)}, included in the custom build) and an extra language (${fcfa(TARIFS.langue)}).`) }}</p>
     </section>
 
     <section class="section enveloppe" aria-labelledby="pourquoi">
@@ -227,6 +228,7 @@ useHead({
 .clients { margin-top: 40px; color: var(--doux); max-width: 70ch; }
 .grand { font-size: clamp(36px, 5vw, 84px); max-width: 14ch; text-wrap: balance; margin-bottom: clamp(28px, 4vw, 56px); }
 .intro { max-width: 56ch; color: var(--doux); margin: -12px 0 32px; }
+.options { margin: 32px 0 0; }
 .intro a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); font-weight: 700; }
 .grille { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(16px, 2.4vw, 32px); }
 .trois { grid-template-columns: repeat(3, 1fr); }

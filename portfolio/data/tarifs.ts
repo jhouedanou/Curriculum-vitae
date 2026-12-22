@@ -9,7 +9,6 @@ export const TARIFS = {
   langue: 50000,       // par langue en plus
   boutique: 150000,
   mobileMoney: 60000,
-  referencement: 50000, // référencement avancé : les bases sont comprises dans chaque site
   redaction: 10000,    // par page rédigée
 }
 

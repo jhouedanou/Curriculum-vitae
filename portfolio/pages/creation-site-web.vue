@@ -15,7 +15,7 @@ const PAGES_INCLUSES = 5
 const type = ref<'site' | 'surMesure'>('site')
 const pagesEnPlus = ref(0)
 const languesEnPlus = ref(0)
-const options = reactive({ maquette: false, blog: false, boutique: false, mobileMoney: false, referencement: false, redaction: false })
+const options = reactive({ maquette: false, blog: false, boutique: false, mobileMoney: false, redaction: false })
 const maintenance = ref(false)
 
 const borne = (v: number, max: number) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)))
@@ -32,7 +32,6 @@ const lignes = computed(() => {
   if (lg) l.push({ nom: t(`${lg} langue${lg > 1 ? 's' : ''} en plus`, `${lg} extra language${lg > 1 ? 's' : ''}`), montant: lg * TARIFS.langue })
   if (options.boutique) l.push({ nom: t('Boutique en ligne', 'Online shop'), montant: TARIFS.boutique })
   if (options.mobileMoney) l.push({ nom: t('Paiement mobile money', 'Mobile money payment'), montant: TARIFS.mobileMoney })
-  if (options.referencement) l.push({ nom: t('Référencement avancé', 'Advanced SEO'), montant: TARIFS.referencement })
   if (options.redaction) l.push({ nom: t(`Rédaction des textes (${pagesTotal.value} pages)`, `Copywriting (${pagesTotal.value} pages)`), montant: pagesTotal.value * TARIFS.redaction })
   return l
 })
@@ -73,7 +72,7 @@ const faq = computed(() => [
   { q: t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), r: t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}. Le prix final dépend du nombre de pages et des fonctions : le calculateur ci-dessus donne une première idée, et je vous envoie un devis gratuit après un premier échange.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}. The final price depends on the number of pages and features: the calculator above gives a first idea, and I send you a free quote after a first conversation.`) },
   { q: t('Est-ce que je pourrai modifier mon site moi-même ?', 'Can I update my site myself?'), r: t('Oui, vous recevez un accès au back-office et une prise en main pour mettre à jour vos textes et images.', 'Yes, you get access to the back office and a walkthrough to update your texts and images.') },
   { q: t('Vous occupez-vous de l’hébergement et du nom de domaine ?', 'Do you handle hosting and the domain name?'), r: t(`Oui, je peux réserver le nom de domaine (.ci ou .com), héberger le site et assurer la maintenance, à ${fcfa(TARIFS.maintenance)} par mois.`, `Yes, I can register the domain name (.ci or .com), host the site and maintain it, for ${fcfa(TARIFS.maintenance)} per month.`) },
-  { q: t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), r: t('Chaque site est livré avec les bases du référencement : titres, descriptions, données structurées, sitemap et version mobile. L’option « Référencement avancé » va au-delà de ces bases : son contenu est défini avec vous dans le devis.', 'Every site ships with SEO basics: titles, descriptions, structured data, sitemap and a mobile version. The “Advanced SEO” option goes beyond these basics: its content is agreed with you in the quote.') },
+  { q: t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), r: t('Chaque site est livré avec les bases du référencement : titres, descriptions, données structurées, sitemap et version mobile.', 'Every site ships with SEO basics: titles, descriptions, structured data, sitemap and a mobile version.') },
 ])
 
 const titre = 'Création de site web à Abidjan : tarifs et devis | Jean Luc Houédanou'
@@ -160,7 +159,6 @@ useHead({
             <label class="ligne nombre"><span>{{ t('Langues en plus', 'Extra languages') }}</span><input v-model.number="languesEnPlus" type="number" min="0" max="5" inputmode="numeric"><span class="montant">{{ fcfa(TARIFS.langue) }} {{ t('/ langue', '/ language') }}</span></label>
             <label class="ligne"><input v-model="options.boutique" type="checkbox"><span>{{ t('Boutique en ligne', 'Online shop') }}</span><span class="montant">{{ fcfa(TARIFS.boutique) }}</span></label>
             <label class="ligne"><input v-model="options.mobileMoney" type="checkbox"><span>{{ t('Paiement mobile money (Wave, Orange Money…)', 'Mobile money payment (Wave, Orange Money…)') }}</span><span class="montant">{{ fcfa(TARIFS.mobileMoney) }}</span></label>
-            <label class="ligne"><input v-model="options.referencement" type="checkbox"><span>{{ t('Référencement avancé', 'Advanced SEO') }}</span><span class="montant">{{ fcfa(TARIFS.referencement) }}</span></label>
             <label class="ligne"><input v-model="options.redaction" type="checkbox"><span>{{ t('Rédaction des textes', 'Copywriting') }}</span><span class="montant">{{ fcfa(TARIFS.redaction) }} {{ t('/ page', '/ page') }}</span></label>
           </fieldset>
           <fieldset>
