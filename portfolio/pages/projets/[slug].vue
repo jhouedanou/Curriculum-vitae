@@ -88,7 +88,7 @@ useHead({
         <dl class="fiche">
           <div><dt class="etiquette">{{ t('Rôle', 'Role') }}</dt><dd>{{ lire(p.role, p.roleEn) }}</dd></div>
           <div><dt class="etiquette">{{ t('Technologies', 'Stack') }}</dt><dd>{{ p.technologies.join(', ') }}</dd></div>
-          <div><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
+          <div v-if="!p.horsLigne"><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
         </dl>
       </div>
     </header>
@@ -98,7 +98,7 @@ useHead({
         <h2 class="etiquette"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
         <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
       </article>
-      <a :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
+      <a v-if="!p.horsLigne" :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>
 
     <figure v-if="images[1]" ref="seconde" class="fenetre seule enveloppe-fenetre">

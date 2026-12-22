@@ -4,7 +4,7 @@ import brut from '../../projects-data.js?raw'
 export interface Projet {
   id: number; title: string; role: string; roleEn: string
   description: string; descriptionEn: string; fullDescription: string; fullDescriptionEn: string
-  technologies: string[]; url: string; category: string; thumb?: string
+  technologies: string[]; url: string; horsLigne?: boolean; category: string; thumb?: string
   challenges?: string; challengesEn?: string; results?: string; resultsEn?: string
   slug: string; image: string | null
 }

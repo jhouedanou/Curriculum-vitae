@@ -282,7 +282,7 @@ function ouvrir(p) {
   $('fiche-image').hidden = !p.thumb; if (p.thumb) $('fiche-image').src = p.thumb;
   $('fiche-desc').textContent = loc(p, 'fullDescription') || loc(p, 'description');
   $('fiche-l-tech').textContent = T[langue].tech; $('fiche-tech').textContent = (p.technologies || []).join(', ');
-  $('fiche-lien').href = p.url; $('fiche-lien').textContent = T[langue].voir + ' ↗';
+  $('fiche-lien').hidden = !!p.horsLigne; $('fiche-lien').href = p.url; $('fiche-lien').textContent = T[langue].voir + ' ↗';
   $('fond').hidden = false; $('fiche-fermer').focus();
 }
 function fermer() { $('fond').hidden = true; if (retour) retour.focus(); }

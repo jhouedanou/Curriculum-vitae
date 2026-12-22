@@ -110,7 +110,7 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
           </NuxtLink>
           <div class="legende">
             <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug + '/'" @click="partir">{{ p.title }}</NuxtLink></h3>
-            <a v-if="p.url" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
+            <a v-if="p.url && !p.horsLigne" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
             <p>{{ texte(p) }}</p>
             <p class="tech">{{ p.technologies.slice(0, 3).join(', ') }}</p>
           </div>

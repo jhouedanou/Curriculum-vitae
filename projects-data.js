@@ -53,6 +53,7 @@ window.PORTFOLIO_PROJECTS = [
         fullDescriptionEn: "TxtEngage is a Vodacom offer in South Africa for companies that want to reach their customers by text message. I was lead developer on the page that presents it. It is built with Nuxt, GSAP for the animations and Swiper for the carousels.",
         technologies: ["NuxtJS", "Vue.js", "Swiper.js", "GSAP", "Responsive Design"],
         url: "https://txtengage.co.za/",
+        horsLigne: true,   // site hors ligne (vu le 22 déc. 2026) : les pages cachent le lien. Retirer la ligne s'il revient.
         category: "frontend",
         icon: "code",
         thumb: "assets/projets/txtengage.jpg",
