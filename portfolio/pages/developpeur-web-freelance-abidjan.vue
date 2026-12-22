@@ -1,10 +1,12 @@
 <script setup lang="ts">
-// Page de service « développeur web freelance à Abidjan », pour le référencement. Absente du menu : on y arrive par
+// Page de service « engager un développeur freelance à Abidjan » : méthode, raisons, devis. La recherche
+// « développeur web freelance à Abidjan » est réservée à l'accueil. Absente du menu : on y arrive par
 // Google, le pied de page et le sitemap. Structure inspirée des pages de service (bamosg.dev) : prestations, raisons,
 // formules sur devis, réalisations, méthode, devis WhatsApp, FAQ. Contenu tiré des fiches projets : rien d'inventé
-// (pas de prix, pas d'avis clients, pas de moyen de paiement qu'aucun projet ne cite).
+// (prix lus dans data/tarifs.ts, pas d'avis clients, pas de moyen de paiement qu'aucun projet ne cite).
 import { projets as tous } from '~/data/projets'
 import { captures, enAvant } from '~/data/cas'
+import { TARIFS, fcfa } from '~/data/tarifs'
 import articles from '~/data/blog.json'
 
 const { t, langue } = useLangue()
@@ -58,8 +60,8 @@ const formules = computed(() => [
   { nom: t('Maintenance', 'Maintenance'), cible: t('Garder un site existant à jour, rapide et en sécurité.', 'Keep an existing site up to date, fast and secure.'), liste: [t('Mises à jour', 'Updates'), t('Sauvegardes', 'Backups'), t('Corrections', 'Fixes'), t('Suivi des serveurs Linux', 'Linux server monitoring')], message: t('la maintenance de mon site', 'maintenance for my website') },
 ])
 const ecrire = (texte: string) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t(
-  `Bonjour Jean Luc, j’ai vu votre page « développeur web freelance à Abidjan ». Je voudrais ${texte}.`,
-  `Hello Jean Luc, I saw your “freelance web developer in Abidjan” page. I would like ${texte}.`))
+  `Bonjour Jean Luc, j’ai vu votre page « Engager un développeur freelance à Abidjan ». Je voudrais ${texte}.`,
+  `Hello Jean Luc, I saw your “Hire a freelance developer in Abidjan” page. I would like ${texte}.`))
 
 const etapes = computed(() => [
   [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan : vos objectifs, vos délais, votre budget.', 'On WhatsApp, on a video call or over coffee in Abidjan: your goals, timing and budget.')],
@@ -77,7 +79,7 @@ const choixDelai = ref(0)
 const lienDevis = computed(() => ecrire(`${types.value[choixType.value]}, ${delais.value[choixDelai.value]}`))
 
 const faq = computed(() => [
-  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t('Le prix dépend du nombre de pages, des fonctions (comptes, paiement, deux langues) et des délais. Écrivez-moi votre besoin sur WhatsApp : je réponds avec un devis détaillé, sans engagement.', 'The price depends on the number of pages, the features (accounts, payment, two languages) and the timing. Send me your needs on WhatsApp: I reply with a detailed quote, with no commitment.')],
+  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}, jusqu’à 5 pages. Le prix final dépend du nombre de pages, des fonctions (comptes, paiement, deux langues) et des délais. Le devis est gratuit et sans engagement.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}, up to 5 pages. The final price depends on the number of pages, the features (accounts, payment, two languages) and the timing. The quote is free and with no commitment.`)],
   [t('Travaillez-vous seulement à Abidjan ?', 'Do you only work in Abidjan?'), t('Je suis basé à Abidjan, mais je travaille aussi à distance : des clients en Côte d’Ivoire, en RD Congo, en Afrique du Sud et en France.', 'I am based in Abidjan, but I also work remotely: clients in Côte d’Ivoire, DR Congo, South Africa and France.')],
   [t('Avec quelles technologies travaillez-vous ?', 'Which technologies do you use?'), t('Vue, Nuxt, Laravel et PHP pour les sites et applications, WordPress quand il convient, Figma pour les maquettes, Docker et Linux pour l’hébergement.', 'Vue, Nuxt, Laravel and PHP for websites and apps, WordPress when it fits, Figma for mockups, Docker and Linux for hosting.')],
   [t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), t('Chaque site est livré avec les bases du référencement : titres, descriptions, données structurées, sitemap et pages rapides sur téléphone.', 'Every site ships with SEO basics: titles, descriptions, structured data, sitemap and fast pages on phones.')],
@@ -88,8 +90,8 @@ const faq = computed(() => [
 // Articles du blog qui parlent du métier à Abidjan, s'il y en a dans les derniers articles.
 const lectures = articles.filter(a => /abidjan|freelance/i.test(a.titre + a.resume)).slice(0, 3)
 
-const titre = 'Développeur web freelance à Abidjan (Côte d’Ivoire) : création de site web et d’application'
-const description = 'Développeur web freelance à Abidjan : création de site vitrine, application web et mobile, maintenance. Maquette avant le code, référencement Google, devis sur WhatsApp.'
+const titre = 'Engager un développeur freelance à Abidjan : méthode et devis'
+const description = 'Engager un développeur freelance à Abidjan : ce qui est inclus, les étapes du projet, la reprise d’un site existant et la maintenance. Devis gratuit sur WhatsApp.'
 useHead({
   title: titre,
   meta: [
@@ -100,13 +102,13 @@ useHead({
   ],
   link: [{ rel: 'canonical', href: ADRESSE }],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Service', name: 'Développeur web freelance à Abidjan', serviceType: ['Création de site web', 'Développement d’applications web', 'Applications mobiles', 'Maintenance de site web'], url: ADRESSE,
-      provider: { '@type': 'Person', name: 'Jean Luc Houédanou', url: 'https://portfolio.houedanou.com/', telephone: '+2250748348221', address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' } },
+    { '@type': 'Service', '@id': ADRESSE + '#service', name: 'Développement web en freelance à Abidjan', serviceType: ['Création de site web', 'Développement d’applications web', 'Applications mobiles', 'Maintenance de site web'], url: ADRESSE,
+      provider: { '@id': 'https://portfolio.houedanou.com/#moi' },
       areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }] },
     { '@type': 'FAQPage', mainEntity: faq.value.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://portfolio.houedanou.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Développeur web freelance à Abidjan', item: ADRESSE }] },
+      { '@type': 'ListItem', position: 2, name: 'Engager un développeur freelance', item: ADRESSE }] },
   ] }) }],
 })
 </script>
@@ -114,8 +116,8 @@ useHead({
 <template>
   <main ref="page" class="service">
     <header class="tete enveloppe">
-      <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</span></nav>
-      <h1 class="titre geant">{{ t('Développeur web freelance', 'Freelance web developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>
+      <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</span></nav>
+      <h1 class="titre geant">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>
       <p class="chapeau">{{ t('Je crée des sites web, des applications web et mobiles pour les entreprises d’Abidjan et de Côte d’Ivoire : de la maquette à la mise en ligne, puis le suivi.', 'I build websites, web and mobile apps for companies in Abidjan and Côte d’Ivoire: from mockup to launch, then follow-up.') }}</p>
       <div class="actions">
         <a class="bouton plein" :href="ecrire(t('un devis pour mon projet', 'a quote for my project'))" target="_blank" rel="noopener">{{ t('Demander un devis sur WhatsApp', 'Get a quote on WhatsApp') }}</a>
@@ -152,13 +154,14 @@ useHead({
           <a class="lien" :href="ecrire(f.message)" target="_blank" rel="noopener">{{ t('Demander un devis', 'Get a quote') }} ↗</a>
         </article>
       </div>
+      <NuxtLink to="/creation-site-web/" class="lien plus">{{ t('Tarifs et calculateur de devis', 'Pricing and quote calculator') }}</NuxtLink>
     </section>
 
     <section id="realisations" class="section enveloppe" aria-labelledby="titre-realisations">
       <p class="etiquette repere">{{ t('Réalisations', 'Work') }}</p>
       <h2 id="titre-realisations" class="titre grand">{{ t('Des projets', 'Projects') }} <em>{{ t('en ligne.', 'that are live.') }}</em></h2>
       <div class="grille trois vitrine">
-        <NuxtLink v-for="p in realisations" :key="p.slug" :to="'/projets/' + p.slug" class="projet" data-curseur="voir" @click="partir">
+        <NuxtLink v-for="p in realisations" :key="p.slug" :to="'/projets/' + p.slug + '/'" class="projet" data-curseur="voir" @click="partir">
           <span class="image" data-voyage><img :src="p.capture" :alt="alt(p.title)" width="800" height="470" loading="lazy" decoding="async"></span>
           <span class="nom titre">{{ p.title }}</span>
           <span class="resume">{{ resume(p) }}</span>

@@ -24,7 +24,7 @@ const commandes = computed<Commande[]>(() => [
   { nom: t('Appeler', 'Call'), aide: contact.affiche, faire: () => { window.location.href = contact.tel } },
   { nom: t('Télécharger le CV', 'Download résumé'), aide: 'PDF', faire: () => { window.location.href = '/' + (t('fr', 'en') === 'fr' ? 'CV_Jean_Luc_Houedanou_FR.pdf' : 'CV_Jean_Luc_Houedanou_EN.pdf') } },   // les CV sont à la racine du site
   { nom: 'GitHub', aide: t('Lien', 'Link'), faire: () => window.open('https://github.com/jhouedanou', '_blank', 'noopener') },
-  ...projets.map(p => ({ nom: p.title, aide: t('Projet', 'Project'), faire: () => navigateTo('/projets/' + p.slug) })),
+  ...projets.map(p => ({ nom: p.title, aide: t('Projet', 'Project'), faire: () => navigateTo('/projets/' + p.slug + '/') })),
 ])
 const sansAccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const resultats = computed(() => {

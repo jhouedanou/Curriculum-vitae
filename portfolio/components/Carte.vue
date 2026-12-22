@@ -43,7 +43,7 @@ onBeforeUnmount(() => mm?.revert())
         <li v-for="c in pays" :key="c.id">
           <span class="nom">{{ c.nomAffiche }}</span>
           <span class="projets">
-            <NuxtLink v-for="p in c.liste" :key="p.slug" :to="'/projets/' + p.slug">{{ p.title }}</NuxtLink>
+            <NuxtLink v-for="p in c.liste" :key="p.slug" :to="'/projets/' + p.slug + '/'">{{ p.title }}</NuxtLink>
           </span>
         </li>
       </ul>

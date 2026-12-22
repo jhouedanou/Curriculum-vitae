@@ -99,13 +99,13 @@ onBeforeUnmount(() => mm?.revert())
         </div>
       </div>
     </div>
-    <p class="enveloppe suite"><NuxtLink to="/creation-site-web/" class="etiquette tarifs">{{ t('Tarifs et calculateur de devis', 'Pricing and quote calculator') }} →</NuxtLink></p>
+    <p class="enveloppe suite"><NuxtLink to="/creation-site-web/" class="etiquette tarifs">{{ t('Tarifs et calculateur de devis', 'Pricing and quote calculator') }} →</NuxtLink><NuxtLink to="/developpeur-web-freelance-abidjan/" class="etiquette tarifs">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} →</NuxtLink></p>
   </section>
 </template>
 
 <style scoped>
 .services { padding-block: clamp(72px, 10vw, 160px); }
-.suite { position: relative; z-index: 2; margin-top: clamp(24px, 3vw, 40px); }
+.suite { display: flex; flex-wrap: wrap; gap: 0 28px; position: relative; z-index: 2; margin-top: clamp(24px, 3vw, 40px); }
 .tarifs { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); }
 .tarifs:hover { color: var(--clair); }
 .grand { font-size: clamp(38px, 5.4vw, 92px); max-width: 13ch; text-wrap: balance; margin-bottom: clamp(32px, 5vw, 72px); }

@@ -1,0 +1,1 @@
+const t={site:15e4,surMesure:26e4,maintenance:75e3,page:15e3,maquette:6e4,blog:4e4,langue:5e4,boutique:15e4,mobileMoney:6e4,referencement:5e4,redaction:1e4},n=e=>String(Math.round(e)).replace(/\B(?=(\d{3})+(?!\d))/g," "),a=e=>n(e)+" FCFA";export{t as T,a as f};

@@ -1,5 +1,19 @@
 [
  {
+  "titre": "Claude Duet : j’ai trouvé plus maniaque et mieux organisé que moi",
+  "lien": "https://houedanou.com/fr/20261221-claude-duet-plus-organise-que-moi",
+  "resume": "Claude Duet en pratique : brief du matin, tâches, relances à valider. Le retour d’un développeur à Abidjan sur un assistant plus organisé que lui.",
+  "date": "2026-12-21T15:15:00.000Z",
+  "image": ""
+ },
+ {
+  "titre": "Le métro d’Abidjan en 3D, deux ans avant son ouverture",
+  "lien": "https://houedanou.com/fr/20261221-metro-abidjan-virtuel-traaf-kaanari",
+  "resume": "Traaf, une plateforme de l’agence abidjanaise Kaanari, a mis en ligne une simulation 3D de la ligne 1 du métro d’Abidjan, avec ses 18 stations d’Anyama à l’aéroport. Le vrai métro, lui, est annoncé pour janvier 2029.",
+  "date": "2026-12-21T10:00:00.000Z",
+  "image": "https://houedanou.com/images/articles/metro-abidjan-traaf-viaduc-plateau.webp"
+ },
+ {
   "titre": "Zenitude, mon extension Chrome contre les spoilers",
   "lien": "https://houedanou.com/fr/20261219-zenitude-extension-chrome-anti-spoilers-avengers",
   "resume": "Après une séance d’Avengers: Doomsday gâchée à Abidjan, j’ai fait Zenitude, une extension Chrome qui masque les spoilers d’Avengers et de Secret Wars, et qui montre où regarder les Marvel en Afrique.",
@@ -40,19 +54,5 @@
   "resume": "Un ingénieur introuvable, cinq « code red » sortis de nulle part et une panne d’Apple mise sur le dos de Cloudflare. D’où vient la rumeur du piratage, et pourquoi elle m’énerve.",
   "date": "2026-12-09T20:30:00.000Z",
   "image": "https://houedanou.com/images/articles/pexels-karolina-grabowska-5980888.webp"
- },
- {
-  "titre": "Les IA ont leur propre langue, le neuralese",
-  "lien": "https://houedanou.com/fr/20261209-neuralese-ia-skynet-conges",
-  "resume": "Microsoft s’inquiète du neuralese, la langue en nombres des agents IA. Ce que c’est, des exemples réels, et pourquoi je ne pose pas mes congés pour Skynet.",
-  "date": "2026-12-09T19:30:00.000Z",
-  "image": "https://houedanou.com/images/articles/pexels-pavel-danilyuk-8294622.webp"
- },
- {
-  "titre": "Freelance à Abidjan, quatre réalités à prévoir",
-  "lien": "https://houedanou.com/fr/20261209-freelance-abidjan-quatre-realites",
-  "resume": "Développeur web freelance à Abidjan : les coupures de courant et d’internet, les paiements aléatoires, WhatsApp, et les skills pour sortir du lot du vibe code.",
-  "date": "2026-12-09T19:00:00.000Z",
-  "image": "https://houedanou.com/images/articles/pexels-abidjan-tour-16940721.webp"
  }
 ]

@@ -27,9 +27,7 @@ const lies = liste.filter(x => x.slug !== b.slug)
   .map(x => ({ ...x, score: cles(x.motscles).filter(k => miens.has(k) || [...miens].some(m => m.split(' ').some(w => w.length > 4 && k.includes(w)))).length }))
   .sort((x, y) => y.score - x.score).slice(0, 3)
 
-// Titre : le mot clé du site s'ajoute quand la place le permet (Google coupe vers 60 à 65 caractères).
-const suffixe = ' | Développeur web freelance Abidjan'
-const titrePage = (b.titre + suffixe).length <= 70 ? b.titre + suffixe : b.titre + ' | Jean Luc Houédanou'
+const titrePage = b.titre + ' | Jean Luc Houédanou'
 
 useHead({
   title: titrePage,
