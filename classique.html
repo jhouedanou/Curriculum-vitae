@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jean Luc Houédanou — Solutions digitales</title>
+    <link rel="canonical" href="https://portfolio.houedanou.com/">
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="projects-data.js"></script>
     <!-- reCAPTCHA v3 (invisible) : clé de site fournie par Basin pour le formulaire de contact -->
@@ -561,7 +562,7 @@
                             <h3>{{ project.title }}</h3>
                             <p class="modern-project-description">{{ currentLang === 'fr' ? project.description : project.descriptionEn }}</p>
                             <div class="modern-tags"><span v-for="(tech, techIndex) in project.technologies.slice(0, 4)" :key="tech" class="modern-tag" :class="techIndex % 2 ? 'modern-tag--sage' : 'modern-tag--orange'">{{ tech }}</span></div>
-                            <div class="modern-project-footer"><button type="button" @click.stop="openModal(project)">{{ currentLang === 'fr' ? 'Détails du projet' : 'Project details' }} ↗</button><a :href="project.url" target="_blank" rel="noopener" @click.stop>{{ texts.viewProject }} ↗</a></div>
+                            <div class="modern-project-footer"><button type="button" @click.stop="openModal(project)">{{ currentLang === 'fr' ? 'Détails du projet' : 'Project details' }} ↗</button><a v-if="!project.horsLigne" :href="project.url" target="_blank" rel="noopener" @click.stop>{{ texts.viewProject }} ↗</a></div>
                         </article>
                     </div>
                     </div>
@@ -620,7 +621,7 @@
                 <article class="modern-modal" @click.stop>
                     <header class="modern-modal-head"><div><p class="modern-modal-label">{{ currentLang === 'fr' ? selectedProject.role : selectedProject.roleEn }}</p><h2>{{ selectedProject.title }}</h2></div><button type="button" class="modern-modal-close" aria-label="Fermer" @click="closeModal">×</button></header>
                     <div class="modern-modal-body"><img v-if="selectedProject.thumb" class="modern-modal-thumb" :src="selectedProject.thumb" :alt="selectedProject.title"><div class="modern-modal-block"><p class="modern-modal-label">{{ texts.technologies }}</p><div class="modern-tags"><span v-for="tech in selectedProject.technologies" :key="tech" class="modern-tag modern-tag--orange">{{ tech }}</span></div></div><div class="modern-modal-block"><p class="modern-modal-label">{{ texts.description }}</p><p>{{ currentLang === 'fr' ? selectedProject.fullDescription : selectedProject.fullDescriptionEn }}</p></div><div class="modern-modal-block"><p class="modern-modal-label">{{ texts.challenges }}</p><p>{{ currentLang === 'fr' ? selectedProject.challenges : selectedProject.challengesEn }}</p></div><div class="modern-modal-block"><p class="modern-modal-label">{{ texts.results }}</p><p>{{ currentLang === 'fr' ? selectedProject.results : selectedProject.resultsEn }}</p></div></div>
-                    <footer class="modern-modal-footer"><a class="modern-button modern-button--primary" :href="selectedProject.url" target="_blank" rel="noopener">{{ texts.visitSite }} ↗</a></footer>
+                    <footer class="modern-modal-footer"><a v-if="!selectedProject.horsLigne" class="modern-button modern-button--primary" :href="selectedProject.url" target="_blank" rel="noopener">{{ texts.visitSite }} ↗</a></footer>
                 </article>
             </div>
         </div>
@@ -893,7 +894,7 @@
                                                     {{ tech }}
                                                 </span>
                                             </div>
-                                            <a :href="project.url" class="button modern-button is-small" target="_blank" rel="noopener" @click.stop>
+                                            <a v-if="!project.horsLigne" :href="project.url" class="button modern-button is-small" target="_blank" rel="noopener" @click.stop>
                                                 <span class="icon is-small">
                                                     <i class="material-icons">launch</i>
                                                 </span>
@@ -1089,7 +1090,7 @@
                             </div>
                         </section>
                         <footer class="modal-card-foot has-background-light">
-                            <a :href="selectedProject.url" class="button modern-button" target="_blank" rel="noopener">
+                            <a v-if="!selectedProject.horsLigne" :href="selectedProject.url" class="button modern-button" target="_blank" rel="noopener">
                                 <span class="icon">
                                     <i class="material-icons">launch</i>
                                 </span>

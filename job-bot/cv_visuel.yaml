@@ -1,0 +1,28 @@
+# CV visuel et CV ATS : ce qui n'est ni dans cv.yaml ni dans projects-data.js.
+# Le parcours, les compétences et la formation viennent de cv.yaml / cv_en.yaml.
+# Les noms, liens et captures des projets viennent de projects-data.js (numéros = « id »).
+
+# Page 2, avec le texte de projects-data.js (même ordre que l'accueil du portfolio).
+vedettes: [19, 1, 26, 29, 8, 18, 27, 20]
+
+# Page 3 : nom court et une phrase.
+autres:
+  - { id: 21, nom: [Parc des Expositions, Exhibition Centre], fr: "Site en français et en anglais, avec agenda et demande de devis.", en: "Site in French and English, with events and quote requests." }
+  - { id: 4, nom: [Dinor App, Dinor App], fr: "Recettes et astuces de cuisine, sur le web et sur mobile.", en: "Recipes and cooking tips, on the web and on mobile." }
+  - { id: 28, nom: [Bracongo Stages, Bracongo Stages], fr: "Candidatures et suivi des stages, avec attestation numérique.", en: "Internship applications and tracking, with digital certificates." }
+  - { id: 24, nom: ["Brikelec, CIPREL", "Brikelec, CIPREL"], fr: "Jeu de puzzles : cinq centrales à assembler pour alimenter Abidjan.", en: "Puzzle game: five power plants to assemble to power Abidjan." }
+  - { id: 22, nom: [Stand Azito Energie, Azito Energie booth], fr: "Deux mini-jeux pour les visiteurs du stand, avec classement du jour.", en: "Two mini-games for booth visitors, with a daily leaderboard." }
+  - { id: 11, nom: [Dashboard Timeo RH, Timeo HR dashboard], fr: "Tableau de bord RH dessiné sur Figma, puis développé en Vue.", en: "HR dashboard designed in Figma, then built in Vue." }
+  - { id: 23, nom: [Quiz expert énergie, Energy expert quiz], fr: "Trois quiz chronométrés pour CIPREL, avec classement.", en: "Three timed quizzes for CIPREL, with a leaderboard." }
+  - { id: 25, nom: [Questionnaire RH CIPREL, CIPREL HR questionnaire], fr: "18 questions pour trouver le département qui vous correspond.", en: "18 questions to find the department that fits you." }
+  - { id: 15, nom: [Jeu CIPREL, CIPREL game], fr: "Jeu de formation en glisser-déposer.", en: "Drag-and-drop training game." }
+  - { id: 5, nom: [CIPREL, CIPREL], fr: "Site de l'entreprise, sur ordinateur et téléphone.", en: "Company website, on desktop and phone." }
+  - { id: 7, nom: [BigFive360, BigFive360], fr: "Site d'un service de visite virtuelle 360°.", en: "Website for a 360° virtual tour service." }
+  - { id: 9, nom: [Soeguibe, Soeguibe], fr: "Thème WordPress fait sur mesure.", en: "Custom WordPress theme." }
+  - { id: 3, nom: [Dinor Calorie Counter, Dinor Calorie Counter], fr: "Application pour suivre ses calories.", en: "Calorie tracking app." }
+  - { id: 10, nom: [BBlome, BBlome], fr: "Site WordPress de la brasserie BBlome.", en: "WordPress site for the BBlome brewery." }
+  - { id: 17, nom: [Quiz CIPREL RH, CIPREL HR quiz], fr: "Quiz avec système de score, pour le SIREXE.", en: "Quiz with a scoring system, for SIREXE." }
+
+# CV ATS : numéros « id » de la liste « projets » de cv.yaml.
+# Cinq projets : le CV ATS tient ainsi sur deux pages.
+ats: [laveiye, eatisfamily, vodacom, bracongo, soboafoot]

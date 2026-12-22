@@ -110,7 +110,7 @@ onMounted(async () => {
     if ((e as PointerEvent).pointerType !== 'mouse' || e.button !== 0 || !dessus || !surForme(e.clientX, e.clientY)) return
     if ((e.target as HTMLElement).closest('a, button, input, textarea')) return
     surLaForme.value = false
-    navigateTo('/projets/' + sites[courant].slug)
+    navigateTo('/projets/' + sites[courant].slug + '/')
   }
   window.addEventListener('pointermove', bouger); window.addEventListener('pointerdown', appuyer); window.addEventListener('click', cliquer)
 

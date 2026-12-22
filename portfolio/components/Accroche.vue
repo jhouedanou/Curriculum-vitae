@@ -14,8 +14,8 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
   <section id="haut" ref="racine" class="accroche enveloppe">
     <div class="accroche-fond"><div class="halo" data-parallaxe=".08" /><ClientOnly><Forme @site="site = $event" @prete="prete = true" /></ClientOnly></div>
     <p class="etiquette accroche-site" :class="{ visible: site || invite }" aria-hidden="true">
-      <template v-if="site">{{ t('Idée devenue site', 'Idea turned website') }} : <NuxtLink :to="'/projets/' + site.slug" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></template>
-      <b v-else-if="invite" class="invite"><span class="souris">{{ t('Survole la forme', 'Hover the shape') }}</span><span class="doigt">{{ t('Touche la forme', 'Tap the shape') }}</span></b>
+      <template v-if="site">{{ t('Idée devenue site', 'Idea turned website') }} : <NuxtLink :to="'/projets/' + site.slug + '/'" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></template>
+      <b v-else-if="invite" class="invite"><span class="souris">{{ t('Survolez la forme', 'Hover the shape') }}</span><span class="doigt">{{ t('Touchez la forme', 'Tap the shape') }}</span></b>
     </p>
     <h1 class="etiquette accroche-repere">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</h1>
     <p class="titre accroche-titre">
@@ -23,7 +23,7 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
       <template v-else>I turn ideas into <em>living</em> products.</template>
     </p>
     <div class="accroche-bas">
-      <p>{{ t('Je conçois, je développe et je mets en ligne des sites et des applications web pour les entreprises de Côte d’Ivoire et d’ailleurs, du premier pixel au dernier serveur.', 'I design, build and ship websites and web apps for companies in Côte d’Ivoire and beyond, from the first pixel to the last server.') }}</p>
+      <p>{{ t('Je travaille à Abidjan. Je dessine, je code et j’héberge des sites et des applications web, pour des entreprises de Côte d’Ivoire et d’ailleurs.', 'I work in Abidjan. I design, code and host websites and web apps for companies in Côte d’Ivoire and elsewhere.') }}</p>
       <Volet class="accroche-volet" />
       <a href="#projets" class="etiquette defiler">{{ t('Voir les projets', 'See the work') }}</a>
     </div>

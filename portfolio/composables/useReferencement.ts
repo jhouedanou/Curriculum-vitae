@@ -1,7 +1,6 @@
-// Textes alternatifs des images de projet : le nom du projet, puis les deux recherches visées.
+// Textes alternatifs des images de projet : ils décrivent l'image, sans liste de mots clés.
 export const useReferencement = () => {
   const { t } = useLangue()
-  const recherches = computed(() => t('développeur web freelance à Abidjan, conception de site web à Abidjan', 'freelance web developer in Abidjan, website design in Abidjan'))
-  const alt = (debut: string) => `${debut} : ${recherches.value}`
+  const alt = (projet: string) => t(`Capture du projet ${projet}`, `Screenshot of the ${projet} project`)
   return { alt }
 }

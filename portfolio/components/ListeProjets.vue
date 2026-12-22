@@ -89,8 +89,8 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
       <div class="tete-galerie enveloppe">
         <div>
           <p class="etiquette repere">{{ t('Projets choisis', 'Selected work') }}</p>
-          <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
-          <p class="intro">{{ t('Sites, applications et jeux développés pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne : ouvrez-le pour voir le site.', 'Websites, apps and games built for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live: open it to see the site.') }}</p>
+          <h2 class="titre grand">{{ t('Des projets que vous pouvez', 'Projects you can') }} <em>{{ t('visiter.', 'visit.') }}</em></h2>
+          <p class="intro">{{ t('J’ai travaillé pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom et FeexPay. Ouvrez un projet, le lien du site est dedans.', 'I have worked for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom and FeexPay. Open a project, the link to the site is inside.') }}</p>
         </div>
         <div class="commandes">
           <span class="etiquette compte" aria-live="polite">{{ actuel + 1 }} {{ t('sur', 'of') }} {{ vedettes.length }}</span>
@@ -104,13 +104,13 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
       </div>
       <div ref="piste" class="piste" :class="{ natif: !fixe }" @scroll.passive="surDefilement">
         <article v-for="(p, i) in vedettes" :key="p.id" class="carte" data-voyage-groupe :aria-label="`${i + 1} ${t('sur', 'of')} ${vedettes.length} : ${p.title}`">
-          <NuxtLink :to="'/projets/' + p.slug" class="capture" tabindex="-1" data-curseur="voir" data-voyage @click="partir">
+          <NuxtLink :to="'/projets/' + p.slug + '/'" class="capture" tabindex="-1" data-curseur="voir" data-voyage @click="partir">
             <img v-if="image(p)" :src="base + image(p)" :alt="alt(p.title)" width="1600" height="1000" :loading="i < 2 ? 'eager' : 'lazy'" decoding="async">
             <span class="voile" />
           </NuxtLink>
           <div class="legende">
-            <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug" @click="partir">{{ p.title }}</NuxtLink></h3>
-            <a v-if="p.url" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
+            <h3 class="nom"><NuxtLink :to="'/projets/' + p.slug + '/'" @click="partir">{{ p.title }}</NuxtLink></h3>
+            <a v-if="p.url && !p.horsLigne" class="lien" :href="p.url" target="_blank" rel="noopener">{{ t('Voir le site', 'Visit the site') }}</a>
             <p>{{ texte(p) }}</p>
             <p class="tech">{{ p.technologies.slice(0, 3).join(', ') }}</p>
           </div>
@@ -123,7 +123,7 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
     <details>
       <summary class="etiquette">{{ t('Voir les', 'See all') }} {{ projets.length }} {{ t('projets', 'projects') }}</summary>
       <ul>
-        <li v-for="p in projets" :key="p.id"><NuxtLink :to="'/projets/' + p.slug">{{ p.title }}</NuxtLink></li>
+        <li v-for="p in projets" :key="p.id"><NuxtLink :to="'/projets/' + p.slug + '/'">{{ p.title }}</NuxtLink></li>
       </ul>
     </details>
   </div>

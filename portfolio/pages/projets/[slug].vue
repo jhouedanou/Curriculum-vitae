@@ -45,8 +45,26 @@ onMounted(() => {
 })
 onBeforeUnmount(() => mm?.revert())
 
-useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception de site web à Abidjan`, meta: [{ name: 'description', content: p.description }], link: [{ rel: 'canonical', href: `https://portfolio.houedanou.com/projets/${p.slug}/` }] })
-
+// Référencement : chaque fiche parle de son projet. « Développeur web freelance à Abidjan » est réservé à l'accueil.
+const SITE = 'https://portfolio.houedanou.com/'
+const ADRESSE = `${SITE}projets/${p.slug}/`
+const titre = `${p.title} : ${p.role} | Jean Luc Houédanou`
+const apercu = grandes[0] || p.image
+useHead({
+  title: titre,
+  meta: [
+    { name: 'description', content: p.description },
+    { property: 'og:title', content: titre },
+    { property: 'og:description', content: p.description },
+    { property: 'og:url', content: ADRESSE },
+    ...(apercu ? [{ property: 'og:image', content: SITE + apercu }] : []),
+  ],
+  link: [{ rel: 'canonical', href: ADRESSE }],
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE },
+    { '@type': 'ListItem', position: 2, name: p.title, item: ADRESSE },
+  ] }) }],
+})
 </script>
 
 <template>
@@ -62,7 +80,7 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
         </div>
         <figure v-if="images[0]" ref="premiere" class="fenetre">
           <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-          <img class="voyage" :src="images[0]" :alt="alt(t('Capture du site ', 'Screenshot of ') + p.title)" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
+          <img class="voyage" :src="images[0]" :alt="alt(p.title)" :width="nette ? 1600 : 800" :height="nette ? 1000 : 500">
         </figure>
       </div>
       <div class="cas-meta">
@@ -70,7 +88,7 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
         <dl class="fiche">
           <div><dt class="etiquette">{{ t('Rôle', 'Role') }}</dt><dd>{{ lire(p.role, p.roleEn) }}</dd></div>
           <div><dt class="etiquette">{{ t('Technologies', 'Stack') }}</dt><dd>{{ p.technologies.join(', ') }}</dd></div>
-          <div><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
+          <div v-if="!p.horsLigne"><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
         </dl>
       </div>
     </header>
@@ -80,15 +98,15 @@ useHead({ title: `${p.title} : développeur web freelance à Abidjan, conception
         <h2 class="etiquette"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
         <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
       </article>
-      <a :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
+      <a v-if="!p.horsLigne" :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>
 
     <figure v-if="images[1]" ref="seconde" class="fenetre seule enveloppe-fenetre">
       <figcaption class="fenetre-barre"><i /><i /><i /><span class="etiquette">{{ domaine }}</span></figcaption>
-      <span class="cadre"><img :src="images[1]" :alt="alt(t('Autre vue du site ', 'Another view of ') + p.title)" width="1600" height="1000" loading="lazy" data-parallaxe=".05"></span>
+      <span class="cadre"><img :src="images[1]" :alt="t('Autre vue du projet ', 'Another view of ') + p.title" width="1600" height="1000" loading="lazy" data-parallaxe=".05"></span>
     </figure>
 
-    <NuxtLink :to="'/projets/' + suivant.slug" class="suivant enveloppe" data-curseur="voir" @click="partir">
+    <NuxtLink :to="'/projets/' + suivant.slug + '/'" class="suivant enveloppe" data-curseur="voir" @click="partir">
       <span class="suivant-texte">
         <span class="etiquette">{{ t('Projet suivant', 'Next project') }}</span>
         <span class="titre">{{ suivant.title }}</span>

@@ -45,8 +45,8 @@ onBeforeUnmount(() => brume?.arreter())
       <div class="haut">
         <p class="etiquette disponible"><span class="point" />{{ t('Disponible pour des missions', 'Available for work') }}</p>
         <h1 class="titre">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h1>
-        <p class="texte">{{ t('Un projet, une idée, une refonte ? Raconte-moi. Je réponds vite, avec des mots simples et des pistes concrètes.', 'A project, an idea, a rebuild? Tell me. I answer quickly, with plain words and concrete ideas.') }}</p>
-        <a class="bouton" :href="'mailto:' + COURRIEL">{{ t('Parlons de ton projet', 'Let’s talk about your project') }} <span aria-hidden="true">↗</span></a>
+        <p class="texte">{{ t('Dites-moi ce qu’il vous faut : un site, une application, une refonte. Je vous réponds avec des questions précises, puis un devis.', 'Tell me what you need: a website, an app, a redesign. I reply with specific questions, then a quote.') }}</p>
+        <a class="bouton" :href="'mailto:' + COURRIEL">{{ t('Parlons de votre projet', 'Let’s talk about your project') }} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="bas etiquette">
         <span class="liens">

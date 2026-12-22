@@ -10,8 +10,8 @@ const ADRESSE = SITE + 'blog/'
 const { langue } = useLangue()
 const date = (d: string) => new Date(d).toLocaleDateString(langue.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const minutes = (m: number) => Math.max(1, Math.round(m / 220))
-const titre = 'Blog : développeur web freelance à Abidjan, conseils pour votre site web | Jean Luc Houédanou'
-const description = 'Le blog de Jean Luc Houédanou, développeur web freelance à Abidjan : création de site web, prix, hébergement, SEO et applications web pour les entreprises de Côte d’Ivoire.'
+const titre = 'Blog : conseils pour votre site web en Côte d’Ivoire | Jean Luc Houédanou'
+const description = 'Conseils pour votre site web en Côte d’Ivoire, par Jean Luc Houédanou, développeur à Abidjan : création de site web, prix, hébergement, SEO et applications web pour les entreprises de Côte d’Ivoire.'
 
 useHead({
   title: titre,
@@ -29,7 +29,7 @@ useHead({
     { rel: 'alternate', type: 'application/rss+xml', title: 'Blog de Jean Luc Houédanou', href: ADRESSE + 'rss.xml' },
   ],
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Blog', '@id': ADRESSE + '#blog', name: 'Blog de Jean Luc Houédanou, développeur web freelance à Abidjan', url: ADRESSE, description, inLanguage: 'fr',
+    { '@type': 'Blog', '@id': ADRESSE + '#blog', name: 'Blog de Jean Luc Houédanou', url: ADRESSE, description, inLanguage: 'fr',
       author: { '@id': SITE + '#moi' }, publisher: { '@id': SITE + '#moi' },
       about: [{ '@type': 'Thing', name: 'Développement web' }, { '@type': 'Place', name: 'Abidjan, Côte d’Ivoire' }],
       blogPost: billets.map(b => ({ '@type': 'BlogPosting', '@id': ADRESSE + b.slug + '/#billet', headline: b.titre, description: b.description, url: ADRESSE + b.slug + '/', datePublished: b.date, dateModified: b.maj || b.date, keywords: b.motscles.join(', '), author: { '@id': SITE + '#moi' } })) },
@@ -47,7 +47,7 @@ useHead({
     <header class="tete enveloppe">
       <NuxtLink to="/" class="etiquette retour">← Accueil</NuxtLink>
       <p class="etiquette repere">Blog</p>
-      <h1 class="titre grand">Blog d’un développeur web freelance <em>à Abidjan.</em></h1>
+      <h1 class="titre grand">Conseils pour votre site web <em>en Côte d’Ivoire.</em></h1>
       <p class="intro">Je conçois des sites et des applications web pour les entreprises de Côte d’Ivoire. Ici, j’explique ce que je fais au quotidien : créer un site web à Abidjan, choisir un hébergement, être trouvé sur Google, faire vivre un projet après sa mise en ligne.</p>
     </header>
 

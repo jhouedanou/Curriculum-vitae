@@ -41,15 +41,15 @@ const envoyer = async (e: Event) => {
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label><span class="etiquette">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
     <label><span class="etiquette">Email</span><input type="email" name="email" required autocomplete="email"></label>
-    <label class="large"><span class="etiquette">{{ t('Ton projet', 'Your project') }}</span><textarea v-model="message" name="message" rows="4" required /></label>
+    <label class="large"><span class="etiquette">{{ t('Votre projet', 'Your project') }}</span><textarea v-model="message" name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">
       <button type="submit" class="etiquette envoyer" :class="etat" :disabled="etat === 'envoi'">
         <svg v-if="etat === 'ok'" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         {{ etat === 'envoi' ? t('Envoi…', 'Sending…') : etat === 'ok' ? t('Message envoyé', 'Message sent') : t('Envoyer le message', 'Send message') }}
       </button>
-      <p v-if="etat === 'ok'" role="status">{{ t('Je te réponds vite.', 'I will reply soon.') }}</p>
-      <p v-if="etat === 'erreur'" role="status" class="erreur">{{ t('Envoi impossible. Écris-moi à jhouedanou@gmail.com.', 'Could not send. Please email jhouedanou@gmail.com.') }}</p>
+      <p v-if="etat === 'ok'" role="status">{{ t('Je vous réponds vite.', 'I will reply soon.') }}</p>
+      <p v-if="etat === 'erreur'" role="status" class="erreur">{{ t('Envoi impossible. Écrivez-moi à jhouedanou@gmail.com.', 'Could not send. Please email jhouedanou@gmail.com.') }}</p>
     </div>
   </form>
 </template>

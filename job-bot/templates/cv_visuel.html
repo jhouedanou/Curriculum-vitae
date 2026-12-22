@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="{{ l }}">
+<head>
+<meta charset="utf-8">
+<title>CV, {{ d.identite.nom }}</title>
+<style>
+/* Même style que portfolio.houedanou.com et houedanou.com : bleu nuit, papier, cuivre, titres en Fraunces, texte en Figtree. */
+@font-face { font-family: Fraunces; src: url("{{ polices }}/fraunces-latin-opsz-normal.woff2"); font-weight: 100 900; }
+@font-face { font-family: Fraunces; src: url("{{ polices }}/fraunces-latin-opsz-italic.woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: Figtree; src: url("{{ polices }}/figtree-latin-wght-normal.woff2"); font-weight: 300 900; }
+@page { size: A4; margin: 0; }
+:root { --fond: #0b0e18; --carte: #192236; --texte: #f3eee5; --doux: #a8adbb; --accent: #e0a083; }
+.clair { --fond: #f3eee5; --carte: #fffdf9; --texte: #111522; --doux: #202b43; --accent: #9a5439; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 9pt/1.42 Figtree, sans-serif; color: var(--texte); background: var(--fond); }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+.page { width: 210mm; height: 297mm; padding: 13mm 14mm 11mm; background: var(--fond); overflow: hidden; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; }
+.page + .page { height: 296.9mm; }
+h1, h2 { font-family: Fraunces, serif; font-weight: 300; font-variation-settings: "opsz" 144; letter-spacing: -.02em; line-height: 1; }
+h1 { font-size: 45pt; }
+h2 { font-size: 23pt; }
+h1 em, h2 em { color: var(--accent); }
+h3 { font-size: 10.5pt; line-height: 1.25; font-weight: 700; }
+.doux { color: var(--doux); }
+.accent { color: var(--accent); }
+
+header { display: grid; grid-template-columns: 1fr 37mm; gap: 8mm; align-items: center; }
+header img { width: 37mm; height: 44mm; object-fit: cover; object-position: 50% 20%; border-radius: 5mm; }
+header .role { font-size: 10.5pt; margin: 3mm 0 2.5mm; color: var(--accent); }
+.coord { display: flex; flex-wrap: wrap; gap: .6mm 5mm; margin-top: 2.5mm; color: var(--doux); }
+.faits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 6mm 0 6.5mm; }
+.faits li { background: var(--carte); border-radius: 3mm; padding: 3mm 3.5mm; display: flex; align-items: center; gap: 2.5mm; line-height: 1.25; color: var(--doux); }
+.faits b { font: 300 23pt/1 Fraunces, serif; font-variation-settings: "opsz" 144; color: var(--accent); }
+.deux { display: grid; grid-template-columns: 1fr 57mm; gap: 9mm; flex: 1; }
+h2 { margin-bottom: 4mm; }
+.poste { margin-bottom: 3.4mm; }
+.poste .quand { color: var(--accent); }
+.poste li { position: relative; padding-left: 3.2mm; margin-top: .5mm; color: var(--doux); line-height: 1.36; }
+.poste li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+.cote section { margin-bottom: 6mm; }
+.cote p + p, .cote div + div { margin-top: 2mm; }
+
+.grille { display: grid; gap: 4.2mm 6mm; }
+.grille img { display: block; width: 100%; object-fit: cover; object-position: top; border-radius: 2.6mm; margin-bottom: 2mm; }
+.grandes { grid-template-columns: 1fr 1fr; }
+.grandes img { height: 36.5mm; }
+.petites { grid-template-columns: repeat(3, 1fr); gap: 3.6mm 5mm; }
+.petites img { height: 18mm; margin-bottom: 1.5mm; }
+.anciens { display: grid; grid-template-columns: 40mm 1fr; margin: auto 0; align-items: center; }
+.anciens h2 { margin: 0; }
+.contact { background: var(--carte); border-radius: 5mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1fr 1.25fr; gap: 8mm; align-items: center; }
+.contact h2 { margin: 0; }
+.contact ul { display: grid; grid-template-columns: auto auto; gap: 1.5mm 6mm; }
+</style>
+</head>
+<body class="{{ 'clair' if clair else '' }}">
+{% macro lien(u) %}<a class="accent" href="{{ u }}">{{ u | domaine }}</a>{% endmacro %}
+
+<div class="page">
+  <header>
+    <div>
+      <h1>Jean-Luc <em>Houédanou</em></h1>
+      <p class="role">{{ d.identite.titre }}, {{ d.identite.ville }}</p>
+      <p>{{ d.resume }}</p>
+      <p class="coord">
+        <a href="mailto:{{ d.identite.email2 }}">{{ d.identite.email2 }}</a>
+        <a href="tel:{{ d.identite.telephone | replace(' ', '') }}">{{ d.identite.telephone }}</a>
+        <a href="{{ d.identite.portfolio }}">{{ d.identite.portfolio | domaine }}</a>
+      </p>
+    </div>
+    <img src="{{ photo }}" alt="">
+  </header>
+  <ul class="faits">{% for n, x in t.faits %}<li><b>{{ n }}</b> {{ x }}</li>{% endfor %}</ul>
+  <div class="deux">
+    <div>
+      <h2>{{ t.parcours[0] }} <em>{{ t.parcours[1] }}</em></h2>
+      {% for e in d.experiences %}
+      <div class="poste">
+        <p class="quand">{{ e.periode }}, {{ e.entreprise }}</p>
+        <h3>{{ e.poste }}</h3>
+        <ul>{% for r in e.realisations %}<li>{{ r }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cote">
+      <section>
+        <h2>{{ t.competences }}</h2>
+        {% for c in d.competences %}<div><h3>{{ c.categorie }}</h3><p class="doux">{{ c['items'] | map(attribute='nom') | join(', ') }}</p></div>{% endfor %}
+      </section>
+      <section>
+        <h2>{{ t.formation }}</h2>
+        {% for f in d.formation[:3] %}<div><h3>{{ f.diplome }}</h3><p class="doux">{{ f.ecole }}, {{ f.annees }}</p></div>{% endfor %}
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>{{ t.projets[0] }} <em>{{ t.projets[1] }}</em></h2>
+  <div class="grille grandes">
+    {% for p in vedettes %}<div><img src="{{ p.image }}" alt=""><h3>{{ p.nom }}</h3><p class="doux">{{ p.texte }}.</p><p>{{ p.technos }}</p>{{ lien(p.url) }}</div>{% endfor %}
+  </div>
+</div>
+
+<div class="page">
+  <h2>{{ t.autres[0] }} <em>{{ t.autres[1] }}</em></h2>
+  <div class="grille petites">
+    {% for p in autres %}<div><img src="{{ p.image }}" alt=""><h3>{{ p.nom }}</h3><p class="doux">{{ p.texte }}</p>{{ lien(p.url) }}</div>{% endfor %}
+  </div>
+  <div class="anciens">
+    <h2>{{ t.avant[0] }} <em>{{ t.avant[1] }}</em></h2>
+    <ul class="doux">{% for x in d.experiences_anterieures %}<li>{{ x }}</li>{% endfor %}</ul>
+  </div>
+  <div class="contact">
+    <h2>{{ t.contact[0] }} <em>{{ t.contact[1] }}</em></h2>
+    <ul>
+      <li><a href="mailto:{{ d.identite.email2 }}">{{ d.identite.email2 }}</a></li>
+      <li><a href="tel:{{ d.identite.telephone | replace(' ', '') }}">{{ d.identite.telephone }}</a></li>
+      <li><a href="{{ d.identite.portfolio }}">{{ d.identite.portfolio | domaine }}</a></li>
+      <li><a href="{{ d.identite.blog }}">{{ d.identite.blog | domaine }}</a></li>
+      <li><a href="{{ d.identite.github }}">github.com/jhouedanou</a></li>
+      <li><a href="https://www.linkedin.com/in/jlhouedanou/">linkedin.com/in/jlhouedanou</a></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

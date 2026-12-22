@@ -18,7 +18,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', lire))
     </nav>
     <span class="actions">
       <a :href="whatsapp" target="_blank" rel="noopener" class="direct etiquette">WhatsApp</a>
-      <NuxtLink :to="{ path: '/', hash: '#contact' }" class="appel etiquette">{{ t('Parlons de ton projet', 'Let’s talk') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#contact' }" class="appel etiquette">{{ t('Parlons de votre projet', 'Let’s talk') }}</NuxtLink>
     </span>
   </header>
 </template>

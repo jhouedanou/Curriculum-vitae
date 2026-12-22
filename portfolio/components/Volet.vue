@@ -50,13 +50,13 @@ onBeforeUnmount(() => { veille?.disconnect(); if (minuterie) clearInterval(minut
   <figure ref="boite" class="volet" data-voyage-groupe @mouseenter="survol = true" @mouseleave="survol = false" @focusin="survol = true" @focusout="survol = false">
     <div class="cadre">
       <span class="points" aria-hidden="true"><i /><i /><i /></span>
-      <NuxtLink :to="'/projets/' + vues[actuel].slug" class="vue" tabindex="-1" data-curseur="voir" data-voyage @click="partir">
+      <NuxtLink :to="'/projets/' + vues[actuel].slug + '/'" class="vue" tabindex="-1" data-curseur="voir" data-voyage @click="partir">
         <img :src="vues[actuel].image" :alt="vues[actuel].alt" width="800" height="470">
         <img v-if="suivante !== -1" :key="suivante" class="monte" :src="vues[suivante].image" alt="" width="800" height="470">
       </NuxtLink>
     </div>
     <figcaption>
-      <NuxtLink :to="'/projets/' + vues[actuel].slug" class="nom" @click="partir">{{ vues[actuel].titre }}</NuxtLink>
+      <NuxtLink :to="'/projets/' + vues[actuel].slug + '/'" class="nom" @click="partir">{{ vues[actuel].titre }}</NuxtLink>
       <button v-if="!calme" type="button" class="pause" :aria-pressed="pause" @click="pause = !pause">{{ pause ? t('Lecture', 'Play') : t('Pause', 'Pause') }}</button>
     </figcaption>
   </figure>
