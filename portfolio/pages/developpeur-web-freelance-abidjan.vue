@@ -39,18 +39,18 @@ const realisations = enAvant.slice(0, 6)
 const resume = (p: (typeof tous)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
 
 const inclus = computed(() => [
-  [t('Adresse de test', 'Test address'), t('Vous suivez l’avancement en ligne et vous donnez votre avis avant la mise en ligne.', 'You follow progress online and give feedback before launch.')],
-  [t('Site rapide sur téléphone', 'Fast on phones'), t('Pensé d’abord pour le téléphone, là où vos clients vous cherchent.', 'Designed for phones first, where your customers look for you.')],
-  [t('Référencement de base', 'SEO basics'), t('Titres, descriptions, données structurées et sitemap pour être trouvé sur Google à Abidjan.', 'Titles, descriptions, structured data and sitemap to be found on Google in Abidjan.')],
-  [t('Contact direct', 'Direct contact'), t('Boutons WhatsApp et appel, formulaire de contact protégé contre le spam.', 'WhatsApp and call buttons, a contact form protected against spam.')],
-  [t('Prise en main', 'Hand-over'), t('Un accès au back-office et une explication pour modifier vos textes et vos images.', 'Back office access and a walkthrough to update your texts and images.')],
-  [t('Mise en ligne', 'Launch'), t('Votre site publié sur votre nom de domaine, vérifié sur téléphone et ordinateur.', 'Your site published on your domain name, checked on phone and computer.')],
+  [t('Une adresse de test', 'A test address'), t('Vous ouvrez le site pendant que je le construis, et vous me dites ce qui ne va pas.', 'You open the site while I build it, and you tell me what is wrong.')],
+  [t('Un site qui marche au téléphone', 'A site that works on phones'), t('Je commence par l’écran du téléphone, puis j’adapte à l’ordinateur.', 'I start with the phone screen, then adapt it to the computer.')],
+  [t('Les bases du référencement', 'SEO basics'), t('Je remplis les titres, les descriptions, les données structurées et le sitemap que Google lit.', 'I fill in the titles, descriptions, structured data and sitemap that Google reads.')],
+  [t('WhatsApp et appel', 'WhatsApp and calls'), t('Vos clients vous écrivent ou vous appellent d’un bouton. Le formulaire bloque le spam.', 'Your customers message or call you with one button. The form blocks spam.')],
+  [t('Un accès pour vos équipes', 'Access for your team'), t('Vous changez vos textes et vos images vous-même. Je vous montre comment faire.', 'You change your texts and images yourself. I show you how.')],
+  [t('La mise en ligne', 'The launch'), t('Je publie le site sur votre nom de domaine et je le vérifie sur téléphone et sur ordinateur.', 'I publish the site on your domain name and check it on phone and computer.')],
 ])
 
 const raisons = computed(() => [
-  [t('Sur place, à Abidjan', 'On site, in Abidjan'), t('Même fuseau horaire, rendez-vous possibles, échanges sur WhatsApp. Pas d’intermédiaire entre vous et la personne qui code.', 'Same time zone, meetings possible, chats on WhatsApp. No middleman between you and the person who codes.')],
-  [t('Des projets en production', 'Projects in production'), t('Sites, applications et jeux pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne.', 'Websites, apps and games for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live.')],
-  [t('Du design au serveur', 'From design to server'), t('Une seule personne pour la maquette, le développement, la mise en ligne et la maintenance, avec plusieurs années d’expérience.', 'One person for the mockup, the build, the launch and the maintenance, with several years of experience.')],
+  [t('Je suis à Abidjan', 'I am in Abidjan'), t('On peut se voir, s’appeler ou s’écrire sur WhatsApp. Vous parlez directement à celui qui fait votre site.', 'We can meet, call or message on WhatsApp. You talk directly to the person making your site.')],
+  [t('Vous pouvez voir mon travail', 'You can see my work'), t('J’ai fait des sites, des applications et des jeux pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom et FeexPay. Les liens sont plus bas.', 'I have made websites, apps and games for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom and FeexPay. The links are below.')],
+  [t('Une seule personne du début à la fin', 'One person from start to finish'), t('Je dessine, je code et je mets en ligne. Je fais ce métier depuis plusieurs années.', 'I design, code and launch. I have been doing this job for several years.')],
 ])
 
 const formules = computed(() => [
@@ -64,11 +64,11 @@ const ecrire = (texte: string) => 'https://wa.me/' + numero + '?text=' + encodeU
   `Hello Jean Luc, I saw your “Hire a freelance developer in Abidjan” page. I would like ${texte}.`))
 
 const etapes = computed(() => [
-  [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan : vos objectifs, vos délais, votre budget.', 'On WhatsApp, on a video call or over coffee in Abidjan: your goals, timing and budget.')],
-  [t('Devis', 'Quote'), t('Un devis clair, puis la maquette des écrans à valider si vous la choisissez.', 'A clear quote, then the screen mockup to approve if you choose it.')],
-  [t('Développement', 'Build'), t('Vous suivez l’avancement sur une adresse de test, étape par étape.', 'You follow progress on a test address, step by step.')],
-  [t('Mise en ligne', 'Launch'), t('Publication sur votre nom de domaine, bases du référencement, puis prise en main.', 'Published on your domain name, SEO basics, then a hand-over.')],
-  [t('Suivi, en option', 'Follow-up, optional'), t('Une maintenance au mois, et de nouvelles pages quand vous en avez besoin.', 'Monthly maintenance, and new pages when you need them.')],
+  [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan. Vous me dites ce qu’il vous faut, pour quand et avec quel budget.', 'On WhatsApp, by video call or over coffee in Abidjan. You tell me what you need, by when and with what budget.')],
+  [t('Je vous envoie un devis', 'I send you a quote'), t('Si vous prenez la maquette, je dessine ensuite les écrans et vous les validez.', 'If you take the mockup, I then draw the screens and you approve them.')],
+  [t('Je code', 'I code'), t('Vous suivez le travail sur l’adresse de test et vous me faites vos remarques.', 'You follow the work on the test address and send me your comments.')],
+  [t('Je mets en ligne', 'I launch it'), t('Le site passe sur votre nom de domaine, avec les bases du référencement. Je vous montre comment le modifier.', 'The site moves to your domain name, with the SEO basics. I show you how to edit it.')],
+  [t('Suivi, en option', 'Follow-up, optional'), t('Je peux entretenir le site chaque mois, ou ajouter des pages quand vous en avez besoin.', 'I can maintain the site every month, or add pages when you need them.')],
 ])
 
 // Devis express : le message WhatsApp se prépare avec deux choix.
@@ -79,11 +79,11 @@ const choixDelai = ref(0)
 const lienDevis = computed(() => ecrire(`${types.value[choixType.value]}, ${delais.value[choixDelai.value]}`))
 
 const faq = computed(() => [
-  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}, jusqu’à 5 pages. Le prix final dépend du nombre de pages, des fonctions (comptes, paiement, deux langues) et des délais. Le devis est gratuit et sans engagement.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}, up to 5 pages. The final price depends on the number of pages, the features (accounts, payment, two languages) and the timing. The quote is free and with no commitment.`)],
-  [t('Travaillez-vous seulement à Abidjan ?', 'Do you only work in Abidjan?'), t('Je suis basé à Abidjan, mais je travaille aussi à distance : des clients en Côte d’Ivoire, en RD Congo, en Afrique du Sud et en France.', 'I am based in Abidjan, but I also work remotely: clients in Côte d’Ivoire, DR Congo, South Africa and France.')],
-  [t('Avec quelles technologies travaillez-vous ?', 'Which technologies do you use?'), t('Vue, Nuxt, Laravel et PHP pour les sites et applications, WordPress quand il convient, Figma pour les maquettes, Docker et Linux pour l’hébergement.', 'Vue, Nuxt, Laravel and PHP for websites and apps, WordPress when it fits, Figma for mockups, Docker and Linux for hosting.')],
-  [t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), t('Chaque site est livré avec les bases du référencement : titres, descriptions, données structurées, sitemap et pages rapides sur téléphone.', 'Every site ships with SEO basics: titles, descriptions, structured data, sitemap and fast pages on phones.')],
-  [t('Pouvez-vous reprendre un site existant ?', 'Can you take over an existing site?'), t('Oui : refonte, corrections, ajout de pages ou maintenance d’un site déjà en ligne.', 'Yes: redesign, fixes, new pages or maintenance of a site already online.')],
+  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}, jusqu’à 5 pages. Le prix monte avec le nombre de pages et les fonctions : comptes, paiement, deuxième langue. Le devis est gratuit et ne vous engage pas.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}, up to 5 pages. The price goes up with the number of pages and the features: accounts, payment, second language. The quote is free and does not commit you.`)],
+  [t('Travaillez-vous seulement à Abidjan ?', 'Do you only work in Abidjan?'), t('Non. J’habite Abidjan, mais j’ai aussi des clients en RD Congo, en Afrique du Sud et en France. On travaille alors à distance.', 'No. I live in Abidjan, but I also have clients in DR Congo, South Africa and France. We then work remotely.')],
+  [t('Avec quelles technologies travaillez-vous ?', 'Which technologies do you use?'), t('Vue, Nuxt, Laravel et PHP le plus souvent. WordPress quand il suffit. Figma pour les maquettes, Docker et Linux pour les serveurs.', 'Vue, Nuxt, Laravel and PHP most of the time. WordPress when it is enough. Figma for mockups, Docker and Linux for servers.')],
+  [t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), t('Je mets en place les bases : titres, descriptions, données structurées, sitemap et version téléphone. Je ne promets pas une place précise : elle dépend aussi de vos concurrents et de vos textes.', 'I set up the basics: titles, descriptions, structured data, sitemap and a phone version. I do not promise a specific position: it also depends on your competitors and your texts.')],
+  [t('Pouvez-vous reprendre un site existant ?', 'Can you take over an existing site?'), t('Oui. Je peux corriger des erreurs, ajouter des pages, refaire le site ou l’entretenir chaque mois.', 'Yes. I can fix errors, add pages, rebuild the site or maintain it every month.')],
   [t('Comment vous contacter ?', 'How do I reach you?'), t(`Sur WhatsApp ou par téléphone au ${affiche}, ou avec le formulaire en bas de cette page.`, `On WhatsApp or by phone at ${affiche}, or with the form at the bottom of this page.`)],
 ])
 
@@ -118,7 +118,7 @@ useHead({
     <header class="tete enveloppe">
       <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</span></nav>
       <h1 class="titre geant">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>
-      <p class="chapeau">{{ t('Je crée des sites web, des applications web et mobiles pour les entreprises d’Abidjan et de Côte d’Ivoire : de la maquette à la mise en ligne, puis le suivi.', 'I build websites, web and mobile apps for companies in Abidjan and Côte d’Ivoire: from mockup to launch, then follow-up.') }}</p>
+      <p class="chapeau">{{ t('Je crée des sites et des applications web pour les entreprises d’Abidjan et de Côte d’Ivoire. Voici comment je travaille, ce qui est inclus et ce que ça coûte.', 'I build websites and web apps for companies in Abidjan and Côte d’Ivoire. Here is how I work, what is included and what it costs.') }}</p>
       <div class="actions">
         <a class="bouton plein" :href="ecrire(t('un devis pour mon projet', 'a quote for my project'))" target="_blank" rel="noopener">{{ t('Demander un devis sur WhatsApp', 'Get a quote on WhatsApp') }}</a>
         <a class="bouton vide" href="#realisations">{{ t('Voir les réalisations', 'See the work') }}</a>
@@ -137,7 +137,7 @@ useHead({
 
     <section class="section enveloppe" aria-labelledby="pourquoi">
       <p class="etiquette repere">{{ t('Pourquoi moi', 'Why me') }}</p>
-      <h2 id="pourquoi" class="titre grand">{{ t('Un développeur', 'A developer') }} <em>{{ t('près de vous.', 'close to you.') }}</em></h2>
+      <h2 id="pourquoi" class="titre grand">{{ t('Vous parlez à la personne', 'You talk to the person') }} <em>{{ t('qui code.', 'who codes.') }}</em></h2>
       <ol class="raisons">
         <li v-for="([nom, texte], i) in raisons" :key="nom"><span class="numero titre" aria-hidden="true">0{{ i + 1 }}</span><div><h3 class="titre">{{ nom }}</h3><p>{{ texte }}</p></div></li>
       </ol>
@@ -145,8 +145,8 @@ useHead({
 
     <section class="section enveloppe" aria-labelledby="formules">
       <p class="etiquette repere">{{ t('Formules', 'Packages') }}</p>
-      <h2 id="formules" class="titre grand">{{ t('Un devis clair,', 'A clear quote,') }} <em>{{ t('selon votre projet.', 'for your project.') }}</em></h2>
-      <p class="intro">{{ t('Chaque projet est chiffré après un premier échange : nombre de pages, fonctions et délais. Le devis est gratuit et sans engagement.', 'Each project is priced after a first chat: pages, features and timing. The quote is free and with no commitment.') }}</p>
+      <h2 id="formules" class="titre grand">{{ t('Ce que vous pouvez', 'What you can') }} <em>{{ t('me demander.', 'ask me for.') }}</em></h2>
+      <p class="intro">{{ t('On parle d’abord de votre projet. Je compte ensuite les pages et les fonctions, et je vous envoie un devis gratuit, sans engagement.', 'We talk about your project first. Then I count the pages and features, and send you a free quote, with no commitment.') }}</p>
       <div class="grille quatre">
         <article v-for="f in formules" :key="f.nom" class="formule">
           <h3 class="titre">{{ f.nom }}</h3>

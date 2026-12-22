@@ -14,10 +14,10 @@ const copier = async (e: Event) => {
 <template>
   <footer id="contact" ref="racine" class="contact enveloppe">
     <p class="etiquette repere">Contact</p>
-    <h2 class="titre enorme" data-parallaxe=".06">{{ t('On construit quelque chose', 'Shall we build something') }} <em>{{ t('ensemble ?', 'together?') }}</em></h2>
+    <h2 class="titre enorme" data-parallaxe=".06">{{ t('Vous avez', 'Do you have') }} <em>{{ t('un projet ?', 'a project?') }}</em></h2>
     <div class="deux">
       <div>
-        <p class="texte">{{ t('Un site, une application, une refonte ? Raconte-moi. Je travaille en freelance depuis Abidjan, sur place ou à distance, et je réponds vite, avec des mots simples et des pistes concrètes.', 'A website, an app, a rebuild? Tell me. I work freelance from Abidjan, on site or remotely, and I answer quickly, with plain words and concrete ideas.') }}</p>
+        <p class="texte">{{ t('Dites-moi ce qu’il vous faut : un site, une application, une refonte. Je vous réponds avec des questions précises, puis un devis.', 'Tell me what you need: a website, an app, a redesign. I reply with specific questions, then a quote.') }}</p>
         <p class="ligne-courriel">
           <a class="courriel" href="mailto:jhouedanou@gmail.com" data-curseur="lien">jhouedanou@gmail.com <span aria-hidden="true">↗</span></a>
           <button type="button" class="etiquette copier" :class="{ fait: copie }" data-adresse="jhouedanou@gmail.com" @click="copier"><span aria-live="polite">{{ copie ? t('Copié', 'Copied') : t('Copier', 'Copy') }}</span></button>

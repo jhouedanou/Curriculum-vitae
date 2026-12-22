@@ -56,23 +56,30 @@ const versFormulaire = () => {
   })
 }
 
+// Bouton d'une carte de tarif : règle le calculateur sur ce choix, puis y descend.
+const choisir = (c: 'site' | 'surMesure' | 'maintenance') => {
+  if (c === 'maintenance') maintenance.value = true; else type.value = c
+  const { $lenis } = useNuxtApp()
+  if ($lenis) $lenis.scrollTo('#devis', { offset: -90 }); else document.getElementById('devis')?.scrollIntoView()
+}
+
 // Textes de la page (repris du brouillon « Relire ta page Création de site web »).
 const cartes = computed(() => [
-  { nom: t('Site web et refonte', 'Website and redesign'), prix: t('dès ', 'from ') + fcfa(TARIFS.site), note: t('jusqu’à 5 pages', 'up to 5 pages'), texte: t('Un site vitrine clair et rapide, ou la refonte de votre site actuel sans perdre son référencement.', 'A clear, fast showcase site, or a redesign of your current site without losing its search ranking.') },
-  { nom: t('Sur mesure et maquette', 'Custom build and mockup'), prix: t('dès ', 'from ') + fcfa(TARIFS.surMesure), note: t('maquette comprise, jusqu’à 5 pages', 'mockup included, up to 5 pages'), texte: t('Vous voyez la maquette avant le code, puis je développe un site pensé pour votre activité.', 'You see the mockup before the code, then I build a site designed around your business.') },
-  { nom: 'Maintenance', prix: fcfa(TARIFS.maintenance) + t('/mois', '/month'), note: t('suivi mensuel', 'monthly follow-up'), texte: t('Mises à jour, sécurité et sauvegardes après la mise en ligne.', 'Updates, security and backups after launch.') },
+  { nom: t('Site web et refonte', 'Website and redesign'), choix: 'site' as const, prix: t('dès ', 'from ') + fcfa(TARIFS.site), note: t('jusqu’à 5 pages', 'up to 5 pages'), texte: t('Quelques pages pour présenter votre entreprise, ou votre site actuel refait.', 'A few pages to present your company, or your current site rebuilt.') },
+  { nom: t('Sur mesure et maquette', 'Custom build and mockup'), choix: 'surMesure' as const, prix: t('dès ', 'from ') + fcfa(TARIFS.surMesure), note: t('maquette comprise, jusqu’à 5 pages', 'mockup included, up to 5 pages'), texte: t('Je dessine d’abord la maquette, vous la validez, puis je code.', 'I draw the mockup first, you approve it, then I code.') },
+  { nom: 'Maintenance', choix: 'maintenance' as const, prix: fcfa(TARIFS.maintenance) + t('/mois', '/month'), note: t('suivi mensuel', 'monthly follow-up'), texte: t('Je m’occupe de l’hébergement, des mises à jour, des sauvegardes et de la sécurité.', 'I take care of hosting, updates, backups and security.') },
 ])
 const faits = computed(() => [
-  { nom: t('Site vitrine', 'Showcase site'), texte: t('quelques pages pour présenter votre activité, vos services et vos contacts.', 'a few pages to present your business, your services and how to reach you.') },
-  { nom: t('Site d’entreprise', 'Company website'), texte: t('plus de pages, un espace actualités ou blog, et un back-office pour vos équipes.', 'more pages, a news or blog section, and a back office for your teams.') },
-  { nom: t('Refonte', 'Redesign'), texte: t('reprise d’un site existant, plus moderne et plus rapide, sans perdre son référencement.', 'an existing site made more modern and faster, without losing its search ranking.') },
-  { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('mises à jour, sauvegardes et sécurité après la mise en ligne.', 'updates, backups and security after launch.') },
+  { nom: t('Site vitrine', 'Showcase site'), texte: t('quelques pages qui disent qui vous êtes, ce que vous vendez et comment vous joindre.', 'a few pages that say who you are, what you sell and how to reach you.') },
+  { nom: t('Site d’entreprise', 'Company website'), texte: t('plus de pages, un blog ou des actualités, et un accès pour que vos équipes publient elles-mêmes.', 'more pages, a blog or news, and access so your team can publish on its own.') },
+  { nom: t('Refonte', 'Redesign'), texte: t('je refais votre site actuel, plus moderne et plus rapide, sans perdre son référencement.', 'I rebuild your current site, more modern and faster, without losing its search ranking.') },
+  { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('je garde le site en ligne, à jour et sauvegardé.', 'I keep the site online, up to date and backed up.') },
 ])
 const faq = computed(() => [
-  { q: t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), r: t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}. Le prix final dépend du nombre de pages et des fonctions : le calculateur ci-dessus donne une première idée, et je vous envoie un devis gratuit après un premier échange.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}. The final price depends on the number of pages and features: the calculator above gives a first idea, and I send you a free quote after a first conversation.`) },
-  { q: t('Est-ce que je pourrai modifier mon site moi-même ?', 'Can I update my site myself?'), r: t('Oui, vous recevez un accès au back-office et une prise en main pour mettre à jour vos textes et images.', 'Yes, you get access to the back office and a walkthrough to update your texts and images.') },
-  { q: t('Vous occupez-vous de l’hébergement et du nom de domaine ?', 'Do you handle hosting and the domain name?'), r: t(`Oui, je peux réserver le nom de domaine (.ci ou .com), héberger le site et assurer la maintenance, à ${fcfa(TARIFS.maintenance)} par mois.`, `Yes, I can register the domain name (.ci or .com), host the site and maintain it, for ${fcfa(TARIFS.maintenance)} per month.`) },
-  { q: t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), r: t('Chaque site est livré avec les bases du référencement : titres, descriptions, données structurées, sitemap et version mobile.', 'Every site ships with SEO basics: titles, descriptions, structured data, sitemap and a mobile version.') },
+  { q: t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), r: t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}. Le prix monte avec le nombre de pages et les fonctions. Le calculateur ci-dessus vous donne une idée, et je vous envoie un devis gratuit quand on en a parlé.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}. The price goes up with the number of pages and the features. The calculator above gives you an idea, and I send you a free quote once we have talked.`) },
+  { q: t('Est-ce que je pourrai modifier mon site moi-même ?', 'Can I update my site myself?'), r: t('Oui. Vous changez les textes et les images vous-même, et je vous montre comment faire.', 'Yes. You change the texts and images yourself, and I show you how.') },
+  { q: t('Vous occupez-vous de l’hébergement et du nom de domaine ?', 'Do you handle hosting and the domain name?'), r: t(`Oui. Je peux réserver le nom de domaine (.ci ou .com). La maintenance, hébergement compris, coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Yes. I can register the domain name (.ci or .com). Maintenance, hosting included, costs ${fcfa(TARIFS.maintenance)} per month.`) },
+  { q: t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), r: t('Je mets en place les bases : titres, descriptions, données structurées, sitemap et version téléphone. Je ne promets pas une place précise : elle dépend aussi de vos concurrents et de vos textes.', 'I set up the basics: titles, descriptions, structured data, sitemap and a phone version. I do not promise a specific position: it also depends on your competitors and your texts.') },
 ])
 
 const titre = 'Création de site web à Abidjan : tarifs et devis | Jean Luc Houédanou'
@@ -116,8 +123,8 @@ useHead({
       <NuxtLink to="/" class="etiquette retour">← {{ t('Accueil', 'Home') }}</NuxtLink>
       <p class="etiquette repere">{{ t('Création de site web', 'Website creation') }}</p>
       <h1 class="titre grand">{{ t('Création de site web à Abidjan :', 'Website creation in Abidjan:') }} <em>{{ t('tarifs et devis.', 'pricing and quote.') }}</em></h1>
-      <p class="intro">{{ t('Vous cherchez quelqu’un pour créer le site de votre entreprise à Abidjan ? Je suis Jean-Luc Houédanou, développeur web freelance depuis plusieurs années. Je conçois des sites rapides, faciles à mettre à jour et pensés pour être trouvés sur Google.', 'Looking for someone to build your company website in Abidjan? I am Jean-Luc Houédanou, a freelance web developer for several years. I build fast sites that are easy to update and designed to be found on Google.') }}</p>
-      <p class="intro">{{ t('Vous avez un seul interlocuteur du premier échange à la mise en ligne, puis pour l’hébergement et la maintenance si vous le souhaitez.', 'You have one point of contact from the first conversation to launch, then for hosting and maintenance if you wish.') }}</p>
+      <p class="intro">{{ t('Je suis Jean Luc Houédanou, développeur web freelance depuis plusieurs années. Je crée des sites pour les entreprises d’Abidjan. Les prix sont juste en dessous, avec un calculateur pour estimer le vôtre.', 'I am Jean Luc Houédanou, a freelance web developer for several years. I build websites for companies in Abidjan. The prices are just below, with a calculator to estimate yours.') }}</p>
+      <p class="intro">{{ t('Vous parlez avec moi du premier message à la mise en ligne. Après, je peux aussi héberger le site et l’entretenir.', 'You talk to me from the first message to launch. After that, I can also host and maintain the site.') }}</p>
     </header>
 
     <section class="enveloppe bloc" aria-labelledby="faits-titre">
@@ -129,13 +136,14 @@ useHead({
 
     <section id="tarifs" class="enveloppe bloc" aria-labelledby="tarifs-titre">
       <p class="etiquette repere">{{ t('Tarifs', 'Pricing') }}</p>
-      <h2 id="tarifs-titre" class="titre moyen">{{ t('Des prix clairs,', 'Clear prices,') }} <em>{{ t('dès le départ.', 'from the start.') }}</em></h2>
+      <h2 id="tarifs-titre" class="titre moyen">{{ t('Combien coûte', 'What your site') }} <em>{{ t('votre site.', 'costs.') }}</em></h2>
       <div class="cartes">
         <article v-for="c in cartes" :key="c.nom" class="carte">
           <h3 class="titre">{{ c.nom }}</h3>
           <p class="prix">{{ c.prix }}</p>
           <p class="etiquette note">{{ c.note }}</p>
           <p class="texte">{{ c.texte }}</p>
+          <button type="button" class="bouton plein" @click="choisir(c.choix)">{{ t('Calculer mon devis', 'Calculate my quote') }}</button>
         </article>
       </div>
     </section>
@@ -213,11 +221,13 @@ useHead({
 .faits strong { color: var(--clair); font-weight: 700; }
 
 .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
-.carte { display: grid; gap: 10px; align-content: start; padding: clamp(24px, 2.6vw, 36px); border-radius: 16px; background: var(--papier); }
+.carte { display: flex; flex-direction: column; gap: 10px; padding: clamp(24px, 2.6vw, 36px); border-radius: 16px; background: var(--papier); }
 .carte h3 { font-size: clamp(24px, 2vw, 32px); }
 .prix { font: 700 clamp(26px, 2.4vw, 38px)/1.1 var(--texte); color: var(--cuivre-clair); }
 .note { color: var(--doux); }
 .carte .texte { color: var(--doux); margin-top: 6px; }
+.carte .bouton { align-self: flex-start; margin-top: auto; border: 0; font: 700 16px/1.2 var(--texte); cursor: pointer; }
+.carte .texte { margin-bottom: 14px; }
 
 .calcul { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
 .choix { display: grid; gap: 28px; }

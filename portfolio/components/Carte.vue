@@ -37,8 +37,8 @@ onBeforeUnmount(() => mm?.revert())
   <section id="carte" ref="section" class="section enveloppe carte">
     <div class="texte">
       <p class="etiquette repere">{{ t('Depuis Abidjan', 'From Abidjan') }}</p>
-      <h2 class="titre grand">{{ t('Basé à Abidjan,', 'Based in Abidjan,') }} <em>{{ t('en ligne partout.', 'live everywhere.') }}</em></h2>
-      <p class="intro">{{ t('Des clients en Côte d’Ivoire, en Afrique centrale, en Afrique du Sud et en France. Le travail se fait à distance, sur WhatsApp et en visio, avec des livraisons en ligne à chaque étape.', 'Clients in Côte d’Ivoire, Central Africa, South Africa and France. The work happens remotely, on WhatsApp and video calls, with online deliveries at every step.') }}</p>
+      <h2 class="titre grand">{{ t('À Abidjan,', 'In Abidjan,') }} <em>{{ t('avec des clients ailleurs aussi.', 'with clients elsewhere too.') }}</em></h2>
+      <p class="intro">{{ t('J’ai des clients en Côte d’Ivoire, en Afrique centrale, en Afrique du Sud et en France. On échange sur WhatsApp ou en visio, et vous voyez le site avancer sur une adresse de test.', 'I have clients in Côte d’Ivoire, Central Africa, South Africa and France. We talk on WhatsApp or by video call, and you watch the site progress on a test address.') }}</p>
       <ul class="pays">
         <li v-for="c in pays" :key="c.id">
           <span class="nom">{{ c.nomAffiche }}</span>

@@ -89,8 +89,8 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
       <div class="tete-galerie enveloppe">
         <div>
           <p class="etiquette repere">{{ t('Projets choisis', 'Selected work') }}</p>
-          <h2 class="titre grand">{{ t('Des projets qui vivent en', 'Projects that live in') }} <em>production.</em></h2>
-          <p class="intro">{{ t('Sites, applications et jeux développés pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom ou FeexPay. Chaque projet est en ligne : ouvrez-le pour voir le site.', 'Websites, apps and games built for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom or FeexPay. Every project is live: open it to see the site.') }}</p>
+          <h2 class="titre grand">{{ t('Des projets que vous pouvez', 'Projects you can') }} <em>{{ t('visiter.', 'visit.') }}</em></h2>
+          <p class="intro">{{ t('J’ai travaillé pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom et FeexPay. Ouvrez un projet, le lien du site est dedans.', 'I have worked for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom and FeexPay. Open a project, the link to the site is inside.') }}</p>
         </div>
         <div class="commandes">
           <span class="etiquette compte" aria-live="polite">{{ actuel + 1 }} {{ t('sur', 'of') }} {{ vedettes.length }}</span>

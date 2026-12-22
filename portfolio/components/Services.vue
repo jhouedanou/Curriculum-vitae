@@ -5,10 +5,10 @@
 // Le texte est dans le HTML dès le départ, quelle que soit la mise en page.
 const { t } = useLangue()
 const services = computed(() => [
-  { nom: t('Sites et applications web', 'Websites and web apps'), texte: t('Sites d’entreprise et applications métier (RH, CRM terrain, plateformes par abonnement), avec Vue, Nuxt, Laravel et PHP. Du prototype à la mise en ligne.', 'Company websites and business apps (HR, field CRM, subscription platforms), with Vue, Nuxt, Laravel and PHP. From prototype to launch.'), outils: 'Vue · Nuxt · Laravel · Supabase' },
-  { nom: t('Applications mobiles et jeux de marque', 'Mobile apps and branded games'), texte: t('Applications installables (Dinor, TimeoRH), jeux et quiz pour les salons et les campagnes de CIPREL, Soboa ou Azito Energie.', 'Installable apps (Dinor, TimeoRH), games and quizzes for the trade shows and campaigns of CIPREL, Soboa or Azito Energie.'), outils: 'Flutter · PWA · Nuxt · JavaScript' },
-  { nom: t('Design d’interface (UI/UX)', 'Interface design (UI/UX)'), texte: t('Maquettes Figma et design systems, puis intégration fidèle au pixel près. Vous voyez le site avant qu’il soit codé.', 'Figma mockups and design systems, then pixel-faithful integration. You see the site before it is coded.'), outils: 'Figma · Adobe XD · UI/UX' },
-  { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('Mise en ligne, déploiement continu, sécurité et suivi des serveurs Linux, aussi après la livraison.', 'Launch, continuous deployment, security and Linux server monitoring, after delivery too.'), outils: 'Docker · GitLab CI/CD · Linux' },
+  { nom: t('Sites et applications web', 'Websites and web apps'), texte: t('Je fais des sites d’entreprise et des outils de travail : gestion RH, CRM pour les commerciaux, plateforme par abonnement. J’utilise surtout Vue, Nuxt et Laravel.', 'I build company websites and work tools: HR management, a CRM for sales teams, a subscription platform. I mostly use Vue, Nuxt and Laravel.'), outils: 'Vue · Nuxt · Laravel · Supabase' },
+  { nom: t('Applications mobiles et jeux de marque', 'Mobile apps and branded games'), texte: t('J’ai fait les applications Dinor et TimeoRH, et des jeux et des quiz pour CIPREL, Soboa et Azito Energie, sur leurs stands ou pendant leurs campagnes.', 'I made the Dinor and TimeoRH apps, and games and quizzes for CIPREL, Soboa and Azito Energie, at their booths or during their campaigns.'), outils: 'Flutter · PWA · Nuxt · JavaScript' },
+  { nom: t('Design d’interface (UI/UX)', 'Interface design (UI/UX)'), texte: t('Je dessine les écrans sur Figma. Vous les corrigez avant que je commence à coder.', 'I draw the screens in Figma. You correct them before I start coding.'), outils: 'Figma · Adobe XD · UI/UX' },
+  { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('Je mets le site en ligne et je peux m’occuper du serveur ensuite : mises à jour, sauvegardes, sécurité.', 'I put the site online and can look after the server afterwards: updates, backups, security.'), outils: 'Docker · GitLab CI/CD · Linux' },
 ])
 const n = 4
 const PAS = 45          // degrés entre deux cartes sur l'hélice
@@ -76,7 +76,8 @@ onBeforeUnmount(() => mm?.revert())
       <div class="tete">
         <div>
           <p class="etiquette repere">{{ t('Services de développement web', 'Web development services') }}</p>
-          <h2 class="titre grand">{{ t('Du premier pixel au dernier', 'From first pixel to last') }} <em>{{ t('serveur.', 'server.') }}</em></h2>
+          <h2 class="titre grand">{{ t('Ce que je peux faire', 'What I can do') }} <em>{{ t('pour vous.', 'for you.') }}</em></h2>
+          <NuxtLink to="/creation-site-web/" class="voir-tarifs">{{ t('Voir les tarifs', 'See the prices') }}</NuxtLink>
         </div>
         <div v-if="spirale" class="commandes">
           <span class="etiquette compte" aria-live="polite">{{ actuel + 1 }} / {{ n }}</span>
@@ -99,16 +100,18 @@ onBeforeUnmount(() => mm?.revert())
         </div>
       </div>
     </div>
-    <p class="enveloppe suite"><NuxtLink to="/creation-site-web/" class="etiquette tarifs">{{ t('Tarifs et calculateur de devis', 'Pricing and quote calculator') }} →</NuxtLink><NuxtLink to="/developpeur-web-freelance-abidjan/" class="etiquette tarifs">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} →</NuxtLink></p>
+    <p class="enveloppe suite"><NuxtLink to="/developpeur-web-freelance-abidjan/" class="etiquette second">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} →</NuxtLink></p>
   </section>
 </template>
 
 <style scoped>
 .services { padding-block: clamp(72px, 10vw, 160px); }
-.suite { display: flex; flex-wrap: wrap; gap: 0 28px; position: relative; z-index: 2; margin-top: clamp(24px, 3vw, 40px); }
-.tarifs { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); }
-.tarifs:hover { color: var(--clair); }
-.grand { font-size: clamp(38px, 5.4vw, 92px); max-width: 13ch; text-wrap: balance; margin-bottom: clamp(32px, 5vw, 72px); }
+.suite { position: relative; z-index: 2; margin-top: clamp(24px, 3vw, 40px); }
+.second { display: inline-flex; align-items: center; min-height: 44px; color: var(--cuivre-clair); }
+.second:hover { color: var(--clair); }
+.voir-tarifs { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); font-weight: 700; margin-bottom: clamp(32px, 5vw, 72px); transition: background .25s; }
+.voir-tarifs:hover { background: var(--cuivre-clair); }
+.grand { font-size: clamp(38px, 5.4vw, 92px); max-width: 16ch; text-wrap: balance; margin-bottom: clamp(20px, 2vw, 28px); }
 .tete { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
 .helice { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2.4vw, 32px); }
 .service { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 2.6vw, 36px); border-radius: 16px; background: var(--papier); }
@@ -126,7 +129,7 @@ onBeforeUnmount(() => mm?.revert())
 /* Spirale (ordinateur) : l'hélice tourne autour d'un axe vertical, chaque carte est posée à 45° et 150 px de la précédente. */
 .spirale { padding-block: 0; }
 .spirale .scene { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--etat) + 76px) 104px; overflow: hidden; }
-.spirale .grand, .spirale .commandes { margin-bottom: 0; }
+.spirale .voir-tarifs, .spirale .commandes { margin-bottom: 0; }
 .spirale .espace { flex: 1; min-height: 420px; perspective: 1600px; display: grid; place-items: center; }
 .spirale .helice { position: relative; display: block; width: min(460px, 36vw); height: 340px; transform-style: preserve-3d; }
 .spirale .service { position: absolute; inset: 0; backface-visibility: hidden;
