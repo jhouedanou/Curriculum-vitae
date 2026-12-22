@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useLangue()
 const { affiche, tel, whatsapp } = useContact()
+const cv = useCv()
 // Un clic sur « Copier » met l'adresse dans le presse-papiers et le dit pendant 2 s.
 const racine = ref<HTMLElement | null>(null)
 useDefilement(racine)
@@ -23,6 +24,7 @@ const copier = async (e: Event) => {
           <button type="button" class="etiquette copier" :class="{ fait: copie }" data-adresse="jhouedanou@gmail.com" @click="copier"><span aria-live="polite">{{ copie ? t('Copié', 'Copied') : t('Copier', 'Copy') }}</span></button>
         </p>
         <p class="etiquette tel"><a :href="tel">{{ affiche }}</a><a :href="whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a></p>
+        <p class="etiquette cv"><span>{{ t('Télécharger mon CV (PDF)', 'Download my résumé (PDF)') }}</span><a v-for="c in cv" :key="c.adresse" class="copier" :href="c.adresse" download>{{ c.nom }}</a></p>
       </div>
       <Formulaire />
     </div>
@@ -61,12 +63,16 @@ const copier = async (e: Event) => {
 .tel a:hover { color: var(--clair); }
 @media (max-width: 900px) { .deux { grid-template-columns: 1fr; } }
 .courriel { display: inline-flex; align-items: center; min-height: 44px; gap: 14px; margin-top: 28px; font: 300 clamp(20px, 2.2vw, 34px)/1.1 var(--titre); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
+.cv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 18px; color: var(--doux); }
+.cv span { width: 100%; }
 .ligne-courriel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }
 .ligne-courriel .courriel { margin-top: 0; }
 .courriel span { transition: translate .2s; }
 .courriel:hover span { translate: 3px -3px; }
 .copier { min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(243, 238, 229, .1); color: var(--doux); transition: background .25s, color .25s, scale .15s; }
 .copier:hover { color: var(--clair); }
+.cv .copier { display: inline-flex; align-items: center; color: var(--clair); }
+.cv .copier:hover { background: rgba(243, 238, 229, .18); }
 .copier.fait { background: var(--cuivre-clair); color: var(--nuit); }
 .pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: clamp(72px, 10vw, 160px); padding-top: 20px; border-top: 1px solid var(--trait); color: var(--doux); }
 .liens { display: flex; flex-wrap: wrap; gap: 0 24px; }

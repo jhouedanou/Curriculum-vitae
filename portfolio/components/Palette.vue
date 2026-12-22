@@ -13,6 +13,7 @@ let avant: HTMLElement | null = null
 interface Commande { nom: string; aide: string; faire: () => void }
 
 const contact = useContact()
+const cv = useCv()
 const commandes = computed<Commande[]>(() => [
   { nom: t('Projets', 'Work'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#projets' }) },
   { nom: 'Services', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#services' }) },
@@ -22,7 +23,7 @@ const commandes = computed<Commande[]>(() => [
   { nom: copie.value ? t('Adresse copiée', 'Address copied') : t('Copier mon e-mail', 'Copy my email'), aide: 'jhouedanou@gmail.com', faire: copier },
   { nom: t('Écrire sur WhatsApp', 'Message on WhatsApp'), aide: contact.affiche, faire: () => window.open(contact.whatsapp.value, '_blank', 'noopener') },
   { nom: t('Appeler', 'Call'), aide: contact.affiche, faire: () => { window.location.href = contact.tel } },
-  { nom: t('Télécharger le CV', 'Download résumé'), aide: 'PDF', faire: () => { window.location.href = '/' + (t('fr', 'en') === 'fr' ? 'CV_Jean_Luc_Houedanou_FR.pdf' : 'CV_Jean_Luc_Houedanou_EN.pdf') } },   // les CV sont à la racine du site
+  ...cv.value.map(c => ({ nom: t('Télécharger : ', 'Download: ') + c.nom, aide: 'PDF', faire: () => { window.location.href = c.adresse } })),
   { nom: 'GitHub', aide: t('Lien', 'Link'), faire: () => window.open('https://github.com/jhouedanou', '_blank', 'noopener') },
   ...projets.map(p => ({ nom: p.title, aide: t('Projet', 'Project'), faire: () => navigateTo('/projets/' + p.slug + '/') })),
 ])
