@@ -44,7 +44,7 @@ const inclus = computed(() => [
   [t('Référencement de base', 'SEO basics'), t('Titres, descriptions, données structurées et sitemap pour être trouvé sur Google à Abidjan.', 'Titles, descriptions, structured data and sitemap to be found on Google in Abidjan.')],
   [t('Contact direct', 'Direct contact'), t('Boutons WhatsApp et appel, formulaire de contact protégé contre le spam.', 'WhatsApp and call buttons, a contact form protected against spam.')],
   [t('Prise en main', 'Hand-over'), t('Un accès au back-office et une explication pour modifier vos textes et vos images.', 'Back office access and a walkthrough to update your texts and images.')],
-  [t('Mise en ligne et suivi', 'Launch and follow-up'), t('Nom de domaine, hébergement, sécurité et mises à jour après la livraison.', 'Domain name, hosting, security and updates after delivery.')],
+  [t('Mise en ligne', 'Launch'), t('Votre site publié sur votre nom de domaine, vérifié sur téléphone et ordinateur.', 'Your site published on your domain name, checked on phone and computer.')],
 ])
 
 const raisons = computed(() => [
@@ -67,8 +67,8 @@ const etapes = computed(() => [
   [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan : vos objectifs, vos délais, votre budget.', 'On WhatsApp, on a video call or over coffee in Abidjan: your goals, timing and budget.')],
   [t('Devis', 'Quote'), t('Un devis clair, puis la maquette des écrans à valider si vous la choisissez.', 'A clear quote, then the screen mockup to approve if you choose it.')],
   [t('Développement', 'Build'), t('Vous suivez l’avancement sur une adresse de test, étape par étape.', 'You follow progress on a test address, step by step.')],
-  [t('Mise en ligne', 'Launch'), t('Nom de domaine, hébergement, référencement, puis prise en main.', 'Domain name, hosting, SEO, then a hand-over.')],
-  [t('Suivi', 'Follow-up'), t('Corrections, mises à jour et nouvelles pages quand vous en avez besoin.', 'Fixes, updates and new pages when you need them.')],
+  [t('Mise en ligne', 'Launch'), t('Publication sur votre nom de domaine, bases du référencement, puis prise en main.', 'Published on your domain name, SEO basics, then a hand-over.')],
+  [t('Suivi, en option', 'Follow-up, optional'), t('Une maintenance au mois, et de nouvelles pages quand vous en avez besoin.', 'Monthly maintenance, and new pages when you need them.')],
 ])
 
 // Devis express : le message WhatsApp se prépare avec deux choix.
@@ -132,7 +132,7 @@ useHead({
       <ul class="grille trois">
         <li v-for="[nom, texte] in inclus" :key="nom" class="bloc"><h3 class="titre">{{ nom }}</h3><p>{{ texte }}</p></li>
       </ul>
-      <p class="intro options">{{ t(`En option : une maquette Figma (${fcfa(TARIFS.maquette)}, comprise dans le site sur mesure) et une langue en plus (${fcfa(TARIFS.langue)}).`, `Optional: a Figma mockup (${fcfa(TARIFS.maquette)}, included in the custom build) and an extra language (${fcfa(TARIFS.langue)}).`) }}</p>
+      <p class="intro options">{{ t(`En option : une maquette Figma (${fcfa(TARIFS.maquette)}, comprise dans le site sur mesure) et une langue en plus (${fcfa(TARIFS.langue)}). Après la livraison, la maintenance (hébergement, sécurité, mises à jour et sauvegardes) coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Optional: a Figma mockup (${fcfa(TARIFS.maquette)}, included in the custom build) and an extra language (${fcfa(TARIFS.langue)}). After delivery, maintenance (hosting, security, updates and backups) costs ${fcfa(TARIFS.maintenance)} per month.`) }}</p>
     </section>
 
     <section class="section enveloppe" aria-labelledby="pourquoi">
