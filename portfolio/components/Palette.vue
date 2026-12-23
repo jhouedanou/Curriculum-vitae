@@ -3,7 +3,8 @@
 import { projets } from '~/data/projets'
 
 const ouverte = usePalette()
-const { t, basculer } = useLangue()
+const { t, langue, accueil } = useLangue()
+const choisir = useChoixLangue()
 const recherche = ref('')
 const choix = ref(0)
 const champ = ref<HTMLInputElement | null>(null)
@@ -15,11 +16,11 @@ interface Commande { nom: string; aide: string; faire: () => void }
 const contact = useContact()
 const cv = useCv()
 const commandes = computed<Commande[]>(() => [
-  { nom: t('Projets', 'Work'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#projets' }) },
-  { nom: 'Services', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#services' }) },
-  { nom: t('Tarifs et devis', 'Pricing and quote'), aide: 'Page', faire: () => navigateTo('/creation-site-web/') },
-  { nom: 'Contact', aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: '/', hash: '#contact' }) },
-  { nom: t('Passer en anglais', 'Switch to French'), aide: t('Langue', 'Language'), faire: basculer },
+  { nom: t('Projets', 'Work'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: accueil.value, hash: '#projets' }) },
+  { nom: t('Services', 'Services'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: accueil.value, hash: '#services' }) },
+  { nom: t('Tarifs et devis', 'Pricing and quote'), aide: t('Page', 'Page'), faire: () => navigateTo('/creation-site-web/') },
+  { nom: t('Contact', 'Contact'), aide: t('Rubrique', 'Section'), faire: () => navigateTo({ path: accueil.value, hash: '#contact' }) },
+  ...LANGUES.filter(l => l.code !== langue.value).map(l => ({ nom: l.nom, aide: t('Langue', 'Language'), faire: () => { choisir(l.code) } })),
   { nom: copie.value ? t('Adresse copiée', 'Address copied') : t('Copier mon e-mail', 'Copy my email'), aide: 'jhouedanou@gmail.com', faire: copier },
   { nom: t('Écrire sur WhatsApp', 'Message on WhatsApp'), aide: contact.affiche, faire: () => window.open(contact.whatsapp.value, '_blank', 'noopener') },
   { nom: t('Appeler', 'Call'), aide: contact.affiche, faire: () => { window.location.href = contact.tel } },
@@ -30,7 +31,7 @@ const commandes = computed<Commande[]>(() => [
 const sansAccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const resultats = computed(() => {
   const q = sansAccent(recherche.value.trim())
-  return (q ? commandes.value.filter(c => sansAccent(c.nom + ' ' + c.aide).includes(q)) : commandes.value).slice(0, 9)
+  return (q ? commandes.value.filter(c => sansAccent(c.nom + ' ' + c.aide).includes(q)) : commandes.value).slice(0, 11)
 })
 watch(recherche, () => { choix.value = 0 })
 

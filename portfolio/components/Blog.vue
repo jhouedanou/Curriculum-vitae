@@ -5,14 +5,15 @@
 // Défilement natif (doigt, molette de côté), glisser à la souris, flèches et compteur. Rien ne bouge seul.
 import articles from '~/data/blog.json'
 
-const { t, langue } = useLangue()
+const { t, infos } = useLangue()
 const piste = ref<HTMLElement | null>(null)
 const racine = ref<HTMLElement | null>(null)
 useDefilement(racine)
 const actuel = ref(0)
 const n = articles.length
 
-const date = (d: string) => new Date(d).toLocaleDateString(langue.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const DATES = { fr: 'fr-FR', en: 'en-GB', zh: 'zh-CN', yue: 'zh-HK' }
+const date = (d: string) => new Date(d).toLocaleDateString(DATES[infos.value.code], { day: 'numeric', month: 'long', year: 'numeric' })
 const deux = (v: number) => String(v).padStart(2, '0')
 
 const surDefilement = () => {
@@ -63,7 +64,7 @@ useHead({
   <section id="blog" ref="racine" class="section blog" :aria-label="t('Derniers articles du blog', 'Latest blog posts')">
     <div class="tete enveloppe">
       <div>
-        <p class="etiquette repere">Blog</p>
+        <p class="etiquette repere">{{ t('Blog', 'Blog') }}</p>
         <h2 class="titre grand">{{ t('J’écris aussi,', 'I also write,') }} <em>{{ t('depuis Abidjan.', 'from Abidjan.') }}</em></h2>
       </div>
       <div class="commandes">

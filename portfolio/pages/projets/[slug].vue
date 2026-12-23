@@ -5,7 +5,7 @@ import { captures, ordonner } from '~/data/cas'
 
 const projets = ordonner(tous)
 const route = useRoute()
-const { t, langue } = useLangue()
+const { t, tp, accueil, chinois } = useLangue()
 const base = useRuntimeConfig().app.baseURL
 const { alt } = useReferencement()
 
@@ -18,13 +18,13 @@ const grandes = captures(p.slug)
 const nette = grandes.length > 0
 const images = (nette ? grandes : (p.image ? [p.image] : [])).map(i => base + i)
 const imageSuivant = (captures(suivant.slug)[0] || suivant.image)
-const lire = (fr?: string, anglais?: string) => (langue.value === 'en' && anglais ? anglais : fr) || ''
+const point = computed(() => (chinois.value ? '。' : '.'))
 const domaine = p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')
 
 const blocs = computed(() => [
-  { titre: t('Le projet', 'The project'), texte: lire(p.fullDescription, p.fullDescriptionEn) || lire(p.description, p.descriptionEn) },
-  { titre: t('Le défi', 'The challenge'), texte: lire(p.challenges, p.challengesEn) },
-  { titre: t('Le résultat', 'The outcome'), texte: lire(p.results, p.resultsEn) },
+  { titre: t('Le projet', 'The project'), texte: tp(p, 'fullDescription') || tp(p, 'description') },
+  { titre: t('Le défi', 'The challenge'), texte: tp(p, 'challenges') },
+  { titre: t('Le résultat', 'The outcome'), texte: tp(p, 'results') },
 ].filter(b => b.texte))
 
 // Mouvements liés au défilement : barre de lecture, première capture qui s'élargit, seconde qui s'ouvre.
@@ -74,8 +74,8 @@ useHead({
       <!-- Le titre à gauche ; à droite, la capture dans une fenêtre de navigateur (le motif de la forme 3D de l'accueil). -->
       <div class="cas-haut">
         <div>
-          <NuxtLink :to="{ path: '/', hash: '#projets' }" class="etiquette retour">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
-          <p class="etiquette repere">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ lire(p.role, p.roleEn) }}</p>
+          <NuxtLink :to="{ path: accueil, hash: '#projets' }" class="etiquette retour">← {{ t('Tous les projets', 'All projects') }}</NuxtLink>
+          <p class="etiquette repere">{{ String(rang + 1).padStart(2, '0') }} / {{ projets.length }} · {{ tp(p, 'role') }}</p>
           <h1 class="titre cas-titre">{{ p.title }}</h1>
         </div>
         <figure v-if="images[0]" ref="premiere" class="fenetre">
@@ -84,9 +84,9 @@ useHead({
         </figure>
       </div>
       <div class="cas-meta">
-        <p class="chapeau">{{ lire(p.description, p.descriptionEn) }}.</p>
+        <p class="chapeau">{{ tp(p, 'description') }}{{ point }}</p>
         <dl class="fiche">
-          <div><dt class="etiquette">{{ t('Rôle', 'Role') }}</dt><dd>{{ lire(p.role, p.roleEn) }}</dd></div>
+          <div><dt class="etiquette">{{ t('Rôle', 'Role') }}</dt><dd>{{ tp(p, 'role') }}</dd></div>
           <div><dt class="etiquette">{{ t('Technologies', 'Stack') }}</dt><dd>{{ p.technologies.join(', ') }}</dd></div>
           <div v-if="!p.horsLigne"><dt class="etiquette">{{ t('En ligne', 'Live') }}</dt><dd><a :href="p.url" target="_blank" rel="noopener" class="lien">{{ domaine }} ↗</a></dd></div>
         </dl>
@@ -96,7 +96,7 @@ useHead({
     <section class="cas-recit enveloppe">
       <article v-for="(b, i) in blocs" :key="b.titre" class="cas-bloc">
         <h2 class="etiquette"><span>{{ String(i + 1).padStart(2, '0') }}</span>{{ b.titre }}</h2>
-        <p>{{ b.texte }}{{ /[.!?]$/.test(b.texte) ? '' : '.' }}</p>
+        <p>{{ b.texte }}{{ /[.!?。]$/.test(b.texte) ? '' : point }}</p>
       </article>
       <a v-if="!p.horsLigne" :href="p.url" target="_blank" rel="noopener" class="etiquette visiter cas-bloc">{{ t('Visiter le site', 'Visit the site') }} <span aria-hidden="true">↗</span></a>
     </section>

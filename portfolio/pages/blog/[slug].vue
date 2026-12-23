@@ -73,7 +73,7 @@ useHead({
 </script>
 
 <template>
-  <main class="billet-page">
+  <main lang="fr" class="billet-page">
     <article>
       <header class="tete enveloppe">
         <nav aria-label="Fil d’Ariane" class="ariane etiquette">

@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import type { Langue } from '~/composables/useLangue'
 // Barre d'état : heure d'Abidjan en direct, disponibilité, langue.
-const { t, langue, basculer } = useLangue()
+const { t, langue } = useLangue()
+const choisir = useChoixLangue()
+const surChoix = (e: Event) => choisir((e.target as HTMLSelectElement).value as Langue)
 const palette = usePalette()
 const mac = ref(false)
 const tactile = ref(false)   // sur écran tactile, la palette sert de menu
@@ -16,15 +19,15 @@ onBeforeUnmount(() => clearInterval(minuterie))
 <template>
   <div class="etat etiquette">
     <span class="etat-gauche">
-      <span>Abidjan <b>{{ heure }}</b> GMT</span>
+      <span>{{ t('Abidjan', 'Abidjan') }} <b>{{ heure }}</b> GMT</span>
       <span class="dispo"><i aria-hidden="true" />{{ t('Disponible pour des missions freelance', 'Available for freelance work') }}</span>
     </span>
     <span class="etat-droite">
       <span class="cache-mobile">5.36° N, 4.01° O</span>
-      <button type="button" class="etiquette touche" :title="t('Ouvrir la palette de commandes', 'Open the command palette')" @click="palette = true">{{ tactile ? 'Menu' : (mac ? '⌘K' : 'Ctrl K') }}</button>
-      <button type="button" class="etiquette langues" :class="langue" :title="t('Passer en anglais', 'Switch to French')" @click="basculer">
-        <b :class="{ actif: langue === 'fr' }">FR</b> / <b :class="{ actif: langue === 'en' }">EN</b>
-      </button>
+      <button type="button" class="etiquette touche" :title="t('Ouvrir la palette de commandes', 'Open the command palette')" @click="palette = true">{{ tactile ? t('Menu', 'Menu') : (mac ? '⌘K' : 'Ctrl K') }}</button>
+      <select class="etiquette langues" :value="langue" :aria-label="t('Choisir la langue', 'Choose the language')" @change="surChoix">
+        <option v-for="l in LANGUES" :key="l.code" :value="l.code" :lang="l.html">{{ l.nom }}</option>
+      </select>
     </span>
   </div>
 </template>
@@ -33,12 +36,8 @@ onBeforeUnmount(() => clearInterval(minuterie))
 .etat { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--etat); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: var(--bord); color: var(--doux); background: color-mix(in srgb, var(--nuit) 78%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--trait); }
 .etat-gauche, .etat-droite { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 32px); white-space: nowrap; }
 b { font-weight: 700; color: var(--clair); }
-button b { color: var(--doux); }
-button b.actif { color: var(--cuivre-clair); }
-button b { transition: color .25s; }
-/* Un trait glisse sous la langue active. */
-.langues::before { content: ""; position: absolute; left: 0; bottom: -3px; width: 1.25em; height: 1px; background: var(--cuivre-clair); transition: translate .25s; }
-.langues.en::before { translate: 2.05em 0; }
+.langues { height: 44px; margin-block: -5px; padding: 0 2px; border: 0; background: transparent; color: var(--cuivre-clair); font-weight: 700; cursor: pointer; }
+.langues option { background: var(--papier); color: var(--clair); font-weight: 400; }
 .touche { padding: 3px 8px; border: 1px solid var(--trait); border-radius: 5px; color: var(--clair); }
 .touche:hover { border-color: var(--cuivre); }
 .dispo { display: inline-flex; align-items: center; gap: 8px; }

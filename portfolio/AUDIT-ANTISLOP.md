@@ -74,3 +74,10 @@ Sur téléphone, le LCP devient l'image du volet. La carte est chargée à part 
 Le LCP reste haut. C'est le grand titre : il attend la police Fraunces (environ 70 Ko) et le JavaScript (Three.js, GSAP). Piste suivante : précharger Fraunces, ou charger la 3D plus tard.
 
 Ajout des sept familles d'effets (relais, transitions de pages, parallaxe, curseur, micro-interactions), sans la 3D (`?sans3d`), trois mesures : performance 61 à 62, LCP 8,9 à 9,0 s, TBT 120 à 140 ms, Speed Index 5,0 s, CLS 0,004. Le TBT monte d'environ 80 ms par rapport à la mesure précédente et reste sous 200 ms.
+
+## Versions chinoises
+
+- Le choix de langue est une liste déroulante du navigateur : quatre langues, cible de 44 px de haut, utilisable au clavier.
+- Titres sans italique ni lettres serrées, coupés entre deux groupes de mots. Polices du système : une police chinoise à télécharger pèse plusieurs Mo.
+- Les fichiers de traduction se chargent seulement quand le visiteur choisit une de ces langues.
+- La phrase de contact dit que je réponds en français ou en anglais. Le message WhatsApp chinois est suivi de sa version française.

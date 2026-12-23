@@ -1,5 +1,26 @@
 [
  {
+  "titre": "Personnalité tech de l’année 2026 ? Jensen Huang, désolé Claude",
+  "lien": "https://houedanou.com/fr/20261224-personnalite-tech-2026-jensen-huang",
+  "resume": "Ma personnalité tech de l’année 2026 est Jensen Huang, malgré ses affaires. Ce qu’Omarchy m’a appris, et ceux qui créent de la tech en Afrique.",
+  "date": "2026-12-24T18:00:00.000Z",
+  "image": "https://houedanou.com/images/articles/veste-cuir-poteau-jensen-huang.webp"
+ },
+ {
+  "titre": "Mon année 2026 en 71 billets",
+  "lien": "https://houedanou.com/fr/20261222-retrospective-2026-wrapped-vue-mastery-en-panne",
+  "resume": "Vue Mastery est en panne, moins d’un mois après mon billet sur sa promotion. J’en profite pour faire le bilan 2026 du blog, avec 71 billets et un retournement de veste.",
+  "date": "2026-12-22T20:00:00.000Z",
+  "image": "https://houedanou.com/images/articles/retrospective-2026-couverture.webp"
+ },
+ {
+  "titre": "Vélocité de l’Akai MPK Mini : mes réglages pour taper fort",
+  "lien": "https://houedanou.com/fr/20261222-akai-mpk-mini-reglages-velocite",
+  "resume": "Vélocité de l’Akai MPK Mini MK3 : le mode caché de Full Level, les valeurs v1 à v4 que je recommande et ce qu’elles coûtent en nuances.",
+  "date": "2026-12-22T11:50:00.000Z",
+  "image": "https://houedanou.com/images/articles/akai-mpk-mini-mk3-bureau.webp"
+ },
+ {
   "titre": "Claude Duet : j’ai trouvé plus maniaque et mieux organisé que moi",
   "lien": "https://houedanou.com/fr/20261221-claude-duet-plus-organise-que-moi",
   "resume": "Claude Duet en pratique : brief du matin, tâches, relances à valider. Le retour d’un développeur à Abidjan sur un assistant plus organisé que lui.",
@@ -33,26 +54,5 @@
   "resume": "Avengers: Doomsday a la pire note de la saga chez les critiques. Je viens de le voir, je l’ai trouvé meilleur que L’Ère d’Ultron, et je n’ai qu’un reproche.",
   "date": "2026-12-19T18:00:00.000Z",
   "image": "https://houedanou.com/images/articles/avengers-doomsday-salle-popcorn.webp"
- },
- {
-  "titre": "Shopmeaway Ivoire, mon avis après 13 jours de retard (et pourquoi je reviens à Cart’In)",
-  "lien": "https://houedanou.com/fr/20261219-shopmeaway-ivoire-avis-retard-livraison-cartin",
-  "resume": "Mon avis sur Shopmeaway Ivoire : une commande de 33 120 FCFA promise entre le 3 et le 6 décembre, livrée seulement le 19, un suivi bloqué. Je ne le recommande pas et je reviens à Cart’In.",
-  "date": "2026-12-19T13:00:00.000Z",
-  "image": "https://houedanou.com/images/articles/shopmeaway-suivi-en-cours-de-transit.webp"
- },
- {
-  "titre": "Vérifier le cache LiteSpeed : le piège de curl -I",
-  "lien": "https://houedanou.com/fr/20261212-verifier-cache-litespeed-x-litespeed-cache-head",
-  "resume": "Vérifier le cache LiteSpeed avec l’en-tête x-litespeed-cache : ce que veulent dire hit et miss, et pourquoi curl -I peut afficher miss alors que la page est en cache.",
-  "date": "2026-12-12T15:00:00.000Z",
-  "image": "https://houedanou.com/images/articles/pexels-serveur-disques-1148820.webp"
- },
- {
-  "titre": "Cloudflare n’a pas été piraté, des bitcoiners étaient juste vexés",
-  "lien": "https://houedanou.com/fr/20261209-faux-piratage-cloudflare-rumeur-bitcoin",
-  "resume": "Un ingénieur introuvable, cinq « code red » sortis de nulle part et une panne d’Apple mise sur le dos de Cloudflare. D’où vient la rumeur du piratage, et pourquoi elle m’énerve.",
-  "date": "2026-12-09T20:30:00.000Z",
-  "image": "https://houedanou.com/images/articles/pexels-karolina-grabowska-5980888.webp"
  }
 ]
