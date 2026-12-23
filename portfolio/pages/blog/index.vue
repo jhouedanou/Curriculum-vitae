@@ -8,7 +8,7 @@ import externes from '~/data/blog.json'
 const SITE = 'https://portfolio.houedanou.com/'
 const ADRESSE = SITE + 'blog/'
 const { langue } = useLangue()
-const date = (d: string) => new Date(d).toLocaleDateString(langue.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const date = (d: string) => new Date(d).toLocaleDateString(langue.value === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Abidjan' })
 const minutes = (m: number) => Math.max(1, Math.round(m / 220))
 const titre = 'Blog : conseils pour votre site web en Côte d’Ivoire | Jean Luc Houédanou'
 const description = 'Conseils pour votre site web en Côte d’Ivoire, par Jean Luc Houédanou, développeur à Abidjan : création de site web, prix, hébergement, SEO et applications web pour les entreprises de Côte d’Ivoire.'

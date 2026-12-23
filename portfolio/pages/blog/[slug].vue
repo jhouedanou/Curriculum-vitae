@@ -15,7 +15,7 @@ const b = (await charger()).default
 
 const ADRESSE = SITE + 'blog/' + b.slug + '/'
 const image = b.image ? (b.image.startsWith('http') ? b.image : SITE + b.image.replace(/^\//, '')) : SITE + 'partage.jpg'
-const date = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const date = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Abidjan' })
 const minutes = Math.max(1, Math.round(b.mots / 220))
 const majVisible = b.maj && b.maj.slice(0, 10) !== b.date.slice(0, 10)
 

@@ -8,17 +8,23 @@ const entrer = (_el: Element, fini: () => void) => {
   $ScrollTrigger.refresh()
 }
 
-// Langue : <html lang> suit le choix. Le choix gardé est repris au retour ; sur /zh/ et /yue/, l'adresse décide et devient le choix gardé.
+// Langue : <html lang> suit le choix. Au chargement, la langue vient de scripts-langue.ts (choix gardé, sinon navigateur) ; sur /zh/ et /yue/, l'adresse décide pour toute la visite.
 const { t, infos, regler } = useLangue()
 useHead({ htmlAttrs: { lang: () => infos.value.html } })
-onMounted(() => {
+const appliquer = async () => {
   const adresse = useRoute().path.match(/^\/(zh|yue)\/?$/)?.[1]
-  try {
-    if (adresse) return localStorage.setItem('langue', adresse)
-    const garde = localStorage.getItem('langue')
-    if (LANGUES.some(l => l.code === garde)) regler(garde as Langue)
-  } catch { /* stockage refusé : français */ }
-})
+  if (adresse) {
+    try { sessionStorage.setItem('langue', adresse) } catch { /* stockage refusé : la langue vaut pour cette page */ }
+    return
+  }
+  const l = (window as { __langue?: string }).__langue
+  if (LANGUES.some(x => x.code === l)) await regler(l as Langue).catch(() => {})
+  await nextTick()
+  document.documentElement.classList.remove('langue-attente')
+}
+// Une fois la page entière prête (elle se prépare après ce composant) : changer la langue avant créerait un écart
+// entre le HTML du build et la page affichée.
+if (import.meta.client) useNuxtApp().hooks.hookOnce('app:suspense:resolve', appliquer)
 </script>
 
 <template>
