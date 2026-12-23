@@ -9,7 +9,7 @@ import { captures, enAvant } from '~/data/cas'
 import { TARIFS, fcfa } from '~/data/tarifs'
 import articles from '~/data/blog.json'
 
-const { t, langue } = useLangue()
+const { t, tp, langue } = useLangue({ traduite: false })
 const { alt } = useReferencement()
 const { numero, affiche, tel } = useContact()
 const base = useRuntimeConfig().app.baseURL
@@ -36,7 +36,7 @@ const realisations = enAvant.slice(0, 6)
   .map(s => tous.find(p => p.slug === s))
   .filter((p): p is (typeof tous)[number] => !!p)
   .map(p => ({ ...p, capture: base + (captures(p.slug)[0] || p.image || '').replace(/^\//, '') }))
-const resume = (p: (typeof tous)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
+const resume = (p: (typeof tous)[number]) => tp(p, 'description')
 
 const inclus = computed(() => [
   [t('Une adresse de test', 'A test address'), t('Vous ouvrez le site pendant que je le construis, et vous me dites ce qui ne va pas.', 'You open the site while I build it, and you tell me what is wrong.')],
@@ -114,7 +114,7 @@ useHead({
 </script>
 
 <template>
-  <main ref="page" class="service">
+  <main :lang="langue === 'fr' ? 'fr' : 'en'" ref="page" class="service">
     <header class="tete enveloppe">
       <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</span></nav>
       <h1 class="titre geant">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>

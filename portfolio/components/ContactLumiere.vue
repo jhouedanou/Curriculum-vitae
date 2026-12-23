@@ -3,7 +3,7 @@
 // Essai d'après le template gratuit « Drop a Line » de Scrolltide, porté en Vue et mis aux couleurs du portfolio.
 import { Brume } from '~/lib/brume'
 
-const { t, langue } = useLangue()
+const { t, langue } = useLangue({ traduite: false })
 const COURRIEL = 'jhouedanou@gmail.com'
 const toile = ref<HTMLCanvasElement | null>(null)
 const panneau = ref<HTMLElement | null>(null)

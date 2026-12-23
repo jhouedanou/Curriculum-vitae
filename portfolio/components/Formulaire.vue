@@ -40,7 +40,7 @@ const envoyer = async (e: Event) => {
   <form class="formulaire" action="https://usebasin.com/f/92bbd2d1503a" method="POST" @submit.prevent="envoyer" @focusin="chargerRecaptcha">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label><span class="etiquette">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
-    <label><span class="etiquette">Email</span><input type="email" name="email" required autocomplete="email"></label>
+    <label><span class="etiquette">{{ t('Email', 'Email') }}</span><input type="email" name="email" required autocomplete="email"></label>
     <label class="large"><span class="etiquette">{{ t('Votre projet', 'Your project') }}</span><textarea v-model="message" name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">

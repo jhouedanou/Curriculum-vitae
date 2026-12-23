@@ -3,7 +3,7 @@
 // Les prix sont à un seul endroit : data/tarifs.ts.
 import { TARIFS, fcfa } from '~/data/tarifs'
 
-const { t } = useLangue()
+const { t, langue } = useLangue({ traduite: false })
 const { numero } = useContact()
 
 const SITE = 'https://portfolio.houedanou.com/'
@@ -118,7 +118,7 @@ useHead({
 </script>
 
 <template>
-  <main class="service-page">
+  <main :lang="langue === 'fr' ? 'fr' : 'en'" class="service-page">
     <header class="tete enveloppe">
       <NuxtLink to="/" class="etiquette retour">← {{ t('Accueil', 'Home') }}</NuxtLink>
       <p class="etiquette repere">{{ t('Création de site web', 'Website creation') }}</p>

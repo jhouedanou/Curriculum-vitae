@@ -43,7 +43,7 @@ useHead({
 </script>
 
 <template>
-  <main class="blog-page">
+  <main lang="fr" class="blog-page">
     <header class="tete enveloppe">
       <NuxtLink to="/" class="etiquette retour">← Accueil</NuxtLink>
       <p class="etiquette repere">Blog</p>
