@@ -20,7 +20,7 @@ const fichiers: Record<Chinoise, () => Promise<{ default: Traduction }>> = {
 }
 const chargees: Partial<Record<Langue, Traduction>> = {}
 
-// `traduite: false` : page sans version chinoise, tout son texte reste en anglais (pages de service).
+// `traduite: false` : page sans version chinoise, tout son texte reste en anglais (page d'essai).
 export const useLangue = ({ traduite = true } = {}) => {
   const langue = useState<Langue>('langue', () => 'fr')
   const infos = computed(() => LANGUES.find(l => l.code === langue.value)!)

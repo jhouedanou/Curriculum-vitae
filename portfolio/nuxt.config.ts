@@ -2,6 +2,7 @@
 import { cpSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import billets from './data/articles.json'
+import { scriptLangue } from './scripts-langue'
 
 const DEPOT = resolve(__dirname, '..')
 const SITE = 'https://portfolio.houedanou.com/'
@@ -59,6 +60,10 @@ export default defineNuxtConfig({
           { '@type': 'ProfessionalService', '@id': SITE + '#activite', name: 'Jean Luc Houédanou, développeur web freelance à Abidjan', url: SITE, image: SITE + 'partage.jpg', telephone: '+2250748348221', founder: { '@id': SITE + '#moi' }, address: { '@type': 'PostalAddress', addressLocality: 'Abidjan', addressCountry: 'CI' }, areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }], serviceType: ['Création de site web', 'Développement d’applications web', 'Design d’interface', 'Hébergement et maintenance'] },
         ] }),
       }, {
+        // Langue de départ : choix du visiteur, sinon son navigateur (scripts-langue.ts).
+        innerHTML: scriptLangue(process.env.NUXT_APP_BASE_URL || '/'),
+        tagPosition: 'head',
+      }, {
         // Exécuté avant l'affichage : ?sans3d coupe la forme 3D (tests de performance).
         innerHTML: "window.__sans3d=/[?&]sans3d/.test(location.search)",
         tagPosition: 'head',
@@ -71,6 +76,7 @@ export default defineNuxtConfig({
           + `if(/[?&]ouverture/.test(q)||(accueil&&!vu))document.documentElement.classList.add('ouv')}catch(e){}})()`,
         tagPosition: 'head',
       }],
+      style: [{ innerHTML: 'html.langue-attente body{visibility:hidden}' }],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: (process.env.NUXT_APP_BASE_URL || '/') + 'logo.svg' },
       ],

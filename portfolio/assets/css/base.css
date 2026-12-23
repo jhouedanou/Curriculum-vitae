@@ -38,9 +38,9 @@ html:lang(yue-Hant) { --titre: "Fraunces Variable", "Songti TC", "Noto Serif HK"
 .titre:is(:lang(zh-Hans), :lang(yue-Hant)) { letter-spacing: 0; line-height: 1.16; }
 .titre em:is(:lang(zh-Hans), :lang(yue-Hant)) { font-style: normal; }
 /* Grands titres : on coupe entre deux groupes de mots, jamais au milieu d'un mot. */
-h2.titre:is(:lang(zh-Hans), :lang(yue-Hant)) { max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+:is(h2, .service h1, .service-page h1).titre:is(:lang(zh-Hans), :lang(yue-Hant)) { max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 p.accroche-titre:is(:lang(zh-Hans), :lang(yue-Hant)) { max-width: 6.3em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
-:is(h2, p).titre em:is(:lang(zh-Hans), :lang(yue-Hant)) { display: inline-block; }
+:is(h1, h2, p).titre em:is(:lang(zh-Hans), :lang(yue-Hant)) { display: inline-block; }
 
 /* Micro-interactions : un petit retour à chaque survol, clic et changement d'état. Toutes durent moins de 300 ms. */
 a, button, summary { -webkit-tap-highlight-color: transparent; }

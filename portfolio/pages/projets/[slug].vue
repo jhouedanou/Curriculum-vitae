@@ -51,7 +51,7 @@ const ADRESSE = `${SITE}projets/${p.slug}/`
 const titre = `${p.title} : ${p.role} | Jean Luc Houédanou`
 const apercu = grandes[0] || p.image
 useHead({
-  title: titre,
+  title: () => t(titre, titre, `${p.title}：${tp(p, 'role')} | Jean Luc Houédanou`, `${p.title}：${tp(p, 'role')} | Jean Luc Houédanou`),
   meta: [
     { name: 'description', content: p.description },
     { property: 'og:title', content: titre },

@@ -13,7 +13,7 @@ const actuel = ref(0)
 const n = articles.length
 
 const DATES = { fr: 'fr-FR', en: 'en-GB', zh: 'zh-CN', yue: 'zh-HK' }
-const date = (d: string) => new Date(d).toLocaleDateString(DATES[infos.value.code], { day: 'numeric', month: 'long', year: 'numeric' })
+const date = (d: string) => new Date(d).toLocaleDateString(DATES[infos.value.code], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Abidjan' })
 const deux = (v: number) => String(v).padStart(2, '0')
 
 const surDefilement = () => {
