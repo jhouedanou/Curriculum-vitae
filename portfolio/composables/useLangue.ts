@@ -50,7 +50,11 @@ export const useLangue = ({ traduite = true } = {}) => {
   return { langue, infos, accueil, chinois, t, tp, regler }
 }
 
-// Choix fait par le visiteur : gardé pour sa prochaine visite. Sur l'accueil, l'adresse suit la langue.
+// Choix fait par le visiteur dans la liste des langues. Français et anglais : gardés pour ses prochaines visites.
+// Chinois : gardé pour cette visite seulement, pour que le site ne reste pas en chinois après un simple essai
+// (un navigateur en chinois l'ouvre de toute façon en chinois). Sur l'accueil, l'adresse suit la langue.
+// La clé « langue », utilisée avant, gardait aussi le chinois : elle n'est plus lue.
+const CLE_LANGUE = 'langue-choisie'
 export const useChoixLangue = () => {
   const { regler } = useLangue()
   const route = useRoute()
@@ -58,7 +62,11 @@ export const useChoixLangue = () => {
     const accueils = LANGUES.map(x => x.accueil)
     const ici = route.path.replace(/\/?$/, '/')
     await regler(l)
-    try { localStorage.setItem('langue', l) } catch { /* stockage refusé : la langue vaut pour cette visite */ }
+    try {
+      const chinoise = l === 'zh' || l === 'yue'
+      ;(chinoise ? localStorage : sessionStorage).removeItem(CLE_LANGUE)
+      ;(chinoise ? sessionStorage : localStorage).setItem(CLE_LANGUE, l)
+    } catch { /* stockage refusé : la langue vaut pour cette visite */ }
     const cible = LANGUES.find(x => x.code === l)!.accueil
     if (accueils.includes(ici) && ici !== cible) await navigateTo(cible)
   }

@@ -8,15 +8,11 @@ const entrer = (_el: Element, fini: () => void) => {
   $ScrollTrigger.refresh()
 }
 
-// Langue : <html lang> suit le choix. Au chargement, la langue vient de scripts-langue.ts (choix gardé, sinon navigateur) ; sur /zh/ et /yue/, l'adresse décide pour toute la visite.
+// Langue : <html lang> suit le choix. Au chargement, la langue vient de scripts-langue.ts (choix gardé, sinon navigateur) ; sur /zh/ et /yue/, l'adresse décide, sans rien garder.
 const { t, infos, regler } = useLangue()
 useHead({ htmlAttrs: { lang: () => infos.value.html } })
 const appliquer = async () => {
-  const adresse = useRoute().path.match(/^\/(zh|yue)\/?$/)?.[1]
-  if (adresse) {
-    try { sessionStorage.setItem('langue', adresse) } catch { /* stockage refusé : la langue vaut pour cette page */ }
-    return
-  }
+  if (/^\/(zh|yue)\/?$/.test(useRoute().path)) return
   const l = (window as { __langue?: string }).__langue
   if (LANGUES.some(x => x.code === l)) await regler(l as Langue).catch(() => {})
   await nextTick()
