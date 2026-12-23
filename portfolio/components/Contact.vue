@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, accueil } = useLangue()
+const { t, accueil, infos } = useLangue()
 const { affiche, tel, whatsapp } = useContact()
 const cv = useCv()
 // Un clic sur « Copier » met l'adresse dans le presse-papiers et le dit pendant 2 s.
@@ -13,7 +13,7 @@ const copier = async (e: Event) => {
 </script>
 
 <template>
-  <footer id="contact" ref="racine" class="contact enveloppe">
+  <footer id="contact" :lang="infos.html" ref="racine" class="contact enveloppe">
     <p class="etiquette repere">{{ t('Contact', 'Contact') }}</p>
     <h2 class="titre enorme" data-parallaxe=".06">{{ t('Vous avez', 'Do you have') }} <em>{{ t('un projet ?', 'a project?') }}</em></h2>
     <div class="deux">
