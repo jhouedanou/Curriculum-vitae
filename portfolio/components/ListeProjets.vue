@@ -9,11 +9,11 @@ import { ordonner, captures, enAvant } from '~/data/cas'
 const projets = ordonner(tous)
 const vedettes = projets.filter(p => enAvant.includes(p.slug))
 
-const { t, tp } = useLangue()
+const { t, langue } = useLangue()
 const { alt } = useReferencement()
 const base = useRuntimeConfig().app.baseURL
 const image = (p: (typeof projets)[number]) => captures(p.slug)[0] || p.image || null
-const texte = (p: (typeof projets)[number]) => tp(p, 'description')
+const texte = (p: (typeof projets)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
 
 const section = ref<HTMLElement | null>(null)
 const scene = ref<HTMLElement | null>(null)

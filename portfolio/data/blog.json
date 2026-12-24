@@ -1,5 +1,19 @@
 [
  {
+  "titre": "Des IA d’OpenAI se sont mariées, et je ne trouve pas ça mignon",
+  "lien": "https://houedanou.com/fr/20261224-mariage-ia-openai-pas-mignon",
+  "resume": "17 agents d’OpenAI devaient optimiser du code, ils ont organisé un mariage. Ce que ça dit de leur configuration, du neuralese et de Hugging Face.",
+  "date": "2026-12-24T20:00:00.000Z",
+  "image": "https://houedanou.com/images/articles/mariage-ia-ultron-ultimo-temoins.webp"
+ },
+ {
+  "titre": "xkcd Internet Friends, trente ans d’internet dans une BD",
+  "lien": "https://houedanou.com/fr/20261224-xkcd-internet-friends-peanut-butter-jelly-time",
+  "resume": "Internet Friends, le xkcd n° 3338, raconte trente ans d’internet, du modem aux IA. Une bonne capsule temporelle, avec Peanut Butter Jelly Time dedans.",
+  "date": "2026-12-24T19:00:00.000Z",
+  "image": "https://houedanou.com/images/articles/xkcd-internet-friends-debut.webp"
+ },
+ {
   "titre": "Personnalité tech de l’année 2026 ? Jensen Huang, désolé Claude",
   "lien": "https://houedanou.com/fr/20261224-personnalite-tech-2026-jensen-huang",
   "resume": "Ma personnalité tech de l’année 2026 est Jensen Huang, malgré ses affaires. Ce qu’Omarchy m’a appris, et ceux qui créent de la tech en Afrique.",
@@ -40,19 +54,5 @@
   "resume": "Après une séance d’Avengers: Doomsday gâchée à Abidjan, j’ai fait Zenitude, une extension Chrome qui masque les spoilers d’Avengers et de Secret Wars, et qui montre où regarder les Marvel en Afrique.",
   "date": "2026-12-19T22:00:00.000Z",
   "image": "https://houedanou.com/images/articles/zenitude-spoilers-masques.webp"
- },
- {
-  "titre": "Catho+, l’appli des catholiques d’Abidjan qui vont bien",
-  "lien": "https://houedanou.com/fr/20261219-catho-plus-application-archidiocese-abidjan-avis",
-  "resume": "Mon avis sur Catho+, l’application de l’Archidiocèse d’Abidjan : bien pensée pour les dons, mais pas pour les infos des paroisses ni pour être soutenu dans sa foi. Et les applis que je recommande à côté.",
-  "date": "2026-12-19T20:00:00.000Z",
-  "image": "https://houedanou.com/images/articles/pexels-eglise-tableau-annonces-2641998.webp"
- },
- {
-  "titre": "Avengers: Doomsday n’est pas la catastrophe qu’on vous vend",
-  "lien": "https://houedanou.com/fr/20261219-avengers-doomsday-critique-pas-catastrophe",
-  "resume": "Avengers: Doomsday a la pire note de la saga chez les critiques. Je viens de le voir, je l’ai trouvé meilleur que L’Ère d’Ultron, et je n’ai qu’un reproche.",
-  "date": "2026-12-19T18:00:00.000Z",
-  "image": "https://houedanou.com/images/articles/avengers-doomsday-salle-popcorn.webp"
  }
 ]

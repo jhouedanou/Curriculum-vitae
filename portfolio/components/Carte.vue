@@ -5,7 +5,7 @@
 import carte from '~/data/carte.json'
 import { projets } from '~/data/projets'
 
-const { t } = useLangue()
+const { t, langue } = useLangue()
 const section = ref<HTMLElement | null>(null)
 const svg = ref<SVGSVGElement | null>(null)
 let mm: gsap.MatchMedia | null = null
@@ -13,7 +13,7 @@ useDefilement(section)
 
 const pays = computed(() => carte.clients.map(c => ({
   ...c,
-  nomAffiche: t(c.nom[0], c.nom[1]),
+  nomAffiche: c.nom[langue.value === 'en' ? 1 : 0],
   liste: c.projets.map(s => projets.find(p => p.slug === s)).filter((p): p is (typeof projets)[number] => !!p),
 })))
 
@@ -54,7 +54,7 @@ onBeforeUnmount(() => mm?.revert())
       <path v-for="c in carte.clients.filter(c => c.arc)" :key="'a' + c.id" class="arc" pathLength="1" :d="c.arc" />
       <circle v-for="c in carte.clients.filter(c => c.arc)" :key="'v' + c.id" class="ville" :cx="c.x" :cy="c.y" r="7" />
       <circle class="abidjan" :cx="carte.abidjan[0]" :cy="carte.abidjan[1]" r="10" />
-      <text class="etiquette-carte" :x="carte.abidjan[0] - 18" :y="carte.abidjan[1] + 6" text-anchor="end">{{ t('Abidjan', 'Abidjan') }}</text>
+      <text class="etiquette-carte" :x="carte.abidjan[0] - 18" :y="carte.abidjan[1] + 6" text-anchor="end">Abidjan</text>
     </svg>
   </section>
 </template>

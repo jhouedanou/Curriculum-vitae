@@ -20,8 +20,6 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
     <h1 class="etiquette accroche-repere">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</h1>
     <p class="titre accroche-titre">
       <template v-if="langue === 'fr'">Je transforme des idées en produits <em>vivants.</em></template>
-      <template v-else-if="langue === 'zh'">我把想法变成<em>有生命力的</em>产品。</template>
-      <template v-else-if="langue === 'yue'">我將諗法變成<em>有生命力嘅</em>產品。</template>
       <template v-else>I turn ideas into <em>living</em> products.</template>
     </p>
     <div class="accroche-bas">

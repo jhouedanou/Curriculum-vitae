@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, accueil } = useLangue()
+const { t } = useLangue()
 const { whatsapp } = useContact()
 const cache = ref(false)
 let dernier = 0
@@ -10,15 +10,15 @@ onBeforeUnmount(() => window.removeEventListener('scroll', lire))
 
 <template>
   <header class="tete" :class="{ cache }">
-    <NuxtLink :to="accueil" class="marque" :title="t('Accueil', 'Home')"><Logo /><span>Jean Luc Houédanou</span></NuxtLink>
+    <NuxtLink to="/" class="marque" :title="t('Accueil', 'Home')"><Logo /><span>Jean Luc Houédanou</span></NuxtLink>
     <nav class="liens etiquette" :aria-label="t('Navigation principale', 'Main navigation')">
-      <NuxtLink :to="{ path: accueil, hash: '#projets' }">{{ t('Projets', 'Work') }}</NuxtLink>
-      <NuxtLink :to="{ path: accueil, hash: '#services' }">{{ t('Services', 'Services') }}</NuxtLink>
-      <NuxtLink :to="{ path: accueil, hash: '#contact' }">{{ t('Contact', 'Contact') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#projets' }">{{ t('Projets', 'Work') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#services' }">{{ t('Services', 'Services') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#contact' }">Contact</NuxtLink>
     </nav>
     <span class="actions">
       <a :href="whatsapp" target="_blank" rel="noopener" class="direct etiquette">WhatsApp</a>
-      <NuxtLink :to="{ path: accueil, hash: '#contact' }" class="appel etiquette">{{ t('Parlons de votre projet', 'Let’s talk') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#contact' }" class="appel etiquette">{{ t('Parlons de votre projet', 'Let’s talk') }}</NuxtLink>
     </span>
   </header>
 </template>

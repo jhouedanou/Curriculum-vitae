@@ -3,8 +3,7 @@
 // Les prix sont à un seul endroit : data/tarifs.ts.
 import { TARIFS, fcfa } from '~/data/tarifs'
 
-const { t, infos, accueil, chinois } = useLangue()
-const deuxPoints = computed(() => (chinois.value ? '：' : ' :'))
+const { t } = useLangue()
 const { numero } = useContact()
 
 const SITE = 'https://portfolio.houedanou.com/'
@@ -23,20 +22,17 @@ const borne = (v: number, max: number) => Math.max(0, Math.min(max, Math.round(N
 const pagesTotal = computed(() => PAGES_INCLUSES + borne(pagesEnPlus.value, 50))
 
 const lignes = computed(() => {
-  // `fr` : nom français de la ligne, pour la version française jointe aux messages en chinois.
-  const l: { nom: string, fr: string, montant: number }[] = []
-  const ajouter = (montant: number, fr: string, en: string, zh?: string, yue?: string) => l.push({ nom: t(fr, en, zh, yue), fr, montant })
-  if (type.value === 'site') ajouter(TARIFS.site, 'Site web ou refonte (5 pages)', 'Website or redesign (5 pages)')
-  else ajouter(TARIFS.surMesure, 'Sur mesure avec maquette (5 pages)', 'Custom build with mockup (5 pages)')
+  const l: { nom: string, montant: number }[] = []
+  l.push({ nom: type.value === 'site' ? t('Site web ou refonte (5 pages)', 'Website or redesign (5 pages)') : t('Sur mesure avec maquette (5 pages)', 'Custom build with mockup (5 pages)'), montant: TARIFS[type.value] })
   const p = borne(pagesEnPlus.value, 50)
-  if (p) ajouter(p * TARIFS.page, `${p} page${p > 1 ? 's' : ''} en plus`, `${p} extra page${p > 1 ? 's' : ''}`, `增加 ${p} 页`, `加 ${p} 頁`)
-  if (options.maquette && type.value === 'site') ajouter(TARIFS.maquette, 'Maquette Figma', 'Figma mockup')
-  if (options.blog) ajouter(TARIFS.blog, 'Blog', 'Blog')
+  if (p) l.push({ nom: t(`${p} page${p > 1 ? 's' : ''} en plus`, `${p} extra page${p > 1 ? 's' : ''}`), montant: p * TARIFS.page })
+  if (options.maquette && type.value === 'site') l.push({ nom: t('Maquette Figma', 'Figma mockup'), montant: TARIFS.maquette })
+  if (options.blog) l.push({ nom: 'Blog', montant: TARIFS.blog })
   const lg = borne(languesEnPlus.value, 5)
-  if (lg) ajouter(lg * TARIFS.langue, `${lg} langue${lg > 1 ? 's' : ''} en plus`, `${lg} extra language${lg > 1 ? 's' : ''}`, `增加 ${lg} 种语言`, `加 ${lg} 種語言`)
-  if (options.boutique) ajouter(TARIFS.boutique, 'Boutique en ligne', 'Online shop')
-  if (options.mobileMoney) ajouter(TARIFS.mobileMoney, 'Paiement mobile money', 'Mobile money payment')
-  if (options.redaction) ajouter(pagesTotal.value * TARIFS.redaction, `Rédaction des textes (${pagesTotal.value} pages)`, `Copywriting (${pagesTotal.value} pages)`, `文案撰写（${pagesTotal.value} 页）`, `撰寫文案（${pagesTotal.value} 頁）`)
+  if (lg) l.push({ nom: t(`${lg} langue${lg > 1 ? 's' : ''} en plus`, `${lg} extra language${lg > 1 ? 's' : ''}`), montant: lg * TARIFS.langue })
+  if (options.boutique) l.push({ nom: t('Boutique en ligne', 'Online shop'), montant: TARIFS.boutique })
+  if (options.mobileMoney) l.push({ nom: t('Paiement mobile money', 'Mobile money payment'), montant: TARIFS.mobileMoney })
+  if (options.redaction) l.push({ nom: t(`Rédaction des textes (${pagesTotal.value} pages)`, `Copywriting (${pagesTotal.value} pages)`), montant: pagesTotal.value * TARIFS.redaction })
   return l
 })
 const total = computed(() => lignes.value.reduce((s, x) => s + x.montant, 0))
@@ -44,11 +40,9 @@ const total = computed(() => lignes.value.reduce((s, x) => s + x.montant, 0))
 // Message prérempli : le même texte pour WhatsApp et pour le formulaire en bas de page.
 const message = computed(() => [
   t('Bonjour Jean Luc, j’ai fait une estimation sur votre page Création de site web :', 'Hello Jean Luc, I made an estimate on your website creation page:'),
-  ...lignes.value.map(x => '- ' + x.nom + deuxPoints.value + (chinois.value ? '' : ' ') + fcfa(x.montant)),
+  ...lignes.value.map(x => '- ' + x.nom + ' : ' + fcfa(x.montant)),
   t('Total estimé : à partir de ', 'Estimated total: from ') + fcfa(total.value),
   ...(maintenance.value ? [t('Maintenance : ', 'Maintenance: ') + fcfa(TARIFS.maintenance) + t(' par mois', ' per month')] : []),
-  // Message en chinois : la version française suit, pour que je puisse lire la demande.
-  ...(chinois.value ? ['', '(Français)', ...lignes.value.map(x => '- ' + x.fr + ' : ' + fcfa(x.montant)), 'Total estimé : à partir de ' + fcfa(total.value), ...(maintenance.value ? ['Maintenance : ' + fcfa(TARIFS.maintenance) + ' par mois'] : [])] : []),
 ].join('\n'))
 const lienWhatsapp = computed(() => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(message.value))
 const messageFormulaire = useState('message-projet', () => '')
@@ -73,7 +67,7 @@ const choisir = (c: 'site' | 'surMesure' | 'maintenance') => {
 const cartes = computed(() => [
   { nom: t('Site web et refonte', 'Website and redesign'), choix: 'site' as const, prix: t('dès ', 'from ') + fcfa(TARIFS.site), note: t('jusqu’à 5 pages', 'up to 5 pages'), texte: t('Quelques pages pour présenter votre entreprise, ou votre site actuel refait.', 'A few pages to present your company, or your current site rebuilt.') },
   { nom: t('Sur mesure et maquette', 'Custom build and mockup'), choix: 'surMesure' as const, prix: t('dès ', 'from ') + fcfa(TARIFS.surMesure), note: t('maquette comprise, jusqu’à 5 pages', 'mockup included, up to 5 pages'), texte: t('Je dessine d’abord la maquette, vous la validez, puis je code.', 'I draw the mockup first, you approve it, then I code.') },
-  { nom: t('Maintenance', 'Maintenance'), choix: 'maintenance' as const, prix: fcfa(TARIFS.maintenance) + t('/mois', '/month'), note: t('suivi mensuel', 'monthly follow-up'), texte: t('Je m’occupe de l’hébergement, des mises à jour, des sauvegardes et de la sécurité.', 'I take care of hosting, updates, backups and security.') },
+  { nom: 'Maintenance', choix: 'maintenance' as const, prix: fcfa(TARIFS.maintenance) + t('/mois', '/month'), note: t('suivi mensuel', 'monthly follow-up'), texte: t('Je m’occupe de l’hébergement, des mises à jour, des sauvegardes et de la sécurité.', 'I take care of hosting, updates, backups and security.') },
 ])
 const faits = computed(() => [
   { nom: t('Site vitrine', 'Showcase site'), texte: t('quelques pages qui disent qui vous êtes, ce que vous vendez et comment vous joindre.', 'a few pages that say who you are, what you sell and how to reach you.') },
@@ -82,13 +76,9 @@ const faits = computed(() => [
   { nom: t('Hébergement et maintenance', 'Hosting and maintenance'), texte: t('je garde le site en ligne, à jour et sauvegardé.', 'I keep the site online, up to date and backed up.') },
 ])
 const faq = computed(() => [
-  { q: t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), r: t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}. Le prix monte avec le nombre de pages et les fonctions. Le calculateur ci-dessus vous donne une idée, et je vous envoie un devis gratuit quand on en a parlé.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}. The price goes up with the number of pages and the features. The calculator above gives you an idea, and I send you a free quote once we have talked.`,
-    `网站制作或改版最低 ${fcfa(TARIFS.site)}，含设计稿的定制网站最低 ${fcfa(TARIFS.surMesure)}。页面和功能越多，价格越高。上面的计算器可以给您一个参考，沟通之后我会免费发报价给您。`,
-    `網站製作或者改版最低 ${fcfa(TARIFS.site)}，連設計稿嘅度身訂造網站最低 ${fcfa(TARIFS.surMesure)}。頁數同功能越多，價錢越高。上面個計算機可以畀你參考，傾過之後我會免費畀報價你。`) },
+  { q: t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), r: t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}. Le prix monte avec le nombre de pages et les fonctions. Le calculateur ci-dessus vous donne une idée, et je vous envoie un devis gratuit quand on en a parlé.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}. The price goes up with the number of pages and the features. The calculator above gives you an idea, and I send you a free quote once we have talked.`) },
   { q: t('Est-ce que je pourrai modifier mon site moi-même ?', 'Can I update my site myself?'), r: t('Oui. Vous changez les textes et les images vous-même, et je vous montre comment faire.', 'Yes. You change the texts and images yourself, and I show you how.') },
-  { q: t('Vous occupez-vous de l’hébergement et du nom de domaine ?', 'Do you handle hosting and the domain name?'), r: t(`Oui. Je peux réserver le nom de domaine (.ci ou .com). La maintenance, hébergement compris, coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Yes. I can register the domain name (.ci or .com). Maintenance, hosting included, costs ${fcfa(TARIFS.maintenance)} per month.`,
-    `负责。我可以帮您注册域名（.ci 或 .com）。维护费含托管，每月 ${fcfa(TARIFS.maintenance)}。`,
-    `會。我可以幫你登記域名（.ci 或者 .com）。維護費連寄存，每個月 ${fcfa(TARIFS.maintenance)}。`) },
+  { q: t('Vous occupez-vous de l’hébergement et du nom de domaine ?', 'Do you handle hosting and the domain name?'), r: t(`Oui. Je peux réserver le nom de domaine (.ci ou .com). La maintenance, hébergement compris, coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Yes. I can register the domain name (.ci or .com). Maintenance, hosting included, costs ${fcfa(TARIFS.maintenance)} per month.`) },
   { q: t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), r: t('Je mets en place les bases : titres, descriptions, données structurées, sitemap et version téléphone.', 'I set up the basics: titles, descriptions, structured data, sitemap and a phone version.') },
 ])
 
@@ -99,7 +89,7 @@ const offre = (nom: string, montant: number, mensuel = false) => ({
   priceSpecification: { '@type': mensuel ? 'UnitPriceSpecification' : 'PriceSpecification', minPrice: montant, priceCurrency: 'XOF', ...(mensuel ? { unitText: 'mois', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } : {}) },
 })
 useHead({
-  title: () => t(titre, titre, '阿比让网站制作：价格与报价 | Jean Luc Houédanou', '阿比讓網站製作：價錢同報價 | Jean Luc Houédanou'),
+  title: titre,
   meta: [
     { name: 'description', content: description },
     { property: 'og:title', content: titre },
@@ -128,9 +118,9 @@ useHead({
 </script>
 
 <template>
-  <main :lang="infos.html" class="service-page">
+  <main class="service-page">
     <header class="tete enveloppe">
-      <NuxtLink :to="accueil" class="etiquette retour">← {{ t('Accueil', 'Home') }}</NuxtLink>
+      <NuxtLink to="/" class="etiquette retour">← {{ t('Accueil', 'Home') }}</NuxtLink>
       <p class="etiquette repere">{{ t('Création de site web', 'Website creation') }}</p>
       <h1 class="titre grand">{{ t('Création de site web à Abidjan :', 'Website creation in Abidjan:') }} <em>{{ t('tarifs et devis.', 'pricing and quote.') }}</em></h1>
       <p class="intro">{{ t('Je suis Jean Luc Houédanou, développeur web freelance depuis plusieurs années. Je crée des sites pour les entreprises d’Abidjan. Les prix sont juste en dessous, avec un calculateur pour estimer le vôtre.', 'I am Jean Luc Houédanou, a freelance web developer for several years. I build websites for companies in Abidjan. The prices are just below, with a calculator to estimate yours.') }}</p>
@@ -140,15 +130,13 @@ useHead({
     <section class="enveloppe bloc" aria-labelledby="faits-titre">
       <h2 id="faits-titre" class="etiquette repere">{{ t('Ce que je fais', 'What I do') }}</h2>
       <ul class="faits">
-        <li v-for="f in faits" :key="f.nom"><strong>{{ f.nom }}{{ deuxPoints }}</strong> {{ f.texte }}</li>
+        <li v-for="f in faits" :key="f.nom"><strong>{{ f.nom }} :</strong> {{ f.texte }}</li>
       </ul>
     </section>
 
     <section id="tarifs" class="enveloppe bloc" aria-labelledby="tarifs-titre">
       <p class="etiquette repere">{{ t('Tarifs', 'Pricing') }}</p>
       <h2 id="tarifs-titre" class="titre moyen">{{ t('Combien coûte', 'What your site') }} <em>{{ t('votre site.', 'costs.') }}</em></h2>
-      <!-- La monnaie est peu connue en Chine. La parité avec l'euro est fixe. -->
-      <p v-if="chinois" class="intro monnaie">{{ t('', '', '价格以西非法郎（FCFA）计算。汇率固定：1 欧元 = 655.957 西非法郎。', '價錢以西非法郎（FCFA）計算。匯率固定：1 歐元 = 655.957 西非法郎。') }}</p>
       <div class="cartes">
         <article v-for="c in cartes" :key="c.nom" class="carte">
           <h3 class="titre">{{ c.nom }}</h3>
@@ -172,17 +160,17 @@ useHead({
             <p class="aide">{{ t('5 pages comprises dans les deux cas.', '5 pages included in both cases.') }}</p>
           </fieldset>
           <fieldset>
-            <legend class="etiquette">{{ t('Options', 'Options') }}</legend>
+            <legend class="etiquette">Options</legend>
             <label class="ligne nombre"><span>{{ t('Pages en plus', 'Extra pages') }}</span><input v-model.number="pagesEnPlus" type="number" min="0" max="50" inputmode="numeric"><span class="montant">{{ fcfa(TARIFS.page) }} {{ t('/ page', '/ page') }}</span></label>
             <label v-if="type === 'site'" class="ligne"><input v-model="options.maquette" type="checkbox"><span>{{ t('Maquette Figma', 'Figma mockup') }}</span><span class="montant">{{ fcfa(TARIFS.maquette) }}</span></label>
-            <label class="ligne"><input v-model="options.blog" type="checkbox"><span>{{ t('Blog', 'Blog') }}</span><span class="montant">{{ fcfa(TARIFS.blog) }}</span></label>
+            <label class="ligne"><input v-model="options.blog" type="checkbox"><span>Blog</span><span class="montant">{{ fcfa(TARIFS.blog) }}</span></label>
             <label class="ligne nombre"><span>{{ t('Langues en plus', 'Extra languages') }}</span><input v-model.number="languesEnPlus" type="number" min="0" max="5" inputmode="numeric"><span class="montant">{{ fcfa(TARIFS.langue) }} {{ t('/ langue', '/ language') }}</span></label>
             <label class="ligne"><input v-model="options.boutique" type="checkbox"><span>{{ t('Boutique en ligne', 'Online shop') }}</span><span class="montant">{{ fcfa(TARIFS.boutique) }}</span></label>
             <label class="ligne"><input v-model="options.mobileMoney" type="checkbox"><span>{{ t('Paiement mobile money (Wave, Orange Money…)', 'Mobile money payment (Wave, Orange Money…)') }}</span><span class="montant">{{ fcfa(TARIFS.mobileMoney) }}</span></label>
             <label class="ligne"><input v-model="options.redaction" type="checkbox"><span>{{ t('Rédaction des textes', 'Copywriting') }}</span><span class="montant">{{ fcfa(TARIFS.redaction) }} {{ t('/ page', '/ page') }}</span></label>
           </fieldset>
           <fieldset>
-            <legend class="etiquette">{{ t('Maintenance', 'Maintenance') }}</legend>
+            <legend class="etiquette">Maintenance</legend>
             <label class="ligne"><input v-model="maintenance" type="checkbox"><span>{{ t('Ajouter la maintenance', 'Add maintenance') }}</span><span class="montant">{{ fcfa(TARIFS.maintenance) }} {{ t('/ mois', '/ month') }}</span></label>
           </fieldset>
         </form>
@@ -212,7 +200,7 @@ useHead({
         </details>
       </div>
       <p class="liens">
-        <NuxtLink :to="{ path: accueil, hash: '#projets' }">{{ t('Voir mes projets', 'See my projects') }}</NuxtLink>
+        <NuxtLink :to="{ path: '/', hash: '#projets' }">{{ t('Voir mes projets', 'See my projects') }}</NuxtLink>
         <NuxtLink to="/developpeur-web-freelance-abidjan/">{{ t('Ma méthode de travail', 'How I work') }}</NuxtLink>
         <NuxtLink to="/blog/">{{ t('Lire le blog', 'Read the blog') }}</NuxtLink>
       </p>
@@ -222,7 +210,6 @@ useHead({
 </template>
 
 <style scoped>
-.monnaie { margin-bottom: 24px; }
 .tete { padding-top: calc(var(--etat) + clamp(96px, 11vw, 150px)); padding-bottom: clamp(32px, 4vw, 56px); }
 .retour { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); margin-bottom: clamp(16px, 3vw, 44px); }
 .retour:hover { color: var(--clair); }
