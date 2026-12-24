@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Formulaire de contact : envoi vers Basin, sans quitter la page, avec un jeton reCAPTCHA v3.
 // Le script de Google n'est chargé qu'au premier clic dans le formulaire.
-const { t, chinois } = useLangue()
+const { t } = useLangue()
 const CLE = '6Les66kUAAAAANyLrgkl7iuN4JUpNlB5upaMovI4' // clé de site reCAPTCHA fournie par Basin
 // Texte prérempli par le calculateur de devis (pages/creation-site-web.vue).
 const message = useState('message-projet', () => '')
@@ -12,8 +12,7 @@ const chargerRecaptcha = () => {
   if (charge) return
   charge = true
   const s = document.createElement('script')
-  // google.com est bloqué en Chine : recaptcha.net est l'adresse que Google prévoit pour ce cas.
-  s.src = `https://${chinois.value ? 'www.recaptcha.net' : 'www.google.com'}/recaptcha/api.js?render=${CLE}&badge=bottomleft`; s.async = true
+  s.src = `https://www.google.com/recaptcha/api.js?render=${CLE}&badge=bottomleft`; s.async = true
   document.head.appendChild(s)
 }
 const jeton = () => new Promise<string>(resolve => {
@@ -41,7 +40,7 @@ const envoyer = async (e: Event) => {
   <form class="formulaire" action="https://usebasin.com/f/92bbd2d1503a" method="POST" @submit.prevent="envoyer" @focusin="chargerRecaptcha">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <label><span class="etiquette">{{ t('Nom', 'Name') }}</span><input type="text" name="name" required autocomplete="name"></label>
-    <label><span class="etiquette">{{ t('Email', 'Email') }}</span><input type="email" name="email" required autocomplete="email"></label>
+    <label><span class="etiquette">Email</span><input type="email" name="email" required autocomplete="email"></label>
     <label class="large"><span class="etiquette">{{ t('Votre projet', 'Your project') }}</span><textarea v-model="message" name="message" rows="4" required /></label>
     <input type="hidden" name="subject" value="Portfolio : nouveau message">
     <div class="large bas">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, accueil, infos } = useLangue()
+const { t } = useLangue()
 const { affiche, tel, whatsapp } = useContact()
 const cv = useCv()
 // Un clic sur « Copier » met l'adresse dans le presse-papiers et le dit pendant 2 s.
@@ -13,8 +13,8 @@ const copier = async (e: Event) => {
 </script>
 
 <template>
-  <footer id="contact" :lang="infos.html" ref="racine" class="contact enveloppe">
-    <p class="etiquette repere">{{ t('Contact', 'Contact') }}</p>
+  <footer id="contact" ref="racine" class="contact enveloppe">
+    <p class="etiquette repere">Contact</p>
     <h2 class="titre enorme" data-parallaxe=".06">{{ t('Vous avez', 'Do you have') }} <em>{{ t('un projet ?', 'a project?') }}</em></h2>
     <div class="deux">
       <div>
@@ -33,17 +33,17 @@ const copier = async (e: Event) => {
       <span class="liens">
         <a href="https://github.com/jhouedanou" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/jlhouedanou/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://houedanou.com" target="_blank" rel="noopener">{{ t('Blog', 'Blog') }}</a>
+        <a href="https://houedanou.com" target="_blank" rel="noopener">Blog</a>
       </span>
       <span class="liens">
-        <NuxtLink :to="accueil">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</NuxtLink>
+        <NuxtLink to="/">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</NuxtLink>
         <NuxtLink to="/developpeur-web-freelance-abidjan/">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</NuxtLink>
         <NuxtLink to="/creation-site-web/">{{ t('Création de site web : tarifs', 'Website creation: pricing') }}</NuxtLink>
       </span>
       <span class="liens">
         <a href="/portfolio-vr.html">VR</a>
       </span>
-      <span>{{ t('Abidjan, Côte d’Ivoire', 'Abidjan, Côte d’Ivoire') }}</span>
+      <span>Abidjan, Côte d’Ivoire</span>
     </div>
     <!-- Paragraphe pour le référencement : visible, en petit, uniquement des faits déjà présents sur le site. -->
     <p class="seo">{{ t(

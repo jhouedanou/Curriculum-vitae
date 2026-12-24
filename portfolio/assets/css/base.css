@@ -31,17 +31,6 @@ img { display: block; max-width: 100%; }
 .repere { display: flex; align-items: center; gap: 10px; color: var(--doux); margin-bottom: clamp(24px, 4vw, 56px); }
 .repere::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cuivre); }
 
-/* Versions chinoises : polices du système (une police chinoise à télécharger pèse plusieurs Mo).
-   Pas d'italique ni de lettres serrées en chinois, et des lignes plus aérées. */
-html:lang(zh-Hans) { --titre: "Fraunces Variable", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif; --texte: "Figtree", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
-html:lang(yue-Hant) { --titre: "Fraunces Variable", "Songti TC", "Noto Serif HK", "Noto Serif TC", "Noto Serif CJK TC", PMingLiU, serif; --texte: "Figtree", "PingFang HK", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
-.titre:is(:lang(zh-Hans), :lang(yue-Hant)) { letter-spacing: 0; line-height: 1.16; }
-.titre em:is(:lang(zh-Hans), :lang(yue-Hant)) { font-style: normal; }
-/* Grands titres : on coupe entre deux groupes de mots, jamais au milieu d'un mot. */
-:is(h2, .service h1, .service-page h1).titre:is(:lang(zh-Hans), :lang(yue-Hant)) { max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
-p.accroche-titre:is(:lang(zh-Hans), :lang(yue-Hant)) { max-width: 6.3em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: wrap; }
-:is(h1, h2, p).titre em:is(:lang(zh-Hans), :lang(yue-Hant)) { display: inline-block; }
-
 /* Micro-interactions : un petit retour à chaque survol, clic et changement d'état. Toutes durent moins de 300 ms. */
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 /* Clic : le bouton s'enfonce un peu. `scale` est une propriété à part : elle ne casse aucun `transform` existant. */

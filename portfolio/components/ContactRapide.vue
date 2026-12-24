@@ -19,13 +19,9 @@ const delais = [
 ]
 const type = ref(0)
 const delai = ref(0)
-const enFrancais = computed(() => `Bonjour Jean Luc, j’ai vu votre portfolio. Je voudrais ${types[type.value][0]}, ${delais[delai.value][0]}.`)
 const lien = computed(() => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t(
-  enFrancais.value,
+  `Bonjour Jean Luc, j’ai vu votre portfolio. Je voudrais ${types[type.value][0]}, ${delais[delai.value][0]}.`,
   `Hello Jean Luc, I saw your portfolio. I would like ${types[type.value][1]}, ${delais[delai.value][1]}.`,
-  // En chinois, la version française suit : je peux lire la demande.
-  `您好 Jean Luc，我看了您的作品集。我想做${t(types[type.value][0], '')}，时间：${t(delais[delai.value][0], '')}。\n\n(${enFrancais.value})`,
-  `你好 Jean Luc，我睇咗你嘅作品集。我想整${t(types[type.value][0], '')}，時間：${t(delais[delai.value][0], '')}。\n\n(${enFrancais.value})`,
 )))
 
 const cachee = ref(false)

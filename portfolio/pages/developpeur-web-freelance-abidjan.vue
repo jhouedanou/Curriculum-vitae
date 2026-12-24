@@ -9,7 +9,7 @@ import { captures, enAvant } from '~/data/cas'
 import { TARIFS, fcfa } from '~/data/tarifs'
 import articles from '~/data/blog.json'
 
-const { t, tp, infos, accueil, chinois } = useLangue()
+const { t, langue } = useLangue()
 const { alt } = useReferencement()
 const { numero, affiche, tel } = useContact()
 const base = useRuntimeConfig().app.baseURL
@@ -36,7 +36,7 @@ const realisations = enAvant.slice(0, 6)
   .map(s => tous.find(p => p.slug === s))
   .filter((p): p is (typeof tous)[number] => !!p)
   .map(p => ({ ...p, capture: base + (captures(p.slug)[0] || p.image || '').replace(/^\//, '') }))
-const resume = (p: (typeof tous)[number]) => tp(p, 'description')
+const resume = (p: (typeof tous)[number]) => (langue.value === 'en' && p.descriptionEn ? p.descriptionEn : p.description)
 
 const inclus = computed(() => [
   [t('Une adresse de test', 'A test address'), t('Vous ouvrez le site pendant que je le construis, et vous me dites ce qui ne va pas.', 'You open the site while I build it, and you tell me what is wrong.')],
@@ -54,20 +54,14 @@ const raisons = computed(() => [
 ])
 
 const formules = computed(() => [
-  { nom: t('Site vitrine', 'Showcase website'), cible: t('Présenter votre entreprise et être trouvé sur Google.', 'Present your company and be found on Google.'), liste: [t('Maquette Figma en option', 'Optional Figma mockup'), t('Pages adaptées au téléphone', 'Phone-ready pages'), t('Référencement de base', 'SEO basics'), t('WhatsApp et formulaire', 'WhatsApp and form')], message: ['un site vitrine', 'a showcase website'] },
-  { nom: t('Application web', 'Web app'), cible: t('Gérer une activité : RH, CRM terrain, plateforme par abonnement.', 'Run a business: HR, field CRM, subscription platform.'), liste: [t('Comptes et rôles', 'Accounts and roles'), t('Tableaux de bord', 'Dashboards'), t('Vue, Nuxt ou Laravel', 'Vue, Nuxt or Laravel'), t('Hébergement sécurisé', 'Secure hosting')], message: ['une application web', 'a web app'] },
-  { nom: t('Application mobile ou jeu', 'Mobile app or game'), cible: t('Une application installable, un quiz ou un jeu pour un salon ou une campagne.', 'An installable app, a quiz or a game for a trade show or campaign.'), liste: [t('Application installable (PWA)', 'Installable app (PWA)'), t('Jeux et quiz de marque', 'Branded games and quizzes'), t('Classements et points', 'Leaderboards and points'), t('Fonctionne hors ligne si besoin', 'Works offline if needed')], message: ['une application mobile ou un jeu', 'a mobile app or a game'] },
-  { nom: t('Maintenance', 'Maintenance'), cible: t('Garder un site existant à jour, rapide et en sécurité.', 'Keep an existing site up to date, fast and secure.'), liste: [t('Mises à jour', 'Updates'), t('Sauvegardes', 'Backups'), t('Corrections', 'Fixes'), t('Suivi des serveurs Linux', 'Linux server monitoring')], message: ['la maintenance de mon site', 'maintenance for my website'] },
+  { nom: t('Site vitrine', 'Showcase website'), cible: t('Présenter votre entreprise et être trouvé sur Google.', 'Present your company and be found on Google.'), liste: [t('Maquette Figma en option', 'Optional Figma mockup'), t('Pages adaptées au téléphone', 'Phone-ready pages'), t('Référencement de base', 'SEO basics'), t('WhatsApp et formulaire', 'WhatsApp and form')], message: t('un site vitrine', 'a showcase website') },
+  { nom: t('Application web', 'Web app'), cible: t('Gérer une activité : RH, CRM terrain, plateforme par abonnement.', 'Run a business: HR, field CRM, subscription platform.'), liste: [t('Comptes et rôles', 'Accounts and roles'), t('Tableaux de bord', 'Dashboards'), t('Vue, Nuxt ou Laravel', 'Vue, Nuxt or Laravel'), t('Hébergement sécurisé', 'Secure hosting')], message: t('une application web', 'a web app') },
+  { nom: t('Application mobile ou jeu', 'Mobile app or game'), cible: t('Une application installable, un quiz ou un jeu pour un salon ou une campagne.', 'An installable app, a quiz or a game for a trade show or campaign.'), liste: [t('Application installable (PWA)', 'Installable app (PWA)'), t('Jeux et quiz de marque', 'Branded games and quizzes'), t('Classements et points', 'Leaderboards and points'), t('Fonctionne hors ligne si besoin', 'Works offline if needed')], message: t('une application mobile ou un jeu', 'a mobile app or a game') },
+  { nom: t('Maintenance', 'Maintenance'), cible: t('Garder un site existant à jour, rapide et en sécurité.', 'Keep an existing site up to date, fast and secure.'), liste: [t('Mises à jour', 'Updates'), t('Sauvegardes', 'Backups'), t('Corrections', 'Fixes'), t('Suivi des serveurs Linux', 'Linux server monitoring')], message: t('la maintenance de mon site', 'maintenance for my website') },
 ])
-// Message WhatsApp fait de morceaux [français, anglais]. En chinois, la version française suit : je peux lire la demande.
-const ecrire = (...morceaux: string[][]) => {
-  const fr = `Bonjour Jean Luc, j’ai vu votre page « Engager un développeur freelance à Abidjan ». Je voudrais ${morceaux.map(m => m[0]).join(', ')}.`
-  const chinoise = morceaux.map(m => t(m[0], m[1])).join('，')
-  return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t(fr,
-    `Hello Jean Luc, I saw your “Hire a freelance developer in Abidjan” page. I would like ${morceaux.map(m => m[1]).join(', ')}.`,
-    `您好 Jean Luc，我看了您的“聘请自由开发者”页面。我的需求：${chinoise}。\n\n(${fr})`,
-    `你好 Jean Luc，我睇咗你嘅「請自由身開發者」頁面。我想要：${chinoise}。\n\n(${fr})`))
-}
+const ecrire = (texte: string) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t(
+  `Bonjour Jean Luc, j’ai vu votre page « Engager un développeur freelance à Abidjan ». Je voudrais ${texte}.`,
+  `Hello Jean Luc, I saw your “Hire a freelance developer in Abidjan” page. I would like ${texte}.`))
 
 const etapes = computed(() => [
   [t('On en parle', 'We talk'), t('Sur WhatsApp, en visio ou autour d’un café à Abidjan. Vous me dites ce qu’il vous faut, pour quand et avec quel budget.', 'On WhatsApp, by video call or over coffee in Abidjan. You tell me what you need, by when and with what budget.')],
@@ -79,22 +73,18 @@ const etapes = computed(() => [
 
 // Devis express : le message WhatsApp se prépare avec deux choix.
 const types = computed(() => formules.value.map(f => f.message))
-const delais = [['ce mois-ci', 'this month'], ['dans 2 à 3 mois', 'in 2 to 3 months'], ['sans date fixée', 'with no set date']]
+const delais = computed(() => [t('ce mois-ci', 'this month'), t('dans 2 à 3 mois', 'in 2 to 3 months'), t('sans date fixée', 'with no set date')])
 const choixType = ref(0)
 const choixDelai = ref(0)
-const lienDevis = computed(() => ecrire(types.value[choixType.value], delais[choixDelai.value]))
+const lienDevis = computed(() => ecrire(`${types.value[choixType.value]}, ${delais.value[choixDelai.value]}`))
 
 const faq = computed(() => [
-  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}, jusqu’à 5 pages. Le prix monte avec le nombre de pages et les fonctions : comptes, paiement, deuxième langue. Le devis est gratuit et ne vous engage pas.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}, up to 5 pages. The price goes up with the number of pages and the features: accounts, payment, second language. The quote is free and does not commit you.`,
-    `网站制作或改版最低 ${fcfa(TARIFS.site)}，含设计稿的定制网站最低 ${fcfa(TARIFS.surMesure)}，都是最多 5 页。页面和功能越多，价格越高，例如账号、支付、第二种语言。报价免费，您没有任何义务。`,
-    `網站製作或者改版最低 ${fcfa(TARIFS.site)}，連設計稿嘅度身訂造網站最低 ${fcfa(TARIFS.surMesure)}，都係最多 5 頁。頁數同功能越多，價錢越高，例如戶口、付款、第二種語言。報價免費，唔使一定要做。`)],
+  [t('Combien coûte un site web à Abidjan ?', 'How much does a website cost in Abidjan?'), t(`Un site web ou une refonte commence à ${fcfa(TARIFS.site)}, un site sur mesure avec maquette à ${fcfa(TARIFS.surMesure)}, jusqu’à 5 pages. Le prix monte avec le nombre de pages et les fonctions : comptes, paiement, deuxième langue. Le devis est gratuit et ne vous engage pas.`, `A website or redesign starts at ${fcfa(TARIFS.site)}, a custom build with mockup at ${fcfa(TARIFS.surMesure)}, up to 5 pages. The price goes up with the number of pages and the features: accounts, payment, second language. The quote is free and does not commit you.`)],
   [t('Travaillez-vous seulement à Abidjan ?', 'Do you only work in Abidjan?'), t('Non. J’habite Abidjan, mais j’ai aussi des clients en RD Congo, en Afrique du Sud et en France. On travaille alors à distance.', 'No. I live in Abidjan, but I also have clients in DR Congo, South Africa and France. We then work remotely.')],
   [t('Avec quelles technologies travaillez-vous ?', 'Which technologies do you use?'), t('Vue, Nuxt, Laravel et PHP le plus souvent. WordPress quand il suffit. Figma pour les maquettes, Docker et Linux pour les serveurs.', 'Vue, Nuxt, Laravel and PHP most of the time. WordPress when it is enough. Figma for mockups, Docker and Linux for servers.')],
   [t('Mon site sera-t-il visible sur Google ?', 'Will my site show up on Google?'), t('Je mets en place les bases : titres, descriptions, données structurées, sitemap et version téléphone.', 'I set up the basics: titles, descriptions, structured data, sitemap and a phone version.')],
   [t('Pouvez-vous reprendre un site existant ?', 'Can you take over an existing site?'), t('Oui. Je peux corriger des erreurs, ajouter des pages, refaire le site ou l’entretenir chaque mois.', 'Yes. I can fix errors, add pages, rebuild the site or maintain it every month.')],
-  [t('Comment vous contacter ?', 'How do I reach you?'), t(`Sur WhatsApp ou par téléphone au ${affiche}, ou avec le formulaire en bas de cette page.`, `On WhatsApp or by phone at ${affiche}, or with the form at the bottom of this page.`,
-    `用 WhatsApp 或电话联系：${affiche}，也可以填写本页底部的表单。`,
-    `用 WhatsApp 或者電話搵我：${affiche}，亦可以填呢頁最底嘅表格。`)],
+  [t('Comment vous contacter ?', 'How do I reach you?'), t(`Sur WhatsApp ou par téléphone au ${affiche}, ou avec le formulaire en bas de cette page.`, `On WhatsApp or by phone at ${affiche}, or with the form at the bottom of this page.`)],
 ])
 
 // Articles du blog qui parlent du métier à Abidjan, s'il y en a dans les derniers articles.
@@ -103,7 +93,7 @@ const lectures = articles.filter(a => /abidjan|freelance/i.test(a.titre + a.resu
 const titre = 'Engager un développeur freelance à Abidjan : méthode et devis'
 const description = 'Engager un développeur freelance à Abidjan : ce qui est inclus, les étapes du projet, la reprise d’un site existant et la maintenance. Devis gratuit sur WhatsApp.'
 useHead({
-  title: () => t(titre, titre, '聘请阿比让自由开发者：工作方法与报价', '請阿比讓自由身開發者：工作方法同報價'),
+  title: titre,
   meta: [
     { name: 'description', content: description },
     { property: 'og:title', content: titre },
@@ -124,16 +114,16 @@ useHead({
 </script>
 
 <template>
-  <main :lang="infos.html" ref="page" class="service">
+  <main ref="page" class="service">
     <header class="tete enveloppe">
-      <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink :to="accueil">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</span></nav>
+      <nav class="ariane etiquette" :aria-label="t('Fil d’Ariane', 'Breadcrumb')"><NuxtLink to="/">{{ t('Accueil', 'Home') }}</NuxtLink> / <span>{{ t('Engager un développeur freelance', 'Hire a freelance developer') }}</span></nav>
       <h1 class="titre geant">{{ t('Engager un développeur freelance', 'Hire a freelance developer') }} <em>{{ t('à Abidjan.', 'in Abidjan.') }}</em></h1>
       <p class="chapeau">{{ t('Je crée des sites et des applications web pour les entreprises d’Abidjan et de Côte d’Ivoire. Voici comment je travaille, ce qui est inclus et ce que ça coûte.', 'I build websites and web apps for companies in Abidjan and Côte d’Ivoire. Here is how I work, what is included and what it costs.') }}</p>
       <div class="actions">
-        <a class="bouton plein" :href="ecrire(['un devis pour mon projet', 'a quote for my project'])" target="_blank" rel="noopener">{{ t('Demander un devis sur WhatsApp', 'Get a quote on WhatsApp') }}</a>
+        <a class="bouton plein" :href="ecrire(t('un devis pour mon projet', 'a quote for my project'))" target="_blank" rel="noopener">{{ t('Demander un devis sur WhatsApp', 'Get a quote on WhatsApp') }}</a>
         <a class="bouton vide" href="#realisations">{{ t('Voir les réalisations', 'See the work') }}</a>
       </div>
-      <p class="clients etiquette">{{ t('Ils m’ont confié leur projet', 'They trusted me with their project') }}{{ chinois ? '：' : ' : ' }}CIPREL, Castel Afrique, Soboa, Dinor, Vodacom, FeexPay, Friesland, Big Five</p>
+      <p class="clients etiquette">{{ t('Ils m’ont confié leur projet', 'They trusted me with their project') }} : CIPREL, Castel Afrique, Soboa, Dinor, Vodacom, FeexPay, Friesland, Big Five</p>
     </header>
 
     <section class="section enveloppe" aria-labelledby="inclus">
@@ -142,9 +132,7 @@ useHead({
       <ul class="grille trois">
         <li v-for="[nom, texte] in inclus" :key="nom" class="bloc"><h3 class="titre">{{ nom }}</h3><p>{{ texte }}</p></li>
       </ul>
-      <p class="intro options">{{ t(`En option : une maquette Figma (${fcfa(TARIFS.maquette)}, comprise dans le site sur mesure) et une langue en plus (${fcfa(TARIFS.langue)}). Après la livraison, la maintenance (hébergement, sécurité, mises à jour et sauvegardes) coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Optional: a Figma mockup (${fcfa(TARIFS.maquette)}, included in the custom build) and an extra language (${fcfa(TARIFS.langue)}). After delivery, maintenance (hosting, security, updates and backups) costs ${fcfa(TARIFS.maintenance)} per month.`,
-        `可选项：Figma 设计稿（${fcfa(TARIFS.maquette)}，定制网站已包含）和增加一种语言（${fcfa(TARIFS.langue)}）。交付之后，维护（托管、安全、更新和备份）每月 ${fcfa(TARIFS.maintenance)}。价格以西非法郎（FCFA）计算，1 欧元 = 655.957 西非法郎。`,
-        `可以加：Figma 設計稿（${fcfa(TARIFS.maquette)}，度身訂造網站已經包咗）同多一種語言（${fcfa(TARIFS.langue)}）。交貨之後，維護（寄存、保安、更新同備份）每個月 ${fcfa(TARIFS.maintenance)}。價錢以西非法郎（FCFA）計算，1 歐元 = 655.957 西非法郎。`) }}</p>
+      <p class="intro options">{{ t(`En option : une maquette Figma (${fcfa(TARIFS.maquette)}, comprise dans le site sur mesure) et une langue en plus (${fcfa(TARIFS.langue)}). Après la livraison, la maintenance (hébergement, sécurité, mises à jour et sauvegardes) coûte ${fcfa(TARIFS.maintenance)} par mois.`, `Optional: a Figma mockup (${fcfa(TARIFS.maquette)}, included in the custom build) and an extra language (${fcfa(TARIFS.langue)}). After delivery, maintenance (hosting, security, updates and backups) costs ${fcfa(TARIFS.maintenance)} per month.`) }}</p>
     </section>
 
     <section class="section enveloppe" aria-labelledby="pourquoi">
@@ -180,7 +168,7 @@ useHead({
           <span class="resume">{{ resume(p) }}</span>
         </NuxtLink>
       </div>
-      <NuxtLink :to="{ path: accueil, hash: '#projets' }" class="lien plus">{{ t('Tous les projets', 'All projects') }}</NuxtLink>
+      <NuxtLink :to="{ path: '/', hash: '#projets' }" class="lien plus">{{ t('Tous les projets', 'All projects') }}</NuxtLink>
     </section>
 
     <section class="section enveloppe" aria-labelledby="methode">
@@ -195,18 +183,18 @@ useHead({
       <h2 id="devis" class="titre grand">{{ t('Votre devis,', 'Your quote,') }} <em>{{ t('en deux choix.', 'in two choices.') }}</em></h2>
       <form class="choix" @submit.prevent>
         <label>{{ t('Votre projet', 'Your project') }}
-          <select v-model="choixType"><option v-for="(o, i) in types" :key="i" :value="i">{{ t(o[0], o[1]) }}</option></select>
+          <select v-model="choixType"><option v-for="(o, i) in types" :key="i" :value="i">{{ o }}</option></select>
         </label>
         <label>{{ t('Pour quand', 'When') }}
-          <select v-model="choixDelai"><option v-for="(o, i) in delais" :key="i" :value="i">{{ t(o[0], o[1]) }}</option></select>
+          <select v-model="choixDelai"><option v-for="(o, i) in delais" :key="i" :value="i">{{ o }}</option></select>
         </label>
         <a class="bouton plein" :href="lienDevis" target="_blank" rel="noopener">{{ t('Écrire sur WhatsApp', 'Message on WhatsApp') }}</a>
       </form>
-      <p class="intro">{{ t('Ou appelez le', 'Or call') }} <a :href="tel">{{ affiche }}</a>{{ chinois ? '。' : '.' }}</p>
+      <p class="intro">{{ t('Ou appelez le', 'Or call') }} <a :href="tel">{{ affiche }}</a>.</p>
     </section>
 
     <section class="section enveloppe" aria-labelledby="questions">
-      <p class="etiquette repere">{{ t('FAQ', 'FAQ') }}</p>
+      <p class="etiquette repere">FAQ</p>
       <h2 id="questions" class="titre grand">{{ t('Questions', 'Frequently asked') }} <em>{{ t('fréquentes.', 'questions.') }}</em></h2>
       <div class="faq">
         <details v-for="([q, r], i) in faq" :key="q" :open="i === 0"><summary class="titre">{{ q }}</summary><p>{{ r }}</p></details>
@@ -214,7 +202,7 @@ useHead({
     </section>
 
     <section v-if="lectures.length" class="section enveloppe" aria-labelledby="lire">
-      <p class="etiquette repere">{{ t('Blog', 'Blog') }}</p>
+      <p class="etiquette repere">Blog</p>
       <h2 id="lire" class="titre grand">{{ t('À lire', 'Further reading') }} <em>{{ t('sur le blog.', 'on the blog.') }}</em></h2>
       <ul class="lectures">
         <li v-for="a in lectures" :key="a.lien"><a :href="a.lien" target="_blank" rel="noopener"><span class="titre">{{ a.titre }}</span><span>{{ a.resume }}</span></a></li>
