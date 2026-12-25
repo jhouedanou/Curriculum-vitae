@@ -29,7 +29,7 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
 ## Gardé, avec la raison
 
 - **Thème sombre seul** : c'est le design system du dépôt (`CLAUDE.md`).
-- **Forme 3D et sa courte démonstration** : elle montre de vrais sites et réagit au visiteur. Coupée en mode « réduire les animations ».
+- **Scène 3D de l'accueil** (demandée par le propriétaire) : un ordinateur portable montre les vrais sites, une goutte de verre devant lui suit le curseur. Chaque clic dans l'accroche envoie une onde et ouvre le site suivant. En mode « réduire les animations », l'image est fixe et le clic change seulement le site.
 - **Défilement Lenis** : il suit la molette. Coupé en mode « réduire les animations ».
 - **Ouverture du logo JL** (exception voulue à R-19, demandée par le propriétaire) : le logo se dessine puis s'ouvre sur l'accueil, en 2,6 s environ. Une fois par visite, seulement à l'arrivée sur l'accueil, avec un bouton « Passer » de 48 px. Jamais en mode « réduire les animations ». La forme 3D attend la fin de l'ouverture pour démarrer.
 - **Carrousel « Projets choisis »** : 8 projets, qui défilent de côté quand le visiteur fait défiler la page (ordinateur) ou glisse (téléphone). Flèches, clavier, compteur « 3 sur 8 ». Rien ne bouge seul. En mode « réduire les animations », pas d'effet d'échelle. La liste complète reste en dessous.
@@ -46,7 +46,7 @@ Lecture : portfolio d'un développeur indépendant pour des clients pressés, so
   - **Médias** : grande capture sous le titre de la page projet, zoom léger au survol dans le carrousel, première réalisation en grand sur la page de service. Pas de vidéo : le dépôt n'en a pas.
   - **Micro-interactions** (moins de 300 ms) : soulignement tracé des liens, bouton qui s'enfonce au clic, flèches qui glissent de 3 px, trait sous FR / EN, libellé du champ actif en cuivre, coche après l'envoi, bouton « Copier » l'e-mail, signe + de la FAQ qui tourne.
 - **En-tête qui se cache quand on descend** : il laisse la place au contenu.
-- **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, le même motif que la forme 3D.
+- **Trois points en haut des captures** : rappel d'une fenêtre de navigateur, comme le navigateur du visiteur.
 - **Bordures fines entre les sections** : le dossier `portfolio/` est hors des règles anti-slop générales du dépôt.
 
 ## Vérifié
