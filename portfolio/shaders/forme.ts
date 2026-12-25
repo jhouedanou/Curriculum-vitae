@@ -1,4 +1,5 @@
-// Shaders de la scène 3D du haut de page : une goutte de verre devant un ordinateur portable.
+// Shaders de la forme 3D du haut de page.
+// Au repos : une goutte de verre. Au survol : elle s'aplatit en fenêtre de navigateur et affiche un site.
 // Bruit simplex 3D : Ian McEwan / Ashima Arts (licence MIT), la fonction de bruit la plus répandue en GLSL.
 const bruit = /* glsl */ `
 vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
@@ -25,8 +26,57 @@ float snoise(vec3 v){
   return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
 }`
 
-const decor = /* glsl */ `
-uniform vec3 uNuit; uniform vec3 uCuivre; uniform vec3 uLavande; uniform vec3 uClair;
+// Demi-dimensions de la fenêtre : largeur, hauteur (format 8:5, celui des captures), épaisseur.
+export const FENETRE = { l: 1.12, h: 0.7, e: 0.045 }
+
+// Sommets : chaque point de la sphère a deux positions possibles.
+//  1. la goutte : la sphère, poussée le long de sa normale par deux couches de bruit ;
+//  2. la fenêtre : le même point, projeté sur une boîte plate.
+// uMorph (0 → 1) fait glisser le point de l'une à l'autre.
+export const sommets = /* glsl */ `
+uniform float uTemps; uniform float uForce; uniform float uMorph; uniform vec2 uSouris; uniform vec3 uBoite;
+varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying vec3 vBoite;
+${bruit}
+float relief(vec3 p){
+  float lent = snoise(p * .85 + vec3(0., uTemps * .14, uTemps * .1));
+  float fin = snoise(p * 2.2 + vec3(uTemps * .2, 0., uSouris.x)) * .18;
+  return (lent + fin) * uForce;
+}
+vec3 surBoite(vec3 d){
+  vec3 q = abs(d) / uBoite;
+  return d / max(q.x, max(q.y, q.z));
+}
+vec3 place(vec3 p){
+  vec3 d = normalize(p);
+  vec3 goutte = p + d * relief(p);
+  return mix(goutte, surBoite(d), uMorph);
+}
+void main(){
+  vec3 ici = place(position);
+  // Normale recalculée à partir de deux points voisins : l'éclairage reste juste pendant toute la transformation.
+  vec3 tangente = normalize(cross(normal, vec3(0., 1., 0.)) + vec3(.0001));
+  vec3 bitangente = normalize(cross(normal, tangente));
+  float e = .015;
+  vec3 a = place(normalize(position + tangente * e) * length(position));
+  vec3 b = place(normalize(position + bitangente * e) * length(position));
+  vec3 n = normalize(cross(a - ici, b - ici));
+  if (dot(n, normalize(ici)) < 0.) n = -n;
+  vec4 monde = modelViewMatrix * vec4(ici, 1.);
+  vNormale = normalize(normalMatrix * n);
+  vVue = normalize(-monde.xyz);
+  vRelief = relief(position);
+  vBoite = surBoite(normalize(position));
+  gl_Position = projectionMatrix * monde;
+}`
+
+// Fragments : du verre, puis un écran.
+// Rien n'est photographié : la « pièce » autour de la forme est calculée (fonction decor),
+// puis on y lit ce que le verre laisse passer (réfraction) et ce qu'il renvoie (réflexion).
+export const fragments = /* glsl */ `
+uniform vec3 uNuit; uniform vec3 uCuivre; uniform vec3 uLavande; uniform vec3 uClair; uniform vec3 uSurface;
+uniform float uMorph; uniform vec3 uBoite; uniform sampler2D uSite;
+varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying vec3 vBoite;
+
 // Décor imaginaire : un fond bleu nuit et des lumières douces (cuivre en bas à gauche, lavande en haut à droite, blanc au-dessus).
 vec3 decor(vec3 d){
   // Fond : plus clair vers le haut, comme une pièce éclairée par un plafonnier.
@@ -42,135 +92,49 @@ vec3 decor(vec3 d){
   c += uClair   * pow(max(dot(d, normalize(vec3(.05, .7, -.7))), 0.), 14.) * .5;
   return c;
 }
-`
-
-// ── La goutte ──
-// uOndes : les quatre derniers clics. xyz = point touché sur la sphère, w = âge en secondes (négatif : aucune onde).
-export const sommets = /* glsl */ `
-uniform float uTemps; uniform float uForce; uniform vec3 uElan; uniform vec4 uOndes[4];
-varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying float vOnde;
-${bruit}
-float ondes(vec3 d){
-  float s = 0.;
-  for (int i = 0; i < 4; i++) {
-    float age = uOndes[i].w;
-    if (age < 0. || age > 3.) continue;
-    float a = acos(clamp(dot(d, uOndes[i].xyz), -.9999, .9999));
-    float front = a - age * 1.9;                                          // l'onde fait le tour de la goutte
-    s += cos(front * 9.) * exp(-front * front * 7.) * exp(-age * 1.3) * .17;
-    s -= exp(-a * a * 5.) * exp(-age * 7.) * .3;                          // creux sous le doigt, au moment du clic
-  }
-  return s;
+// Distance à un rectangle aux coins arrondis (pour découper la fenêtre).
+float rectangle(vec2 p, vec2 demi, float rayon){
+  vec2 q = abs(p) - demi + rayon;
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - rayon;
 }
-float relief(vec3 d){
-  float lent = snoise(d * .95 + vec3(0., uTemps * .16, uTemps * .11));
-  float fin = snoise(d * 1.9 + vec3(uTemps * .18, 0., 0.)) * .12;
-  return (lent + fin) * uForce;
-}
-vec3 place(vec3 d){
-  vec3 p = d * (1. + relief(d) + ondes(d));
-  // Étirement dans le sens du mouvement, comme une goutte qu'on tire.
-  float v = length(uElan);
-  if (v > .001) { vec3 s = uElan / v; float l = dot(p, s); p += s * l * v - (p - s * l) * v * .4; }
-  return p;
-}
-void main(){
-  vec3 d = normalize(position);
-  vec3 ici = place(d);
-  // Normale recalculée à partir de deux points voisins : l'éclairage suit la déformation.
-  vec3 tangente = normalize(cross(d, abs(d.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.)));
-  vec3 bitangente = cross(d, tangente);
-  float e = .02;
-  vec3 n = normalize(cross(place(normalize(d + tangente * e)) - ici, place(normalize(d + bitangente * e)) - ici));
-  if (dot(n, d) < 0.) n = -n;
-  vec4 monde = modelViewMatrix * vec4(ici, 1.);
-  vNormale = normalize(normalMatrix * n);
-  vVue = normalize(-monde.xyz);
-  vRelief = relief(d);
-  vOnde = ondes(d);
-  gl_Position = projectionMatrix * monde;
-}`
-
-// Le verre dévie ce qu'il y a derrière : l'image de l'ordinateur (uFond) est relue avec un décalage,
-// un peu différent pour le rouge, le vert et le bleu, comme dans un prisme.
-export const fragments = /* glsl */ `
-uniform sampler2D uFond; uniform vec2 uEcran; uniform vec3 uPage;
-varying vec3 vNormale; varying vec3 vVue; varying float vRelief; varying float vOnde;
-${decor}
 void main(){
   vec3 n = normalize(vNormale);
   vec3 v = normalize(vVue);
   float fresnel = pow(1. - max(dot(n, v), 0.), 2.6);
+
+  // ── Le verre ──
+  // Réfraction avec dispersion : rouge, vert et bleu sont déviés un peu différemment, comme dans un prisme.
   vec3 passe = vec3(
     decor(refract(-v, n, 1. / 1.40)).r,
     decor(refract(-v, n, 1. / 1.47)).g,
     decor(refract(-v, n, 1. / 1.55)).b);
   vec3 renvoie = decor(reflect(-v, n));
+  // De face, on voit à travers le verre ; sur les bords, il devient miroir (loi de Fresnel).
   vec3 verre = mix(passe, renvoie, .14 + .86 * fresnel);
-  verre += mix(uLavande, uClair, .55) * pow(fresnel, 1.8) * .55;
-  verre += uCuivre * smoothstep(.05, .3, vRelief) * .12;
-  float opaque = clamp(.34 + fresnel * 1.1 + dot(verre, vec3(.33)) * .8, 0., 1.);
-  vec3 couleur = mix(uPage, verre, opaque);
+  verre += mix(uLavande, uClair, .55) * pow(fresnel, 1.8) * .55;   // liseré clair sur le contour
+  verre += uCuivre * smoothstep(.05, .45, vRelief) * .1;
+  float alphaVerre = clamp(.34 + fresnel * 1.1 + dot(verre, vec3(.33)) * .8, 0., 1.);
 
-  vec2 ici = gl_FragCoord.xy / uEcran;
-  vec2 ecart = -n.xy * vec2(uEcran.y / uEcran.x, 1.) * (.05 + .1 * (1. - n.z));
-  vec4 r = texture2D(uFond, ici + ecart * .95), g = texture2D(uFond, ici + ecart), b = texture2D(uFond, ici + ecart * 1.06);
-  vec3 derriere = vec3(r.r, g.g, b.b);
-  float a = (r.a + g.a + b.a) / 3.;
-  couleur = mix(couleur, derriere * .74 + verre * .3, a * (1. - fresnel) * .88);
-  couleur += mix(uCuivre, uClair, .35) * max(vOnde, 0.) * 2.6;   // la crête de l'onde s'éclaire
-  gl_FragColor = vec4(couleur, 1.);
-}`
-
-// ── L'ordinateur ──
-export const sommetsObjet = /* glsl */ `
-varying vec3 vNormale; varying vec3 vVue; varying vec2 vUv;
-void main(){
-  vec4 monde = modelViewMatrix * vec4(position, 1.);
-  vNormale = normalize(normalMatrix * normal); vVue = normalize(-monde.xyz); vUv = uv;
-  gl_Position = projectionMatrix * monde;
-}`
-
-// Coque en métal sombre : la même lumière que le verre s'y reflète. uTouches = 1 dessine le clavier et le pavé tactile.
-export const metal = /* glsl */ `
-uniform float uTouches;
-varying vec3 vNormale; varying vec3 vVue; varying vec2 vUv;
-${decor}
-float carre(vec2 p, vec2 demi, float r){ vec2 q = abs(p) - demi + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
-float plein(float d){ float f = max(fwidth(d), .0005); return 1. - smoothstep(-f, f * .5, d); }
-void main(){
-  vec3 n = normalize(vNormale), v = normalize(vVue);
-  float bord = pow(1. - max(dot(n, v), 0.), 3.);
-  vec3 c = vec3(.17, .19, .27) + decor(reflect(-v, n)) * ((uTouches > .5 ? .1 : .3) + .4 * bord);
-  if (uTouches > .5) {
-    vec2 p = vec2(vUv.x * 1.55, vUv.y);                         // même unité dans les deux sens
-    vec2 k = vec2((vUv.x - .06) / .88 * 14., (vUv.y - .47) / .45 * 5.);
-    float d = 1.;
-    if (k.x > 0. && k.x < 14. && k.y > 0. && k.y < 5.) {
-      vec2 f = fract(k) - .5;
-      bool espace = k.y < 1. && k.x > 4. && k.x < 10.;           // barre d'espace
-      if (espace) f.x = 0.;
-      d = carre(f, vec2(.42, .4), .1);
-    }
-    c = mix(c, vec3(.045, .055, .09), plein(d));
-    c = mix(c, c * .78, plein(carre(p - vec2(.775, .23), vec2(.27, .17), .02)));
+  // ── L'écran (face avant de la fenêtre) ──
+  vec2 uv = vBoite.xy / uBoite.xy * .5 + .5;
+  float face = step(uBoite.z * .5, vBoite.z);
+  float barre = step(.915, uv.y);                         // bandeau du navigateur, en haut
+  vec3 page = texture2D(uSite, vec2(uv.x, uv.y / .915)).rgb;
+  vec3 bandeau = uSurface;
+  for (int i = 0; i < 3; i++) {                           // les trois pastilles du navigateur
+    float d = length((uv - vec2(.035 + float(i) * .03, .958)) * vec2(uBoite.x / uBoite.y, 1.));
+    bandeau = mix(bandeau, i == 0 ? uCuivre : (i == 1 ? uClair * .7 : uLavande), 1. - smoothstep(.011, .014, d));
   }
-  gl_FragColor = vec4(c, 1.);
-}`
+  vec3 ecran = mix(page, bandeau, barre) + renvoie * fresnel * .25;
+  vec3 tranche = uSurface * 1.4 + renvoie * .25;           // les côtés de la fenêtre
+  vec3 fenetre = mix(tranche, ecran, face);
 
-// Écran : le site suivant s'ouvre en cercle à partir du clic.
-export const ecran = /* glsl */ `
-uniform sampler2D uAvant; uniform sampler2D uApres; uniform float uPasse; uniform vec2 uCentre; uniform float uJour;
-varying vec3 vNormale; varying vec3 vVue; varying vec2 vUv;
-${decor}
-void main(){
-  vec2 e = (vUv - uCentre) * vec2(1.6, 1.);
-  float d = length(e), rayon = uPasse * 2.1;
-  float lisiere = exp(-pow((d - rayon) * 9., 2.)) * step(.001, uPasse) * step(uPasse, .999);
-  vec2 uv = clamp(vUv - e * lisiere * .12, 0., 1.);
-  vec3 c = mix(texture2D(uAvant, uv).rgb, texture2D(uApres, uv).rgb, uPasse >= .999 ? 1. : 1. - smoothstep(rayon - .03, rayon, d));
-  c += uCuivre * lisiere * .9;
-  vec3 n = normalize(vNormale), v = normalize(vVue);
-  c = c * uJour + decor(reflect(-v, n)) * .06;
-  gl_FragColor = vec4(c, 1.);
+  // ── Mélange goutte → fenêtre ──
+  float m = smoothstep(.35, .95, uMorph);
+  vec3 couleur = mix(verre, fenetre, m);
+  float alpha = mix(alphaVerre, 1., m);
+  // Coins arrondis : on efface ce qui dépasse du rectangle arrondi.
+  float coins = 1. - smoothstep(-.004, .004, rectangle(vBoite.xy, uBoite.xy, .09));
+  alpha *= mix(1., coins, smoothstep(.6, 1., uMorph));
+  gl_FragColor = vec4(couleur * alpha, alpha);
 }`

@@ -29,8 +29,7 @@ Le portfolio suit les skills anti-slop installés dans `.claude/skills/anti-slop
 Exception voulue : l'ouverture du logo JL (`Ouverture.vue`). Le logo se dessine puis s'ouvre sur l'accueil en 2,6 s environ. Elle se joue une fois par visite, seulement à l'arrivée sur l'accueil, jamais avec « moins de mouvement », avec un bouton « Passer ». Le carrousel « Projets choisis » (`ListeProjets.vue`) bouge seulement quand le visiteur fait défiler ou clique.
 
 Effets ajoutés à la demande du propriétaire (références : mag28.com et copingwithcapitalism.com) :
-- `Forme.client.vue` et `shaders/forme.ts` : scène 3D de l'accroche. Un ordinateur portable montre les captures des projets, une goutte de verre devant lui suit le curseur. Un clic dans l'accroche (hors liens, boutons et `Volet`) envoie une onde et ouvre le site suivant. Le capot se referme au défilement. Image fixe en mode « moins de mouvement ».
-- `Volet.vue` : dans l'accroche, les captures des projets se remplacent par un volet qui monte, toutes les 3,5 s. Avec le léger flottement de la goutte de verre, c'est le seul effet qui bouge sans action du visiteur : bouton Pause, arrêt au survol, au focus et hors de l'écran, coupé en mode « moins de mouvement ».
+- `Volet.vue` : dans l'accroche, les captures des projets se remplacent par un volet qui monte, toutes les 3,5 s. C'est le seul effet qui bouge sans action du visiteur : bouton Pause, arrêt au survol, au focus et hors de l'écran, coupé en mode « moins de mouvement ».
 - `Bande.vue`, spirale de `Services.vue`, arcs de `Carte.vue` : ils suivent seulement le défilement.
 - Sept familles d'effets, toutes liées à une action du visiteur et coupées en mode « moins de mouvement » (détail dans `portfolio/AUDIT-ANTISLOP.md`) :
   - `Relais.vue` : une section reste en place pendant que la suivante monte par-dessus (ordinateur). Les sections fixées qui ajoutent de la hauteur gardent `refreshPriority: 1`.

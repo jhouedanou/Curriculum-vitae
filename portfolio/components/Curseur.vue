@@ -5,7 +5,9 @@
 // Sur un champ ou un paragraphe, le point se cache. Le curseur natif reste toujours visible.
 const point = ref<HTMLElement | null>(null)
 const { t } = useLangue()
+const surLaForme = useState('sur-forme', () => false)   // la souris est sur la forme 3D (Forme.client.vue)
 const etat = ref('')
+const mode = computed(() => (surLaForme.value ? 'voir' : etat.value))
 const mots = computed<Record<string, string>>(() => ({ voir: t('Voir', 'View'), glisser: t('Glisser', 'Drag'), lien: '↗', aimant: '↗' }))
 
 const lire = (el: Element | null) => {
@@ -44,7 +46,7 @@ onMounted(() => {
 })
 </script>
 
-<template><div ref="point" class="curseur" :class="etat" :data-etat="etat" aria-hidden="true"><span>{{ mots[etat] || '' }}</span></div></template>
+<template><div ref="point" class="curseur" :class="mode" :data-etat="mode" aria-hidden="true"><span>{{ mots[mode] || '' }}</span></div></template>
 
 <style scoped>
 .curseur { position: fixed; left: 0; top: 0; z-index: 120; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--clair); mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: width .25s, height .25s, margin .25s, background .25s, scale .25s; }
