@@ -135,7 +135,7 @@ useHead({
 .cas-titre { font-size: clamp(44px, 7.2vw, 132px); text-wrap: balance; }
 .cas-tete.sans-image .cas-titre { font-size: clamp(46px, 9.4vw, 168px); max-width: 14ch; }
 .cas-meta { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 96px); margin-top: clamp(32px, 5vw, 72px); padding-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--trait); }
-.chapeau { font: 300 clamp(22px, 2.5vw, 38px)/1.22 var(--titre); letter-spacing: -.01em; max-width: 24ch; }
+.chapeau { font: 400 clamp(22px, 2.5vw, 38px)/1.22 var(--texte); letter-spacing: -.01em; max-width: 24ch; }
 .fiche { display: grid; gap: 18px; margin: 0; align-content: start; }
 .fiche div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--trait); }
 .fiche dt { color: var(--doux); padding-top: 4px; }
@@ -156,7 +156,7 @@ useHead({
 .fenetre.seule { margin: 0 var(--bord) clamp(64px, 9vw, 140px); }
 .cas-bloc h2 { display: flex; gap: 14px; color: var(--cuivre-clair); margin-bottom: 14px; }
 .cas-bloc h2 span { color: var(--doux); }
-.cas-bloc p { font: 300 clamp(20px, 1.7vw, 27px)/1.3 var(--titre); letter-spacing: -.01em; }
+.cas-bloc p { font: 400 clamp(20px, 1.7vw, 27px)/1.3 var(--texte); letter-spacing: -.01em; }
 .visiter { justify-self: start; display: inline-flex; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s; }
 .visiter:hover { background: var(--cuivre-clair); }
 

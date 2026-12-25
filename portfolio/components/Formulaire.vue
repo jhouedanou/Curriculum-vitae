@@ -61,7 +61,7 @@ label { display: grid; gap: 10px; }
 label span { color: var(--doux); transition: color .25s; }
 /* Le libellé du champ actif passe en cuivre. */
 label:focus-within span { color: var(--cuivre-clair); }
-input, textarea { width: 100%; padding: 10px 0 12px; background: none; border: 0; border-bottom: 1px solid var(--trait); color: var(--clair); font: 300 clamp(20px, 2vw, 28px)/1.3 var(--titre); outline: none; resize: vertical; transition: border-color .3s; }
+input, textarea { width: 100%; padding: 10px 0 12px; background: none; border: 0; border-bottom: 1px solid var(--trait); color: var(--clair); font: 400 clamp(20px, 2vw, 28px)/1.3 var(--texte); outline: none; resize: vertical; transition: border-color .3s; }
 input:focus, textarea:focus { border-color: var(--cuivre-clair); }
 .bas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .envoyer { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; background: var(--cuivre); color: var(--nuit); transition: background .3s, scale .15s; }

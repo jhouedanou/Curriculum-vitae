@@ -147,7 +147,7 @@ useHead({
 .repere { flex-wrap: wrap; gap: 6px 8px; }
 .repere a { color: var(--clair); }
 .grand { font-size: clamp(36px, 5.4vw, 88px); line-height: 1.02; text-wrap: balance; }
-.chapeau { margin-top: clamp(18px, 2.4vw, 32px); font: 300 clamp(20px, 1.9vw, 28px)/1.35 var(--titre); color: var(--doux); max-width: 46ch; }
+.chapeau { margin-top: clamp(18px, 2.4vw, 32px); font: 400 clamp(20px, 1.9vw, 28px)/1.35 var(--texte); color: var(--doux); max-width: 46ch; }
 
 /* Mise en page : texte à gauche, sommaire collant à droite sur grand écran ; sommaire repliable au-dessus sur mobile. */
 .mise { display: grid; grid-template-columns: minmax(0, 68ch) minmax(220px, 300px); justify-content: space-between; gap: clamp(32px, 6vw, 96px); padding-top: clamp(16px, 2vw, 32px); }
@@ -160,7 +160,7 @@ useHead({
 
 .couverture { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: clamp(24px, 3vw, 40px); }
 .corps { padding-block: clamp(32px, 4vw, 56px); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.7; color: var(--clair); }
-.corps :deep(h2) { font: 400 clamp(26px, 2.4vw, 36px)/1.15 var(--titre); margin: 2em 0 .6em; scroll-margin-top: calc(var(--etat) + 90px); text-wrap: balance; }
+.corps :deep(h2) { font: 700 clamp(26px, 2.4vw, 36px)/1.15 var(--titre); margin: 2em 0 .6em; scroll-margin-top: calc(var(--etat) + 90px); text-wrap: balance; }
 .corps :deep(h3) { font-size: 1.1em; font-weight: 700; margin: 1.6em 0 .4em; scroll-margin-top: calc(var(--etat) + 90px); }
 .corps :deep(p), .corps :deep(ul), .corps :deep(ol), .corps :deep(blockquote), .corps :deep(pre), .corps :deep(.tableau) { margin: 0 0 1.15em; }
 .corps :deep(ul) { list-style: disc; padding-left: 1.3em; }

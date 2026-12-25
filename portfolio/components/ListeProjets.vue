@@ -155,7 +155,7 @@ onBeforeUnmount(() => { mm?.revert(); window.removeEventListener('resize', maj) 
 @media (hover: hover) { .carte:hover .capture img { scale: 1.04; } .carte:hover .nom a { color: var(--cuivre-clair); } }
 .voile { position: absolute; inset: 0; background: var(--nuit); opacity: 0; pointer-events: none; }
 .legende { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: start; padding-top: 14px; }
-.nom { font: 300 clamp(24px, 2.4vw, 36px)/1.08 var(--titre); letter-spacing: -.02em; }
+.nom { font: 700 clamp(24px, 2.4vw, 36px)/1.08 var(--titre); letter-spacing: -.02em; }
 .nom a { display: inline-flex; min-height: 48px; align-items: center; }
 .lien { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; min-height: 48px; color: var(--cuivre-clair); font-weight: 700; white-space: nowrap; }
 .lien:hover { text-decoration: underline; }

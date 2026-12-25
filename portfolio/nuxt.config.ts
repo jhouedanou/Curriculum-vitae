@@ -10,13 +10,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   ssr: true,
   devtools: { enabled: false },
-  // Fraunces vient du paquet Fontsource : il contient l'axe « taille optique » (opsz), qui donne les titres fins et contrastés.
-  css: ['@fontsource-variable/fraunces/opsz.css', '@fontsource-variable/fraunces/opsz-italic.css', '~/assets/css/base.css'],
+  css: ['~/assets/css/base.css'],
   // @nuxt/fonts télécharge les polices au build et les sert avec le site : pas d'appel à Google chez le visiteur.
   modules: ['@nuxt/fonts'],
   fonts: {
     families: [
-      { name: 'Figtree', provider: 'google', weights: [400, 700], styles: ['normal'], subsets: ['latin'], global: true },
+      { name: 'Figtree', provider: 'google', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'], global: true },
     ],
     defaults: { preload: true },
     // Dossier sans « _ » au début : GitHub Pages ignore les dossiers qui commencent par un tiret bas.

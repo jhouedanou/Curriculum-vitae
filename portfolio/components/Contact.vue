@@ -62,7 +62,7 @@ const copier = async (e: Event) => {
 .tel a { display: inline-flex; align-items: center; min-height: 44px; }
 .tel a:hover { color: var(--clair); }
 @media (max-width: 900px) { .deux { grid-template-columns: 1fr; } }
-.courriel { display: inline-flex; align-items: center; min-height: 44px; gap: 14px; margin-top: 28px; font: 300 clamp(20px, 2.2vw, 34px)/1.1 var(--titre); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
+.courriel { display: inline-flex; align-items: center; min-height: 44px; gap: 14px; margin-top: 28px; font: 400 clamp(20px, 2.2vw, 34px)/1.1 var(--texte); border-bottom: 1px solid var(--cuivre); padding-bottom: 6px; color: var(--cuivre-clair); }
 .cv { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 18px; color: var(--doux); }
 .cv span { width: 100%; }
 .ligne-courriel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; }

@@ -100,7 +100,7 @@ onBeforeUnmount(() => brume?.arreter())
 .carte button:hover { background: rgba(243, 238, 229, .28); }
 .mot { position: relative; flex: 1; min-height: 0; display: block; margin-top: clamp(16px, 2vw, 32px); }
 .mot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.mot text { font: 300 200px/1 var(--titre); letter-spacing: -.03em; fill: rgba(243, 238, 229, .9); transition: fill .4s; }
+.mot text { font: 700 200px/1 var(--titre); letter-spacing: -.03em; fill: rgba(243, 238, 229, .9); transition: fill .4s; }
 .mot:hover text, .mot:focus-visible text { fill: var(--clair); }
 
 @media (max-width: 820px), (max-aspect-ratio: 23/20) {
