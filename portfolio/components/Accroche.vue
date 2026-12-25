@@ -1,21 +1,21 @@
 <script setup lang="ts">
-// Haut de page : très grand titre, forme 3D, phrase d'accroche.
+// Haut de page : très grand titre, scène 3D (ordinateur et goutte de verre), phrase d'accroche.
 const { t, langue } = useLangue()
-const site = ref<{ titre: string, slug: string } | null>(null)   // site affiché dans la fenêtre 3D
+const site = ref<{ titre: string, slug: string } | null>(null)   // site affiché sur l'ordinateur 3D
 const prete = ref(false)                                          // la forme 3D tourne et réagit
 const touchee = useState('forme-touchee', () => false)
-// Au repos, tant que le visiteur n'a pas essayé : une invite dit que la forme réagit.
+// Tant que le visiteur n'a pas cliqué : une invite dit que la scène réagit.
 const racine = ref<HTMLElement | null>(null)
 useDefilement(racine)
-const invite = computed(() => prete.value && !touchee.value && !site.value)
+const invite = computed(() => prete.value && !touchee.value)
 </script>
 
 <template>
   <section id="haut" ref="racine" class="accroche enveloppe">
     <div class="accroche-fond"><div class="halo" data-parallaxe=".08" /><ClientOnly><Forme @site="site = $event" @prete="prete = true" /></ClientOnly></div>
     <p class="etiquette accroche-site" :class="{ visible: site || invite }" aria-hidden="true">
-      <template v-if="site">{{ t('Idée devenue site', 'Idea turned website') }} : <NuxtLink :to="'/projets/' + site.slug + '/'" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></template>
-      <b v-else-if="invite" class="invite"><span class="souris">{{ t('Survolez la forme', 'Hover the shape') }}</span><span class="doigt">{{ t('Touchez la forme', 'Tap the shape') }}</span></b>
+      <span v-if="site">{{ t('À l’écran', 'On screen') }} : <NuxtLink :to="'/projets/' + site.slug + '/'" tabindex="-1"><b>{{ site.titre }}</b></NuxtLink></span>
+      <span v-if="invite" class="invite"><span class="souris">{{ t('Cliquez pour changer de site', 'Click to change the site') }}</span><span class="doigt">{{ t('Touchez pour changer de site', 'Tap to change the site') }}</span></span>
     </p>
     <h1 class="etiquette accroche-repere">{{ t('Développeur web freelance à Abidjan', 'Freelance web developer in Abidjan') }}</h1>
     <p class="titre accroche-titre">
@@ -31,7 +31,7 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
 </template>
 
 <style scoped>
-.accroche { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 3vw, 40px); padding-top: calc(var(--etat) + 96px); padding-bottom: clamp(28px, 5vw, 64px); overflow: hidden; }
+.accroche { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 3vw, 40px); padding-top: calc(var(--etat) + 96px); padding-bottom: clamp(28px, 5vw, 64px); overflow: hidden; touch-action: manipulation; }
 .accroche-fond { position: absolute; inset: 0; }
 /* Les halos glissent un peu moins vite que le texte : une profondeur légère. */
 .halo { position: absolute; inset: -8% 0; background: radial-gradient(ellipse 60% 55% at 72% 42%, rgba(137, 148, 228, .16), transparent 70%), radial-gradient(ellipse 45% 40% at 30% 80%, rgba(194, 122, 91, .12), transparent 70%); }
@@ -44,8 +44,13 @@ const invite = computed(() => prete.value && !touchee.value && !site.value)
 .accroche-site .doigt { display: none; }
 @media (pointer: coarse) { .accroche-site .souris { display: none; } .accroche-site .doigt { display: inline; } }
 /* Sur mobile, l'étiquette prend place dans le texte, juste au-dessus du repère. */
-.accroche-site .invite { display: inline-block; padding: 10px 16px; border-radius: 999px; background: rgba(11, 14, 24, .78); color: var(--clair); }
-@media (max-width: 900px) { .accroche-site { position: relative; right: auto; top: auto; } }
+.accroche-site { z-index: 1; display: grid; justify-items: end; gap: 6px; }
+.accroche-site .invite { color: var(--clair); }
+/* Sur téléphone, la place de la scène 3D est réservée dès le départ : rien ne bouge quand elle arrive. */
+@media (max-width: 900px) {
+  .accroche { padding-top: calc(var(--etat) + 384px); }
+  .accroche-site { right: var(--bord); left: var(--bord); top: calc(var(--etat) + 84px); justify-items: center; }
+}
 .accroche-titre { font-size: clamp(52px, 11.4vw, 196px); max-width: 11ch; text-wrap: balance; }
 .accroche-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-top: clamp(16px, 2vw, 28px); border-top: 1px solid var(--trait); }
 .accroche-bas p { max-width: 38ch; color: var(--doux); font-size: clamp(16px, 1.35vw, 21px); }
