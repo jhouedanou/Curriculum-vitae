@@ -21,8 +21,7 @@ Un site Nuxt 3 généré en fichiers statiques, animé avec GSAP et Lenis, avec 
 | **Lenis** | 1.3 | Défilement fluide | Léger. Il garde le vrai défilement du navigateur, donc les ancres et le clavier marchent |
 | **Three.js** | 0.187 | Afficher la forme 3D (WebGL) | La bibliothèque 3D la plus utilisée sur le web |
 | **GLSL** | langage des shaders | Le dessin de la forme : déformation, verre, écran | Calculé par la carte graphique, donc fluide |
-| **@nuxt/fonts** | 1.2 | Télécharge Figtree et JetBrains Mono au build | Les polices sont servies par mon site : pas d'appel à Google chez le visiteur |
-| **Fontsource** | 5.3 | Fournit Fraunces avec son axe de taille optique | Cet axe donne les titres fins et contrastés |
+| **@nuxt/fonts** | 1.2 | Télécharge Figtree (Regular et Bold) au build | Les polices sont servies par mon site : pas d'appel à Google chez le visiteur |
 | **Basin** | service | Reçoit les messages du formulaire | Un site statique n'a pas de serveur pour envoyer des e-mails |
 | **reCAPTCHA v3** | service Google | Bloque les robots sur le formulaire | Invisible : le visiteur n'a rien à cocher |
 | **GitHub Pages** | hébergement | Sert les fichiers | Gratuit, avec HTTPS et mon sous-domaine |

@@ -34,5 +34,6 @@ onBeforeUnmount(() => mm?.revert())
 <style scoped>
 .bande { overflow: hidden; padding-block: clamp(32px, 6vw, 96px); }
 .ligne { margin: 0; white-space: nowrap; font-size: clamp(56px, 10vw, 168px); line-height: 1.02; letter-spacing: -.03em; will-change: transform; }
-.basse { color: transparent; -webkit-text-stroke: 1px var(--cuivre-clair); font-style: italic; }
+/* Le fond passe par-dessus la moitié intérieure du trait : les parties qui se croisent dans une lettre ne se voient pas. */
+.basse { color: var(--nuit); -webkit-text-stroke: 2px var(--cuivre-clair); paint-order: stroke fill; font-style: italic; }
 </style>

@@ -2,7 +2,7 @@
 
 Skills appliqués : `antislop`, `antislop-ui`, `antislop-layoutmobile`, `antislop-copywriting`, `antislop-code` (dossier `.claude/skills/`). Mode : pendant le travail.
 
-Lecture : portfolio d'un développeur indépendant pour des clients pressés, souvent sur téléphone. Langage visuel : nuit, cuivre, grands titres Fraunces. Réglages : ÉNERGIE 3, RYTHME 2, MOUVEMENT 1 (le site bouge quand le visiteur agit, pas tout seul).
+Lecture : portfolio d'un développeur indépendant pour des clients pressés, souvent sur téléphone. Langage visuel : nuit, cuivre, grands titres en Figtree Bold, texte en Figtree Regular (choix du propriétaire). Réglages : ÉNERGIE 3, RYTHME 2, MOUVEMENT 1 (le site bouge quand le visiteur agit, pas tout seul).
 
 ## Corrigé
 
@@ -71,6 +71,6 @@ Ajout des effets (volet, bande, spirale, carte, blog), mesuré le même jour sur
 
 Sur téléphone, le LCP devient l'image du volet. La carte est chargée à part (`LazyCarte`) et les images du blog en différé.
 
-Le LCP reste haut. C'est le grand titre : il attend la police Fraunces (environ 70 Ko) et le JavaScript (Three.js, GSAP). Piste suivante : précharger Fraunces, ou charger la 3D plus tard.
+Le LCP reste haut. C'est le grand titre : il attend sa police et le JavaScript (Three.js, GSAP). Mesure faite avec l'ancienne police Fraunces, retirée depuis. Piste suivante : charger la 3D plus tard.
 
 Ajout des sept familles d'effets (relais, transitions de pages, parallaxe, curseur, micro-interactions), sans la 3D (`?sans3d`), trois mesures : performance 61 à 62, LCP 8,9 à 9,0 s, TBT 120 à 140 ms, Speed Index 5,0 s, CLS 0,004. Le TBT monte d'environ 80 ms par rapport à la mesure précédente et reste sous 200 ms.

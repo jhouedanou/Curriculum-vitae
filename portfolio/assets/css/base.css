@@ -3,7 +3,7 @@
   --nuit: #0b0e18; --surface: #111522; --papier: #192236;
   --clair: #f3eee5; --doux: #a8adbb; --trait: rgba(243, 238, 229, .14);
   --cuivre: #c27a5b; --cuivre-clair: #e0a083; --lavande: #8994e4; --lavande-claire: #b8beff;
-  --titre: "Fraunces Variable", Georgia, serif;
+  --titre: "Figtree", system-ui, sans-serif;
   --texte: "Figtree", system-ui, sans-serif;
   --bord: clamp(16px, 3.2vw, 48px);
   --etat: 34px;
@@ -22,8 +22,8 @@ img { display: block; max-width: 100%; }
 ::selection { background: var(--cuivre); color: var(--nuit); }
 :focus-visible { outline: 2px solid var(--cuivre-clair); outline-offset: 3px; }
 
-.titre { font-family: var(--titre); font-weight: 300; font-variation-settings: "opsz" 144; letter-spacing: -.025em; line-height: .98; }
-.titre em { font-style: italic; font-weight: 300; color: var(--cuivre-clair); }
+.titre { font-family: var(--titre); font-weight: 700; letter-spacing: -.04em; line-height: .98; }
+.titre em { font-style: italic; font-weight: 700; color: var(--cuivre-clair); }
 /* Petites étiquettes (repères, boutons, barre d'état) : Figtree, chiffres à largeur fixe pour l'heure et les numéros. */
 .etiquette { font: 400 14px/1.3 var(--texte); font-variant-numeric: tabular-nums; }
 .enveloppe { padding-inline: var(--bord); }
