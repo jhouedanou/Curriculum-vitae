@@ -133,44 +133,44 @@ Collège Jean Mermoz, Côte d'Ivoire
 ## Compétences & Logiciels
 
 ### **Développement Frontend**
-- VueJS (6 ans d'expérience, Expert)
-- NuxtJS (4 ans d'expérience, Intermédiaire+)
-- JavaScript (9 ans d'expérience, Expert)
-- HTML5 (13 ans d'expérience, Expert)
-- CSS3 (13 ans d'expérience, Expert)
-- Responsive Web Design (9 ans d'expérience, Avancé)
+- VueJS (7 ans d'expérience, Expert)
+- NuxtJS (5 ans d'expérience, Intermédiaire+)
+- JavaScript (10 ans d'expérience, Expert)
+- HTML5 (14 ans d'expérience, Expert)
+- CSS3 (14 ans d'expérience, Expert)
+- Responsive Web Design (10 ans d'expérience, Avancé)
 
 ### **Développement Backend**
-- PHP (11 ans d'expérience, Expert)
-- Laravel (6 ans d'expérience, Avancé)
-- Filament (3 ans d'expérience, Intermédiaire)
-- Supabase (3 ans d'expérience, Intermédiaire)
-- MySQL (9 ans d'expérience, Avancé)
-- APIs RESTful (7 ans d'expérience, Avancé)
-- Administration serveur Linux (8 ans d'expérience, Avancé)
+- PHP (12 ans d'expérience, Expert)
+- Laravel (7 ans d'expérience, Avancé)
+- Filament (4 ans d'expérience, Intermédiaire)
+- Supabase (4 ans d'expérience, Intermédiaire)
+- MySQL (10 ans d'expérience, Avancé)
+- APIs RESTful (8 ans d'expérience, Avancé)
+- Administration serveur Linux (9 ans d'expérience, Avancé)
 
 ### **Design & Outils**
-- Adobe XD (7 ans d'expérience, Expert)
-- Figma (5 ans d'expérience, Avancé)
-- Suite Affinity (6 ans d'expérience, Avancé)
-- UI/UX Design (9 ans d'expérience, Expert)
-- Design Graphique (11 ans d'expérience, Avancé)
-- DaVinci Resolve (4 ans d'expérience, Intermédiaire+)
+- Adobe XD (8 ans d'expérience, Expert)
+- Figma (6 ans d'expérience, Avancé)
+- Suite Affinity (7 ans d'expérience, Avancé)
+- UI/UX Design (10 ans d'expérience, Expert)
+- Design Graphique (12 ans d'expérience, Avancé)
+- DaVinci Resolve (5 ans d'expérience, Intermédiaire+)
 
 ### **DevOps & Infrastructure**
-- Pipelines CI/CD avec GitLab (4 ans d'expérience, Intermédiaire+)
-- Containerisation (Docker) (4 ans d'expérience, Intermédiaire+)
-- Gestion de clusters de bases de données (PostgreSQL BDR, MariaDB Galera) (5 ans d'expérience, Intermédiaire+)
-- Sécurité web (8 ans d'expérience, Avancé)
+- Pipelines CI/CD avec GitLab (5 ans d'expérience, Intermédiaire+)
+- Containerisation (Docker) (5 ans d'expérience, Intermédiaire+)
+- Gestion de clusters de bases de données (PostgreSQL BDR, MariaDB Galera) (6 ans d'expérience, Intermédiaire+)
+- Sécurité web (9 ans d'expérience, Avancé)
 
 ### **Gestion de Projet**
-- SCRUM (7 ans d'expérience, Avancé)
-- Kanban (6 ans d'expérience, Avancé)
-- Agile (7 ans d'expérience, Avancé)
-- Jira (5 ans d'expérience, Intermédiaire+)
-- Leadership d'Équipe (6 ans d'expérience, Avancé)
-- Relation Client (13 ans d'expérience, Expert)
-- Planification Stratégique (6 ans d'expérience, Avancé)
+- SCRUM (8 ans d'expérience, Avancé)
+- Kanban (7 ans d'expérience, Avancé)
+- Agile (8 ans d'expérience, Avancé)
+- Jira (6 ans d'expérience, Intermédiaire+)
+- Leadership d'Équipe (7 ans d'expérience, Avancé)
+- Relation Client (14 ans d'expérience, Expert)
+- Planification Stratégique (7 ans d'expérience, Avancé)
 
 </td>
 <td width="25%" style="width: 25%; vertical-align: top;">
