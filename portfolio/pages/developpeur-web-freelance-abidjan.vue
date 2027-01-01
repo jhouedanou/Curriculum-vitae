@@ -49,7 +49,7 @@ const inclus = computed(() => [
 
 const raisons = computed(() => [
   [t('Je suis à Abidjan', 'I am in Abidjan'), t('On peut se voir, s’appeler ou s’écrire sur WhatsApp. Vous parlez directement à celui qui fait votre site.', 'We can meet, call or message on WhatsApp. You talk directly to the person making your site.')],
-  [t('Vous pouvez voir mon travail', 'You can see my work'), t('J’ai fait des sites, des applications et des jeux pour CIPREL, Castel Afrique, Soboa, Dinor, Vodacom et FeexPay. Les liens sont plus bas.', 'I have made websites, apps and games for CIPREL, Castel Afrique, Soboa, Dinor, Vodacom and FeexPay. The links are below.')],
+  [t('Vous pouvez voir mon travail', 'You can see my work'), t('J’ai fait des sites, des applications et des jeux pour CIPREL, Vodacom, Eat Is Family, Friesland et Azito Energie. Les liens sont plus bas.', 'I have made websites, apps and games for CIPREL, Vodacom, Eat Is Family, Friesland and Azito Energie. The links are below.')],
   [t('Une seule personne du début à la fin', 'One person from start to finish'), t('Je dessine, je code et je mets en ligne. Je fais ce métier depuis plusieurs années.', 'I design, code and launch. I have been doing this job for several years.')],
 ])
 
@@ -123,7 +123,7 @@ useHead({
         <a class="bouton plein" :href="ecrire(t('un devis pour mon projet', 'a quote for my project'))" target="_blank" rel="noopener">{{ t('Demander un devis sur WhatsApp', 'Get a quote on WhatsApp') }}</a>
         <a class="bouton vide" href="#realisations">{{ t('Voir les réalisations', 'See the work') }}</a>
       </div>
-      <p class="clients etiquette">{{ t('Ils m’ont confié leur projet', 'They trusted me with their project') }} : CIPREL, Castel Afrique, Soboa, Dinor, Vodacom, FeexPay, Friesland, Big Five</p>
+      <p class="clients etiquette">{{ t('Ils m’ont confié leur projet', 'They trusted me with their project') }} : CIPREL, Vodacom, Eat Is Family, Friesland, Azito Energie</p>
     </header>
 
     <section class="section enveloppe" aria-labelledby="inclus">

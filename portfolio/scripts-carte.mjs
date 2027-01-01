@@ -9,7 +9,7 @@ const pays = feature(monde, monde.objects.countries).features
 
 // Pays des clients, seulement quand la fiche du projet le dit (projects-data.js).
 const CLIENTS = [
-  { id: '384', nom: ['Côte d’Ivoire', 'Côte d’Ivoire'], projets: ['friesland-bonnet-rouge-crm-terrain', 'parc-des-expositions-d-abidjan', 'brikelec-la-centrale-du-futur-ciprel', 'bigfive-solutions'] },
+  { id: '384', nom: ['Côte d’Ivoire', 'Côte d’Ivoire'], projets: ['friesland-bonnet-rouge-crm-terrain', 'parc-des-expositions-d-abidjan', 'brikelec-la-centrale-du-futur-ciprel'] },
   { id: '710', nom: ['Afrique du Sud', 'South Africa'], projets: ['txtengage-landing-page-vodacom'] },
   { id: '180', nom: ['RD Congo', 'DR Congo'], projets: ['bracongo-stages'] },
   { id: '250', nom: ['France', 'France'], projets: ['eat-is-family'] },
